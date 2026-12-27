@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>The Distribution Co.</title>
-<meta name="claude:search" content="Company website for The Distribution Co., a done-for-you growth agency for SaaS and D2C brands. Cinematic black page: a particle wordmark turns into a dot globe, animated platform cards fly out of it on scroll, each showing the brand in white among grey posts, then visibility, views and customers grow in three line drawings, then a playable film gallery, Reddit presence, services and contact.">
+<meta name="claude:search" content="Company website for The Distribution Co., a done-for-you growth agency for SaaS and D2C brands. Cinematic black page: a particle wordmark turns into a dot globe, animated platform cards fly out of it on scroll, each showing the brand in white among grey posts, then its dots stack into a rising growth curve, then a playable film gallery, a Reddit-to-revenue walkthrough, a revenue calculator, a checklist that crosses itself out, and contact.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Done-for-you visibility for SaaS and D2C brands: Reddit presence, video and content distribution.">
 <meta name="theme-color" content="#000000">
@@ -44,26 +44,20 @@ nav{display:flex;align-items:center;gap:36px;font-size:16px;white-space:nowrap}n
 .t{position:absolute;left:50%;top:50%;opacity:0;will-change:transform;background:#262626;border-radius:10px;overflow:hidden;outline:1.5px solid transparent}
 .t canvas{position:static;display:block;width:100%;height:auto}
 .t span{display:flex;align-items:center;gap:8px;height:36px;padding:0 11px;font-size:14px;font-weight:600;white-space:nowrap}.t img{flex:none;height:18px;width:18px;object-fit:contain;filter:invert(1)}
-.grow{position:absolute;inset:76px var(--g) auto;height:calc(74svh - 76px);display:grid;grid-template-rows:auto minmax(0,1fr);gap:clamp(20px,4vh,48px);padding-top:3vh;opacity:0;visibility:hidden}
-.grow h2{text-align:center;font-size:clamp(42px,6.6vw,104px)}
-.gs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,5vw,80px);min-height:0}
-.gs div{display:grid;grid-template-rows:minmax(0,1fr) auto auto;min-height:0}.gs canvas{position:static;width:100%;height:100%;min-height:0}
-.gs h3{margin-top:18px;display:flex;align-items:center;gap:10px}.gs h3::after{content:"";width:10px;height:10px;border:solid #fff;border-width:2.5px 2.5px 0 0;transform:translateY(3px) rotate(-45deg);animation:up 1.8s ease-in-out infinite}
-@keyframes up{50%{transform:translateY(-3px) rotate(-45deg)}}
-.gs p{margin-top:6px}
-@media(max-width:760px){.grow{height:calc(88svh - 76px);gap:16px}.gs{grid-template-columns:minmax(0,1fr);gap:14px}.gs div{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:1fr auto auto 1fr;column-gap:20px}.gs canvas{grid-row:1/-1}.gs h3{margin:0;grid-row:2}.gs p{grid-row:3;font-size:15px;line-height:1.35}}
+.grow{position:absolute;inset:0;opacity:0;visibility:hidden}
+.grow h2{position:absolute;left:var(--g);top:clamp(100px,17svh,190px);max-width:6.2em;font-size:clamp(46px,8.4vw,132px)}
+.grow b{position:absolute;left:0;top:0;font-size:clamp(14px,2.3vw,32px);font-weight:700;letter-spacing:-.03em;white-space:nowrap;opacity:0;will-change:transform}
+.grow b:last-child{font-size:clamp(17px,3.4vw,50px)}
 .b h2{font-size:clamp(44px,5.8vw,92px)}
 @media(max-width:760px){.b{width:auto;right:20px;align-content:end;padding-bottom:7vh;gap:16px}}
 </style>
-<header><a class="logo" href="#hero">The Distribution Co.</a><nav aria-label="Main"><a href="#films">Films</a><a href="#reddit">Reddit</a><a href="#done">What we handle</a><a class="btn" href="#contact">Get visible</a></nav></header>
+<style>.toast{position:fixed;left:50%;bottom:24px;z-index:20;translate:-50% 0;margin:0;max-width:calc(100vw - 32px);background:#fff;color:#000;border:1px solid #000;border-radius:28px;padding:14px 24px;font-weight:600;opacity:0;visibility:hidden;transform:translateY(20px);transition:.3s}.toast.on{opacity:1;visibility:visible;transform:none}</style>
+<header><a class="logo" href="#hero">The Distribution Co.</a><nav aria-label="Main"><a href="#films">Films</a><a href="#reddit">Reddit</a><a href="#worth">Revenue</a><a href="#done">What we handle</a><a class="btn mail" href="mailto:founder@earlycustomers.com?subject=I%20want%20to%20get%20visible">Get visible</a></nav></header>
 <main>
 <section id="hero"><div class="pin"><h1>The Distribution Co.</h1><canvas aria-hidden="true"></canvas>
 <div class="a"><p>The world’s best distribution infrastructure, done for you.</p><a class="btn" href="#films">Watch the films</a></div>
 <div class="b"><h2>Be where the world is looking.</h2><p class="lead">We put SaaS and D2C brands in front of buyers through film, Reddit and content.</p></div><div id="tiles" aria-hidden="true"></div><h2 class="every">Be seen everywhere.</h2>
-<div class="grow"><h2>Then watch it grow.</h2><div class="gs">
-<div><canvas aria-hidden="true"></canvas><h3>Visibility</h3><p>Show up in more of the places buyers look.</p></div>
-<div><canvas aria-hidden="true"></canvas><h3>Views</h3><p>Reach more of the right people.</p></div>
-<div><canvas aria-hidden="true"></canvas><h3>Customers</h3><p>Give more of them a reason to choose you.</p></div></div></div></div></section>
+<div class="grow"><h2>Then watch it grow.</h2><b>Visibility</b><b>Views</b><b>Customers</b><b>Revenue</b></div></div></section>
 <style>
 #films{padding-bottom:clamp(56px,8vw,120px)}#films h3{margin:clamp(64px,9vw,130px) 0 24px;font-size:clamp(28px,3.6vw,48px);letter-spacing:-.035em}#films .lead{margin-top:24px}
 .g{display:grid;gap:36px 20px;grid-template-columns:repeat(6,minmax(0,1fr))}
@@ -90,42 +84,71 @@ dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr)}
 <div class="sh"><div><h3>Vertical explainers</h3><p class="lead">Built for the phone, where a story has a second to earn the next one.</p></div><div id="short"></div></div></section>
 <dialog aria-labelledby="dn"><div class="bar"><span id="dn"></span><div><button class="btn" id="dx">Close</button></div></div><div id="stage"></div></dialog>
 <style>
-#reddit{background:#fff;color:#000}#reddit p{color:#444}#reddit :focus-visible{outline-color:#000}
-.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:56px clamp(40px,8vw,120px);margin-top:clamp(48px,7vw,100px);align-items:start}
-.pts{display:grid;gap:40px}#reddit .pts h3{margin-bottom:10px}
-.th{position:relative;padding-left:32px;display:grid;gap:32px}
-.th::before{content:"";position:absolute;left:7px;top:8px;bottom:0;width:2px;background:#000;transform-origin:top;transform:scaleY(var(--k,1))}
-.th div{position:relative;transition:opacity .5s,transform .5s}.th div.w{opacity:0;transform:translateX(-14px)}
-.th div::before{content:"";position:absolute;left:-32px;top:6px;width:16px;height:16px;box-sizing:border-box;border-radius:50%;background:#fff;border:2px solid #000}
-.th p{font-size:19px}.th b{display:block;font-weight:600}.th .in{margin-left:clamp(16px,4vw,48px)}.th .in::before{left:calc(-32px - clamp(16px,4vw,48px))}
-.th .us{background:#000;color:#fff;padding:28px}#reddit .us p{color:#fff;font-size:22px;line-height:1.35}.th .us::before{background:#000}
-.th small{font-size:14px;color:#595959}
-@media(max-width:800px){.split{grid-template-columns:minmax(0,1fr)}}
+#reddit,#worth{background:#fff;color:#000}#reddit p,#worth p{color:#444}#reddit :focus-visible,#worth :focus-visible{outline-color:#000}
+#reddit{padding-bottom:0}#reddit .lead{margin-top:28px}
+.how{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:0 clamp(32px,6vw,96px);margin-top:clamp(48px,7vw,96px)}
+.stg{position:sticky;top:calc(38px + 11svh);height:78svh;background:#000;color:#fff;overflow:hidden;border-radius:18px}
+.stp{padding-bottom:12svh}.stp>div{min-height:78svh;display:grid;align-content:center;gap:16px;opacity:.22;transition:opacity .4s}.stp>div.on{opacity:1}
+.stp h3{font-size:clamp(34px,4.4vw,64px);letter-spacing:-.045em;line-height:1;font-weight:700}.stp p{font-size:20px;max-width:24em}
+.stg>*{position:absolute;transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .6s}
+.q,.an{width:74%;left:13%;padding:clamp(16px,2vw,28px);border-radius:14px;font-size:clamp(16px,1.9vw,27px);line-height:1.28;font-weight:500}
+.q{top:34%;background:#1f1f1f}.q small,.an small{display:flex;align-items:center;gap:8px;font-size:14px;margin-bottom:10px;font-weight:500}.q small{color:#b5b5b5}.q img{width:20px;filter:invert(1)}
+.an{top:44%;background:#fff;color:#000;opacity:0;transform:translateY(60px)}.an small{justify-content:space-between}.an small i{width:0;height:0;border:9px solid transparent;border-top:0;border-bottom:14px solid #000;animation:lift 1.6s ease-in-out infinite}
+@keyframes lift{50%{transform:translateY(-6px)}}
+.site{width:45%;height:46%;right:5%;top:27%;border:2px solid #fff;border-radius:14px;background:#000;opacity:0;transform:translateX(70%);padding:clamp(14px,1.8vw,26px);display:grid;align-content:start;gap:14px;font-weight:700;font-size:clamp(20px,2.6vw,38px);letter-spacing:-.03em;line-height:1.05}
+.site::before{content:"";width:46px;height:8px;background:radial-gradient(circle 4px,#777 98%,#0000) 0 0/16px 8px}.site span{justify-self:start;background:#fff;color:#000;font-size:15px;letter-spacing:0;padding:9px 16px;border-radius:20px}
+.fl{left:0;top:0;width:100%;height:100%;opacity:0}
+.rv{inset:0;opacity:0}.rv svg{position:absolute;inset:auto 0 0;width:100%;height:72%}.rv path{fill:none;stroke:#fff;stroke-width:5;vector-effect:non-scaling-stroke}.rv svg{clip-path:inset(0 100% 0 0);transition:clip-path 1.6s .2s ease-out}.rv .ar{fill:#fff;fill-opacity:.13;stroke:none}
+.sk{left:13%;width:74%;height:24%;border-radius:14px;background:radial-gradient(circle 8px at 26px 30px,#333 97%,#0000),linear-gradient(#333,#333) 46px 26px/30% 8px no-repeat,linear-gradient(#2b2b2b,#2b2b2b) 20px 54px/70% 8px no-repeat,linear-gradient(#2b2b2b,#2b2b2b) 20px 74px/48% 8px no-repeat,#121212}.sk.a{top:4%}.sk.z{top:72%}.stg:not([data-s="1"]) .sk{opacity:0;transform:translateY(-40px)}
+.rv b{position:absolute;left:7%;top:7%;font-size:clamp(40px,6.4vw,100px);letter-spacing:-.05em;line-height:1}
+.rv span{position:absolute;background:#fff;color:#000;border-radius:22px;padding:9px 16px;font-size:15px;font-weight:600;opacity:0;transform:translateY(24px);transition:.6s}
+.stg[data-s="2"] .q,.stg[data-s="3"] .q{transform:translateY(-22svh)}
+.stg[data-s="2"] .an{opacity:1;transform:none}
+.stg[data-s="3"] .q{transform:translate(-36%,-14svh) scale(.5);opacity:.6}.stg[data-s="3"] .an{opacity:1;transform:translate(-36%,2svh) scale(.5)}
+.stg[data-s="3"] .site{opacity:1;transform:none}.stg[data-s="3"] .fl{opacity:1}
+.stg[data-s="4"] .q,.stg[data-s="4"] .an{opacity:0;transform:translate(-60%,0) scale(.4)}.stg[data-s="4"] .site{opacity:0;transform:scale(.8)}
+.stg[data-s="4"] .rv{opacity:1}.stg[data-s="4"] .rv svg{clip-path:inset(0 -2% 0 0)}.stg[data-s="4"] .rv span{opacity:1;transform:none}
+.rv span:nth-of-type(1){left:14%;bottom:23%;transition-delay:.4s}.rv span:nth-of-type(2){left:42%;bottom:37%;transition-delay:.8s}.rv span:nth-of-type(3){right:7%;bottom:61%;transition-delay:1.3s}
+@media(max-width:800px){.how{grid-template-columns:minmax(0,1fr)}.stg{top:92px;height:46svh;z-index:1;box-shadow:0 0 0 20px #fff}.stp{padding-bottom:4svh}.stp>div{min-height:46svh;align-content:center}.q,.an{width:86%;left:7%}.q{top:30%}.an{top:42%}.stg[data-s="2"] .q{transform:translateY(-11svh)}.stg[data-s="3"] .q{transform:translate(-34%,-9svh) scale(.44)}.stg[data-s="3"] .an{transform:translate(-34%,1svh) scale(.44)}.site{width:47%;right:4%;font-size:19px}.site span{font-size:13px;padding:7px 12px}.rv span{font-size:13px;padding:7px 12px}}
 </style>
-<section id="reddit"><h2>Be the answer on Reddit.</h2>
-<div class="split"><div class="pts">
-<div><h3>Find the right threads</h3><p>We track the communities and questions where people are already choosing between products like yours.</p></div>
-<div><h3>Show up as your brand</h3><p>Useful replies and posts, in your voice and open about who you are. That’s what communities keep, and what readers trust.</p></div>
-<div><h3>Stay in the conversation</h3><p>We keep replying, posting and following up, so you don’t disappear after one good week.</p></div></div>
-<div class="th"><div><b>Someone asks</b><p>What’s everyone using for this? I’ve tried two and neither stuck.</p></div>
-<div class="in"><b>Someone replies</b><p>Following, I have the same problem.</p></div>
-<div class="in us"><b>Your brand answers</b><p>We make one of these, so we’re biased. Here’s when it fits, and when it doesn’t.</p></div>
-<div><b>Everyone who searches later</b><p>Finds the thread, and finds you in it.</p></div><small>Illustration, not a real thread</small></div></div></section>
+<section id="reddit"><h2>Reddit that turns into revenue.</h2><p class="lead">Buyers ask Reddit before they pay. We make sure the answer they find is you, and we judge the work by what it earns.</p>
+<div class="how"><div class="stg" data-s="1" aria-hidden="true">
+<svg class="fl" viewBox="0 0 100 100" preserveAspectRatio="none"><path id="fp" d="M30 56C38 56 36 48 46 48" fill="none"/></svg>
+<div class="sk a"></div><div class="sk z"></div><div class="q"><small><img src="logos/reddit-alien.svg" alt="">A buyer asks</small>What’s everyone using for this? I’ve tried two and neither stuck.</div>
+<div class="an"><small>Your brand answers<i></i></small>We make one of these, so we’re biased. Here’s when it fits, and when it doesn’t.</div>
+<div class="site">Your product<span>Start now</span></div>
+<div class="rv"><b>Revenue</b><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path class="ar" d="M0 94C22 92 30 78 46 66S74 52 100 6V100H0Z"/><path d="M0 94C22 92 30 78 46 66S74 52 100 6"/></svg><span>New customer</span><span>New customer</span><span>New customer</span></div></div>
+<div class="stp"><div class="on"><h3>A buyer asks</h3><p>Someone ready to choose asks what to use. We find that moment early.</p></div>
+<div><h3>You give the best answer</h3><p>We write it as your brand, openly. It’s useful enough to rise and stay.</p></div>
+<div><h3>They come to you</h3><p>Readers reach your site already knowing what you do and who it’s for.</p></div>
+<div><h3>That becomes revenue</h3><p>The thread stays in search, so one good answer can keep bringing customers.</p></div></div></div></section>
 <style>
-#done ul{list-style:none;margin:clamp(48px,7vw,100px) calc(var(--g)*-1) 0;padding:0}
-#done li{border-top:1px solid var(--line);padding:clamp(18px,2.4vw,30px) var(--g);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:6px 32px;align-items:baseline;transition:background .25s,color .25s}#done li:last-child{border-bottom:1px solid var(--line)}
-#done li b{font-size:clamp(30px,5vw,68px);font-weight:700;letter-spacing:-.045em;line-height:1}#done li p{transition:color .25s;font-size:18px}
-@media(hover:hover){#done li:hover{background:#fff;color:#000}#done li:hover p{color:#333}}
-@media(max-width:700px){#done li{grid-template-columns:minmax(0,1fr)}}
-#done>.lead{margin-top:clamp(40px,5vw,72px);color:#fff;font-size:clamp(22px,2.6vw,34px);line-height:1.25;letter-spacing:-.02em}
+#worth{padding-top:clamp(72px,9vw,130px)}
+.calc{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px clamp(32px,6vw,96px);margin-top:clamp(40px,6vw,80px);align-items:end}
+.calc label{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:18px 0;border-top:1px solid #ccc;font-size:18px}.calc output{font-weight:700;font-size:20px}
+.calc input{grid-column:1/-1;-webkit-appearance:none;appearance:none;width:100%;height:32px;margin:0;background:linear-gradient(#000,#000) 0 50%/var(--v,50%) 3px no-repeat,linear-gradient(#ccc,#ccc) 0 50%/100% 3px no-repeat;cursor:pointer}
+.calc input::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#000;border:0}.calc input::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:#000;border:0}
+.sum span{font-size:20px}.sum strong{display:block;font-size:clamp(64px,11.5vw,176px);line-height:.95;letter-spacing:-.06em;font-weight:700;margin:8px 0 28px -.04em;white-space:nowrap}
+.path{display:grid;gap:10px;margin-bottom:32px}.path div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;align-items:center;font-size:17px}.path i{display:block;height:34px;background:#000;color:#fff;font-style:normal;font-weight:700;border-radius:4px;transition:width .5s cubic-bezier(.2,.8,.2,1);position:relative}.path i em{position:absolute;left:calc(100% + 10px);top:4px;color:#000;font-style:normal}
+#worth .btn{background:#000;color:#fff}#worth .note{font-size:15px;margin-top:20px;color:#595959}
+@media(max-width:800px){.calc{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section id="done"><h2>Done for you. All of it.</h2><ul>
-<li><b>Film</b><p>Script, motion design and edit, from launch films to vertical explainers.</p></li>
-<li><b>Reddit</b><p>The right threads, useful answers and steady follow-up.</p></li>
-<li><b>Content</b><p>One idea, reshaped for every platform your buyers use.</p></li>
-<li><b>Publishing</b><p>A steady rhythm, handled from first draft to final post.</p></li>
-<li><b>Reporting</b><p>What worked gets repeated. What didn’t gets dropped.</p></li></ul>
-<p class="lead">You tell us about the product and approve the work. We do the rest.</p></section>
+<section id="worth"><h2>What is being the answer worth?</h2><div class="calc"><div>
+<label>People who see you each month<output></output><input id="c1" type="range" min="0" max="100" value="60"></label>
+<label>Who visit your site<output></output><input id="c2" type="range" min="1" max="20" value="6"></label>
+<label>Visitors who buy<output></output><input id="c3" type="range" min="1" max="20" value="6"></label>
+<label>What a customer is worth<output></output><input id="c4" type="range" min="0" max="100" value="45"></label></div>
+<div class="sum" aria-live="polite"><span>Possible monthly revenue</span><strong id="cr"></strong><div class="path"><div>Visits<i><em></em></i></div><div>Customers<i><em></em></i></div></div>
+<a class="btn mail" href="mailto:founder@earlycustomers.com?subject=I%20want%20to%20get%20visible">Get visible</a><p class="note">An estimate from the numbers you set, not a promise of results.</p></div></div></section>
+<style>
+#done{padding:0;height:340svh;position:relative}#done .pin{display:grid;align-content:center;gap:clamp(24px,4.5vh,52px);padding:84px var(--g) 24px}
+.todo{list-style:none;margin:0;padding:0;font-size:min(7vw,3.35svh);font-weight:700;letter-spacing:-.04em;line-height:1.16}
+.todo li{display:inline;margin-right:.3em;color:#fff;background:linear-gradient(#fff,#fff) 0 56%/calc(var(--x,0)*100%) .07em no-repeat;transition:color .3s}.todo li.ok{color:#5e5e5e}
+.left{display:flex;align-items:baseline;gap:16px;color:var(--soft);font-size:clamp(18px,1.8vw,24px)}.left b{color:#fff;font-size:clamp(44px,6vw,92px);line-height:1;letter-spacing:-.05em}
+@media(min-width:761px){.todo{font-size:min(4.7vw,7svh);line-height:1.1}}
+@media(prefers-reduced-motion:reduce){#done{height:auto}}
+</style>
+<section id="done"><div class="pin"><h2>Done for you. All of it.</h2><ul class="todo"><li>Study your buyers.</li> <li>Find the right threads.</li> <li>Write the answers.</li> <li>Script the film.</li> <li>Design the motion.</li> <li>Cut the edit.</li> <li>Fit it to every platform.</li> <li>Publish it.</li> <li>Reply to people.</li> <li>Follow up.</li> <li>Track the revenue.</li> <li>Do it again next month.</li> <li>Say yes.</li></ul><p class="left"><b id="lc">13</b><span id="lt">things on your list</span></p></div></section>
 <style>
 #who{padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}#who div{padding:clamp(56px,8vw,130px) clamp(20px,5vw,80px)}#who div:first-child{background:#1a1a1a;padding-left:var(--g)}#who div:last-child{background:#dcdcdc;color:#000;padding-right:var(--g)}
 #who h3{font-size:clamp(64px,11vw,170px);letter-spacing:-.06em;font-weight:700;line-height:.9;margin-bottom:28px}#who p{font-size:20px;color:#c8c8c8;max-width:28em}#who div:last-child p{color:#333}
@@ -161,6 +184,7 @@ const X=new Float32Array(N),Y=new Float32Array(N),Z=new Float32Array(N),wx=new F
 const vec=(lo,la)=>{lo*=Math.PI/180;la*=Math.PI/180;return[Math.cos(la)*Math.sin(lo),Math.sin(la),Math.cos(la)*Math.cos(lo)]};
 for(let i=0;i<N;i++){[X[i],Y[i],Z[i]]=vec(L[i*2]/10,L[i*2+1]/10);q[i]=Math.random()}
 const C=[[-74,40],[-122,37],[-.1,51],[77,28],[103,1],[139,35],[151,-33],[-46,-23],[3,6],[55,25],[13,52],[-99,19],[28,-26],[100,14]].map(c=>vec(...c));
+const GX=new Float32Array(N),GH=new Float32Array(N),GY=new Float32Array(N),curve=x=>.05+.95*(Math.exp(x*2.6)-1)/(Math.exp(2.6)-1)+.03*Math.sin(x*20)*(1-x);let gh=0;
 let W,H,hub=2,arcs=[],next=0,t0,mx=-999,my=-999,lw=0;
 const build=()=>{const p=cv.parentElement;W=p.clientWidth;H=p.clientHeight;lw=W;const D=DPR();cv.width=W*D;cv.height=H*D;g.setTransform(D,0,0,D,0,0);
  const o=document.createElement('canvas'),c=o.getContext('2d',{willReadFrequently:true});o.width=W;o.height=H;
@@ -169,6 +193,9 @@ const build=()=>{const p=cv.parentElement;W=p.clientWidth;H=p.clientHeight;lw=W;
  c.font=`700 ${z}px ${F}`;c.textAlign='center';c.textBaseline='middle';T.forEach((l,i)=>c.fillText(l,W/2,H*.44+(i-(T.length-1)/2)*z));
  const d=c.getImageData(0,0,W,H).data,P=[];for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(d[(y*W+x)*4+3]>130)P.push(x,y);
  const n=P.length/2;for(let i=0;i<N;i++){const k=Math.floor((i+Math.random())/N*n)*2;wx[i]=P[k]+Math.random();wy[i]=P[k+1]+Math.random()}
+ // the same dots, stacked under a rising curve
+ gh=H*(W<760?.55:.8);let a=0;for(let i=0;i<200;i++)a+=curve(i/200)*gh*W/200;const u=Math.sqrt(a/N)*1.02,cells=[];for(let x=u/2;x<W;x+=u)for(let y=0,m=curve(x/W)*gh;y<m;y+=u)cells.push([x/W,y,y/m]);
+ for(let i=cells.length-1;i>0;i--){const k=Math.random()*(i+1)|0;[cells[i],cells[k]]=[cells[k],cells[i]]}for(let i=0;i<N;i++){const c=cells[i%cells.length];GX[i]=c[0];GH[i]=c[1];GY[i]=c[2]}
  sec.classList.add('on')};
 // Animated platform scenes. Everything is grey except your brand, which is white.
 // k: canvas context, w and h: size (w is always 100), f: loop position 0 to 1, t: seconds
@@ -211,21 +238,12 @@ const all=$('.every'),box=$('#tiles'),tl=[
 ].map((c,i)=>{const e=el('div','','t'),v=el('canvas');const n=el('span',c[1]),l=ICON[c[0]];if(l){const m=el('img');m.src=`logos/${l}.svg`;m.alt='';n.prepend(m)}e.append(v,n);box.append(e);return{c,e,v,k:v.getContext('2d'),q:(i*7%10)/10,z:.6+(i*3%5)/5}});
 const paint=(a,t)=>{const k=a.k,h=100/a.c[2],z=a.v.width/100;k.setTransform(z,0,0,z,0,0);k.fillStyle='#1b1b1b';k.fillRect(0,0,100,h);scene[a.c[0]](k,100,h,calm?.85:(t/5.5+a.q)%1,t)};
 let px=0,py=0,lm=null;
-// three drawings that grow as you scroll, then keep breathing. They show direction, not real figures.
-const gb=$('.grow'),gc=[...gb.querySelectorAll('canvas')].map(v=>({v,k:v.getContext('2d')}));
-const chart=[
- // visibility: signal reaching further out
- (k,w,h,d,t)=>{const cx=w/2,cy=h/2,q=Math.min(w,h)/2-4,n=7;for(let i=1;i<=n;i++){const e=cl(d*n-i+1),r=q*i/n,on=.18+.6*e;k.strokeStyle=`rgba(255,255,255,${.13+on*e*(1.05-i/n*.55)})`;k.lineWidth=1.6;k.beginPath();k.arc(cx,cy,r,0,7);k.stroke();
-   for(let j=0;j<i+1;j++){const a=j*6.283/(i+1)+i*1.7+t*(.16/i)*(i%2?1:-1);dot(k,cx+Math.cos(a)*r,cy+Math.sin(a)*r,3.4*pop(e),O)}}
-  const f=(t*.4)%1;k.strokeStyle=`rgba(255,255,255,${(1-f)*.9*d})`;k.lineWidth=2;k.beginPath();k.arc(cx,cy,q*f*d,0,7);k.stroke();dot(k,cx,cy,8,O)},
- // views: bars and a line climbing together
- (k,w,h,d,t)=>{const n=26,g=w/n,y=x=>.05+.87*(Math.exp(x*2.5)-1)/(Math.exp(2.5)-1)+.035*Math.sin(x*21)*(1-x),X=x=>5+x*(w-14);for(let i=0;i<n;i++){const x=i/(n-1),e=cl(d*1.25*n/6-i/6+.2),z=y(x)*h*.94*sm(e)*(1+.025*Math.sin(t*2+i*.6));bar(k,i*g+g*.2,h-z,g*.6,z,`rgba(255,255,255,${.1+.22*x})`,2);bar(k,i*g+g*.2,h-2,g*.6,2,G,0)}
-  k.strokeStyle=O;k.lineWidth=3;k.lineCap=k.lineJoin='round';k.beginPath();let ex,ey;for(let i=0;i<=80;i++){const x=i/80*d;ex=X(x);ey=h-y(x)*h*.94-5;i?k.lineTo(ex,ey):k.moveTo(ex,ey)}k.stroke();ey=Math.max(8,ey);const f=(t*.7)%1;k.strokeStyle=`rgba(255,255,255,${1-f})`;k.lineWidth=1.5;k.beginPath();k.arc(ex,ey,5+f*18,0,7);k.stroke();dot(k,ex,ey,6,O)},
- // customers: one person becomes a crowd
- (k,w,h,d,t)=>{const c=w>h*1.25?9:7,z=Math.min(w/c,h/5.2),n=Math.min(6,Math.floor(h/z)),x0=(w-c*z)/2,y0=(h-n*z)/2,mx=(c-1)/2,far=Math.hypot(mx,n-1);for(let i=0;i<c*n;i++){const x=i%c,y=i/c|0,q=Math.hypot(x-mx,n-1-y)/far,e=pop((d*1.3-q)/.2),b=x0+x*z+z/2,a=y0+y*z+z/2,u=z*(.17+.02*e);
-   for(const[col,s]of[['#363636',1],[O,e]]){if(s<=0)continue;k.fillStyle=col;const f=u*s,up=col===O?Math.sin(t*2.2-q*5)*z*.025:0;dot(k,b,a-u*.95+up,f*.82,col);k.beginPath();k.moveTo(b-f*1.35,a+u*1.7+up);k.arc(b,a+u*1.7+up,f*1.35,Math.PI,0);k.fill()}}}];
-const grow=(t,out,d)=>{gb.style.opacity=cl(out*2-1);gb.style.visibility=out>.5?'visible':'hidden';if(out<=.5)return;gb.style.transform=`translateY(${(1-out)*60}px)`;
- gc.forEach((a,i)=>{const w=a.v.clientWidth,h=a.v.clientHeight,D=DPR();if(!w||!h)return;const x=Math.round(w*D),y=Math.round(h*D);if(a.v.width!==x||a.v.height!==y){a.v.width=x;a.v.height=y}a.k.setTransform(D,0,0,D,0,0);a.k.clearRect(0,0,w,h);chart[i](a.k,w,h,Math.max(.02,sm(d*1.5-i*.25)),calm?1:t)})};
+// the curve's edge, and the four things that rise with it. It shows direction, not real figures.
+const gb=$('.grow'),gl=[...gb.querySelectorAll('b')];
+const grow=(t,out,d)=>{gb.style.opacity=cl(out*2-1);gb.style.visibility=out>.5?'visible':'hidden';if(out<=.5)return;const k=cl(out*3-2),Y=x=>H-3-curve(x)*gh-7;
+ g.globalAlpha=k;g.strokeStyle='#fff';g.lineWidth=W<760?3:4.5;g.lineCap=g.lineJoin='round';g.beginPath();let x=0,y=0;for(let i=0;i<=120;i++){x=i/120*d;y=Y(x);i?g.lineTo(x*W,y):g.moveTo(0,y)}g.stroke();
+ if(d<.995){dot(g,x*W,y,W<760?7:10,'#fff');const f=(t*.8)%1;g.strokeStyle=`rgba(255,255,255,${1-f})`;g.lineWidth=2;g.beginPath();g.arc(x*W,y,10+f*34,0,7);g.stroke()}
+ gl.forEach((e,i)=>{const X=[.15,.38,.61,.86][i],v=pop((d-X)/.07);if(v>0)dot(g,X*W,Y(X),(W<760?5:8)*v,'#fff');e.style.opacity=cl(v);e.style.transform=`translate(${X*W}px,${Y(X)-(W<760?14:24)+(1-v)*20}px) translate(-86%,-100%)`});g.globalAlpha=1};
 const tiles=(t,p,cx,cy,mob,out)=>{cx=W/2+(cx-W/2)*(1-out);cy=mix(cy,H/2,out);if(lm!==W){lm=W;for(const a of tl){const b=mob?a.c[4]:a.c[3];a.b=b;a.e.style.display=b?'':'none';if(b){a.w=Math.min(b[2]/100*W,b[2]/100*H*(mob?9:1.95));a.e.style.width=a.w+'px';a.v.width=Math.round(a.w*DPR());a.v.height=Math.round(a.w*DPR()/a.c[2])}}}
  const tx=mx>0?mx/W-.5:0,ty=my>0?my/H-.5:0;px+=(tx-px)*.05;py+=(ty-py)*.05;
  for(const a of tl){if(!a.b)continue;const u=cl((p-.54-a.q*.12)/.16),e=1-(1-u)**3;
@@ -236,17 +254,18 @@ const tiles=(t,p,cx,cy,mob,out)=>{cx=W/2+(cx-W/2)*(1-out);cy=mix(cy,H/2,out);if(
    for(let n=0;n<2;n++){const f=(t*.42+a.q+n*.5)%1,h=1-f;g.fillStyle=`rgba(255,255,255,${e*Math.sin(f*Math.PI)})`;g.beginPath();g.arc(h*h*cx+2*h*f*qx+f*f*X,h*h*cy+2*h*f*qy+f*f*Y,2.6,0,7);g.fill()}}}};
 const draw=t=>{if(!W)return;t0??=t;const T=t-t0,P=calm?1:prog(sec),p=cl(P/.74),out=sm((P-.78)/.08),d=cl((P-.83)/.13),m=cl((p-.05)/.24),c=sm((p-.46)/.14),o=sm((p-.74)/.1),mob=W<760;
  A.style.opacity=1-cl(p/.05);A.style.visibility=p>.05?'hidden':'';const b=sm((p-.27)/.06)*(1-sm((p-.44)/.06));B.style.opacity=b;B.style.transform=`translateY(${(1-b)*40}px)`;
- const zr=W*(mob?.95:.62),R=mix(mix(mob?Math.min(W*.44,H*.3):Math.min(W*.24,H*.4),mob?Math.min(W*.4,H*.22):Math.min(W*.22,H*.32),c),zr,out),cx=mix(mob?W/2:W*.74,W/2,c),cy=mix(mix(mob?H*.37:H*.53,H/2,c),H*(mob?.93:.82)+zr,out),a=t*.12+p*2.4,ca=Math.cos(a),sa=Math.sin(a),ct=.94,st=.34;
+ const R=mix(mob?Math.min(W*.44,H*.3):Math.min(W*.24,H*.4),mob?Math.min(W*.4,H*.22):Math.min(W*.22,H*.32),c),cx=mix(mob?W/2:W*.74,W/2,c),cy=mix(mob?H*.37:H*.53,H/2,c),a=t*.12+p*2.4,ca=Math.cos(a),sa=Math.sin(a),ct=.94,st=.34;
  const rot=(x,y,z)=>{const u=x*ca+z*sa,v=z*ca-x*sa;return[u,y*ct-v*st,y*st+v*ct]};
  g.clearRect(0,0,W,H);
  if(T<.45&&!calm&&p<.05){g.fillStyle='#fff';g.beginPath();g.arc(W/2,H*.44,10,0,7);g.fill();return}
  const sz=mix(mob?1.7:2.3,mob?1.5:1.8,m);
- for(let pass=0;pass<2;pass++){g.fillStyle=pass?`rgba(255,255,255,${1-o*.62+out*.3})`:`rgba(255,255,255,${.28-o*.18})`;
+ for(let pass=0;pass<2;pass++){g.fillStyle=pass?`rgba(255,255,255,${1-o*.62+out*.55})`:`rgba(255,255,255,${.28-o*.18+out*.26})`;
  for(let i=0;i<N;i++){const e=sm(m*1.6-q[i]*.6),x0=X[i],y0=Y[i],z0=Z[i],u=x0*ca+z0*sa,v=z0*ca-x0*sa,yy=y0*ct-v*st,zz=y0*st+v*ct;
-  const front=e<.6||zz>0;if(front!==!!pass)continue;
+  const front=out>.5?GY[i]>.8:e<.6||zz>0;if(front!==!!pass)continue;
   let x=wx[i],y=wy[i];
   if(T<2.6&&!calm){const f=1-(1-cl((T-.45-q[i]*.5)/1.2))**4,h=1-(1-cl((T-.95-q[i]*.5)/1.1))**4;x=mix(W/2,x,f);y=mix(H*.44,y,h)}
   if(e>0){const s=Math.sin(e*Math.PI)*(60+q[i]*160);x=mix(x,cx+u*R,e)+Math.cos(q[i]*40)*s;y=mix(y,cy-yy*R,e)+Math.sin(q[i]*40)*s}
+  if(out>0){const z=sm(out*1.6-q[i]*.6),up=1-(1-cl((d*1.2-GX[i])/.2))**3,s=Math.sin(z*Math.PI)*40;x=mix(x,GX[i]*W,z)+Math.cos(q[i]*40)*s;y=mix(y,H-3-GH[i]*up*(1+.02*Math.sin(t*1.8+GX[i]*9)),z)+Math.sin(q[i]*40)*s}
   const dx=x-mx,dy=y-my,r2=dx*dx+dy*dy;let fx=0,fy=0;if(r2<8100&&m<.05){const r=Math.sqrt(r2)||1,f=(90-r)*.6;fx=dx/r*f;fy=dy/r*f}
   ox[i]+=(fx-ox[i])*.12;oy[i]+=(fy-oy[i])*.12;g.fillRect(x+ox[i],y+oy[i],sz,sz)}}
  if(out<1)tiles(t,p,cx,cy,mob,out);else for(const a of tl)a.e.style.opacity=0;all.style.opacity=o*(1-cl(out*2));all.style.transform=`translateY(${-out*H*.12}px) scale(${mix(.92,1,o)})`;grow(t,out,d);
@@ -274,16 +293,33 @@ for(const id of['launch','short'])for(const v of S[id]){const b=el('button'),m=e
  if(v.file&&!calm){const p=el('video');p.dataset.src=`films/${v.file}-loop.mp4`;p.muted=p.loop=p.playsInline=true;p.preload='none';m.append(p);io.observe(p)}
  m.append(el('i'));c.append(el('span',v.about));b.append(m,c);b.onclick=()=>open(v);$('#'+id).append(b)}}
 
-// ---- reddit thread draws itself once ----
-if(!calm){const th=$('.th'),d=[...th.querySelectorAll('div')];d.forEach(e=>e.classList.add('w'));th.style.setProperty('--k',0);
-const f=()=>{const r=th.getBoundingClientRect(),k=cl((innerHeight*.85-r.top)/r.height);th.style.setProperty('--k',k);d.forEach(e=>{if(k*r.height>e.offsetTop)e.classList.remove('w')});if(k>=1)removeEventListener('scroll',f)};addEventListener('scroll',f,{passive:true});f()}
+// ---- reddit: the scene follows the step you are reading ----
+{const st=$('.stg'),d=[...document.querySelectorAll('.stp>div')],fl=$('.fl'),NS='http://www.w3.org/2000/svg';
+const f=()=>{const line=innerWidth<=800?innerHeight*.75:innerHeight*.55;let n=0;d.forEach((e,i)=>{if(e.getBoundingClientRect().top<line)n=i});d.forEach((e,i)=>e.classList.toggle('on',i===n));if(st.dataset.s!=n+1)st.dataset.s=n+1};addEventListener('scroll',f,{passive:true});f();
+if(!calm)for(let i=0;i<7;i++){const c=document.createElementNS(NS,'ellipse');c.setAttribute('rx',.8);c.setAttribute('ry',.9);c.setAttribute('fill','#fff');const a=document.createElementNS(NS,'animateMotion');a.setAttribute('dur','2.1s');a.setAttribute('begin',i*-.3+'s');a.setAttribute('repeatCount','indefinite');a.setAttribute('path','M38 58C46 58 42 49 51 49');c.append(a);fl.append(c)}}
+
+// ---- what it could be worth: visitor's own numbers, simple multiplication ----
+{const I=[1,2,3,4].map(n=>$('#c'+n)),O=I.map(e=>e.parentElement.querySelector('output')),B=[...document.querySelectorAll('.path i')],num=n=>Math.round(n).toLocaleString('en-US');
+const nice=n=>{const p=10**Math.max(0,Math.floor(Math.log10(n))-1);return Math.round(n/p)*p};let shown=0,id=0;
+const run=()=>{const v=I.map(e=>+e.value),see=nice(1000*1000**(v[0]/100)),a=v[1]/2,b=v[2]/2,w=nice(10*500**(v[3]/100)),vis=see*a/100,cus=vis*b/100,rev=cus*w;
+ O[0].textContent=num(see);O[1].textContent=a+'%';O[2].textContent=b+'%';O[3].textContent='$'+num(w);I.forEach(e=>e.style.setProperty('--v',(e.value-e.min)/(e.max-e.min)*100+'%'));
+ [vis,cus].forEach((n,i)=>{B[i].style.width=Math.max(2,Math.min(70,Math.log10(n+1)*13))+'%';B[i].firstChild.textContent=num(n)});
+ cancelAnimationFrame(id);const go=()=>{shown+=(rev-shown)*.16;if(calm||Math.abs(rev-shown)<1)shown=rev;$('#cr').textContent=shown>=1e6?'$'+(shown/1e6).toFixed(1)+'M':'$'+num(shown);if(shown!==rev)id=requestAnimationFrame(go)};go()};
+I.forEach(e=>e.addEventListener('input',run));run()}
+
+// ---- done for you: the list crosses itself out ----
+{const sec=$('#done'),L=[...sec.querySelectorAll('li')],n=L.length-1;const f=()=>{const p=calm?1:cl(prog(sec)*1.12-.04)*n;let k=0;L.forEach((e,i)=>{const x=i<n?cl((p-i)*1.5):0;e.style.setProperty('--x',x);const ok=x>=.9;e.classList.toggle('ok',ok);k+=ok});
+ $('#lc').textContent=n+1-k;$('#lt').textContent=k===n?'thing left for you':'things on your list'};addEventListener('scroll',f,{passive:true});f()}
 
 // ---- contact: ripples from one dot ----
 {const sec=$('#contact'),cv=sec.querySelector('canvas'),g=cv.getContext('2d');let mx=.5,my=.5,x0=.5,y0=.5;
 sec.addEventListener('pointermove',e=>{const r=sec.getBoundingClientRect();mx=(e.clientX-r.left)/r.width;my=(e.clientY-r.top)/r.height});
 loop(sec,t=>{const W=sec.clientWidth,H=sec.clientHeight,D=DPR();if(cv.width!==Math.round(W*D)||cv.height!==Math.round(H*D)){cv.width=Math.round(W*D);cv.height=Math.round(H*D)}g.setTransform(D,0,0,D,0,0);g.clearRect(0,0,W,H);x0+=(mx-x0)*.04;y0+=(my-y0)*.04;
  const s=W<760?16:22,cx=x0*W,cy=y0*H;g.fillStyle='#5c5c5c';g.beginPath();for(let y=s/2;y<H;y+=s)for(let x=s/2;x<W;x+=s){const d=Math.hypot(x-cx,y-cy),r=.8+Math.max(0,Math.sin(d*.018-t*1.6))**3*s*.27*Math.min(1,d/260)*cl((Math.hypot((x-W/2)/Math.min(W*.46,560),(y-H/2)/270)-.75)*2.5);g.moveTo(x+r,y);g.arc(x,y,r,0,6.3)}g.fill()})}
-if(S.email){const b=el('a',S.email,'btn');b.href='mailto:'+S.email;$('#mail').append(b)}
+if(S.email){document.querySelectorAll('.mail').forEach(a=>a.href='mailto:'+S.email+'?subject='+encodeURIComponent('I want to get visible'));const b=el('a',S.email,'btn');b.href='mailto:'+S.email+'?subject='+encodeURIComponent('I want to get visible');b.classList.add('mail');$('#mail').append(b)}
 else if(live){$('#contact').remove();document.querySelectorAll('a[href="#contact"]').forEach(a=>a.remove())}
 else if(!/onrender\.com$/.test(location.hostname))$('#mail').append(el('p','Your contact email goes here'));
+// opens the visitor's mail app; also copies the address for anyone without one
+if(S.email){const n=el('p','','toast');n.setAttribute('role','status');document.body.append(n);let h;document.addEventListener('click',e=>{if(!e.target.closest('.mail'))return;const say=m=>{n.textContent=m;n.classList.add('on');clearTimeout(h);h=setTimeout(()=>n.classList.remove('on'),5000)};
+ navigator.clipboard?.writeText(S.email).then(()=>say('Opening your email. Address copied: '+S.email),()=>say('Email us at '+S.email))})}
 }</script></body></html>
