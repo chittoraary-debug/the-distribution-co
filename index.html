@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>The Distribution Co.</title>
-<meta name="claude:search" content="Company website for The Distribution Co., a done-for-you growth agency for SaaS and D2C brands. Cinematic black page: a particle wordmark turns into a dot globe, animated platform cards fly out of it on scroll, each showing the brand in white among grey posts, then its dots stack into a rising growth curve, then a playable film gallery, a Reddit-to-revenue walkthrough, a revenue calculator, a checklist that crosses itself out, and contact.">
+<meta name="claude:search" content="Company website for The Distribution Co., a done-for-you growth agency for SaaS and D2C brands. Cinematic black page: a particle wordmark turns into a dot globe, animated platform cards fly out of it on scroll, each showing the brand in white among grey posts, then its dots stack into a rising growth curve, then a playable film gallery, a Reddit-to-revenue walkthrough, a revenue calculator with a live stream of dots, a checklist that crosses itself out, and contact.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Done-for-you visibility for SaaS and D2C brands: Reddit presence, video and content distribution.">
 <meta name="theme-color" content="#000000">
@@ -84,7 +84,7 @@ dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr)}
 <div class="sh"><div><h3>Vertical explainers</h3><p class="lead">Built for the phone, where a story has a second to earn the next one.</p></div><div id="short"></div></div></section>
 <dialog aria-labelledby="dn"><div class="bar"><span id="dn"></span><div><button class="btn" id="dx">Close</button></div></div><div id="stage"></div></dialog>
 <style>
-#reddit,#worth{background:#fff;color:#000}#reddit p,#worth p{color:#444}#reddit :focus-visible,#worth :focus-visible{outline-color:#000}
+#reddit{background:#fff;color:#000}#reddit p{color:#444}#reddit :focus-visible{outline-color:#000}
 #reddit{padding-bottom:0}#reddit .lead{margin-top:28px}
 .how{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:0 clamp(32px,6vw,96px);margin-top:clamp(48px,7vw,96px)}
 .stg{position:sticky;top:calc(38px + 11svh);height:78svh;background:#000;color:#fff;overflow:hidden;border-radius:18px}
@@ -123,23 +123,28 @@ dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr)}
 <div><h3>They come to you</h3><p>Readers reach your site already knowing what you do and who it’s for.</p></div>
 <div><h3>That becomes revenue</h3><p>The thread stays in search, so one good answer can keep bringing customers.</p></div></div></div></section>
 <style>
-#worth{padding-top:clamp(72px,9vw,130px)}
-.calc{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px clamp(32px,6vw,96px);margin-top:clamp(40px,6vw,80px);align-items:end}
-.calc label{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:18px 0;border-top:1px solid #ccc;font-size:18px}.calc output{font-weight:700;font-size:20px}
-.calc input{grid-column:1/-1;-webkit-appearance:none;appearance:none;width:100%;height:32px;margin:0;background:linear-gradient(#000,#000) 0 50%/var(--v,50%) 3px no-repeat,linear-gradient(#ccc,#ccc) 0 50%/100% 3px no-repeat;cursor:pointer}
-.calc input::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#000;border:0}.calc input::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:#000;border:0}
-.sum span{font-size:20px}.sum strong{display:block;font-size:clamp(64px,11.5vw,176px);line-height:.95;letter-spacing:-.06em;font-weight:700;margin:8px 0 28px -.04em;white-space:nowrap}
-.path{display:grid;gap:10px;margin-bottom:32px}.path div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;align-items:center;font-size:17px}.path i{display:block;height:34px;background:#000;color:#fff;font-style:normal;font-weight:700;border-radius:4px;transition:width .5s cubic-bezier(.2,.8,.2,1);position:relative}.path i em{position:absolute;left:calc(100% + 10px);top:4px;color:#000;font-style:normal}
-#worth .btn{background:#000;color:#fff}#worth .note{font-size:15px;margin-top:20px;color:#595959}
-@media(max-width:800px){.calc{grid-template-columns:minmax(0,1fr)}}
+#worth{padding-inline:0;overflow:hidden}#worth>*:not(canvas):not(style){margin-inline:var(--g)}
+#worth .lead{margin-top:24px}
+.big{margin-top:clamp(36px,5vw,64px)!important;display:flex;align-items:end;justify-content:space-between;flex-wrap:wrap;gap:20px 40px}
+.big strong{font-size:clamp(84px,19vw,300px);line-height:.82;letter-spacing:-.07em;font-weight:700;white-space:nowrap;margin-left:-.05em}.big span{font-size:clamp(18px,2vw,26px);line-height:1.2;color:var(--soft);order:-1;flex:1 0 100%}
+#flow{display:block;width:100%;height:clamp(220px,34vh,360px);margin-top:clamp(20px,3vw,40px)}
+.stages{display:grid;grid-template-columns:36fr 34fr 30fr}.stages div{font-size:clamp(15px,1.5vw,20px);color:var(--soft)}.stages b{display:block;color:#fff;font-size:clamp(24px,4vw,60px);letter-spacing:-.045em;line-height:1.05}
+.calc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px clamp(20px,3vw,48px);margin-top:clamp(36px,4vw,56px)!important}
+.calc label{display:grid;gap:2px;font-size:17px;color:var(--soft)}.calc output{color:#fff;font-weight:700;font-size:26px;letter-spacing:-.03em}
+.calc input{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0;background:linear-gradient(#fff,#fff) 0 50%/var(--v,50%) 3px no-repeat,linear-gradient(#444,#444) 0 50%/100% 3px no-repeat;cursor:grab}
+.calc input::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:#fff;border:0;transition:transform .2s}.calc input:hover::-webkit-slider-thumb{transform:scale(1.2)}.calc input::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:#fff;border:0}
+.go{display:flex;align-items:center;flex-wrap:wrap;gap:16px 28px;margin-top:clamp(28px,4vw,48px)!important}.go .btn{min-height:60px;border-radius:30px;padding:0 32px;font-size:19px}.go p{font-size:15px}
+@media(max-width:800px){.calc{grid-template-columns:repeat(2,minmax(0,1fr))}.calc label{align-content:end}}
 </style>
-<section id="worth"><h2>What is being the answer worth?</h2><div class="calc"><div>
-<label>People who see you each month<output></output><input id="c1" type="range" min="0" max="100" value="60"></label>
-<label>Who visit your site<output></output><input id="c2" type="range" min="1" max="20" value="6"></label>
-<label>Visitors who buy<output></output><input id="c3" type="range" min="1" max="20" value="6"></label>
-<label>What a customer is worth<output></output><input id="c4" type="range" min="0" max="100" value="45"></label></div>
-<div class="sum" aria-live="polite"><span>Possible monthly revenue</span><strong id="cr"></strong><div class="path"><div>Visits<i><em></em></i></div><div>Customers<i><em></em></i></div></div>
-<a class="btn mail" href="mailto:founder@earlycustomers.com?subject=I%20want%20to%20get%20visible">Get visible</a><p class="note">An estimate from the numbers you set, not a promise of results.</p></div></div></section>
+<section id="worth"><h2>See what you could earn.</h2><p class="lead">Move the sliders to match your business.</p>
+<div class="big"><strong id="cr" aria-live="polite"></strong><span>Possible revenue every month</span></div>
+<div class="calc"><label>People who see you<output></output><input id="c1" type="range" min="0" max="100" value="60"></label>
+<label>Who visit<output></output><input id="c2" type="range" min="1" max="20" value="6"></label>
+<label>Who buy<output></output><input id="c3" type="range" min="1" max="20" value="6"></label>
+<label>Value per customer<output></output><input id="c4" type="range" min="0" max="100" value="45"></label></div>
+<canvas id="flow" aria-hidden="true"></canvas>
+<div class="stages"><div><b id="n1"></b>see you</div><div><b id="n2"></b>visit your site</div><div><b id="n3"></b>become customers</div></div>
+<div class="go"><a class="btn mail" href="mailto:founder@earlycustomers.com?subject=I%20want%20to%20get%20visible">Get visible</a><p>An estimate from the numbers you set, not a promise of results.</p></div></section>
 <style>
 #done{padding:0;height:340svh;position:relative}#done .pin{display:grid;align-content:center;gap:clamp(24px,4.5vh,52px);padding:84px var(--g) 24px}
 .todo{list-style:none;margin:0;padding:0;font-size:min(7vw,3.35svh);font-weight:700;letter-spacing:-.04em;line-height:1.16}
@@ -299,13 +304,25 @@ const f=()=>{const line=innerWidth<=800?innerHeight*.75:innerHeight*.55;let n=0;
 if(!calm)for(let i=0;i<7;i++){const c=document.createElementNS(NS,'ellipse');c.setAttribute('rx',.8);c.setAttribute('ry',.9);c.setAttribute('fill','#fff');const a=document.createElementNS(NS,'animateMotion');a.setAttribute('dur','2.1s');a.setAttribute('begin',i*-.3+'s');a.setAttribute('repeatCount','indefinite');a.setAttribute('path','M38 58C46 58 42 49 51 49');c.append(a);fl.append(c)}}
 
 // ---- what it could be worth: visitor's own numbers, simple multiplication ----
-{const I=[1,2,3,4].map(n=>$('#c'+n)),O=I.map(e=>e.parentElement.querySelector('output')),B=[...document.querySelectorAll('.path i')],num=n=>Math.round(n).toLocaleString('en-US');
-const nice=n=>{const p=10**Math.max(0,Math.floor(Math.log10(n))-1);return Math.round(n/p)*p};let shown=0,id=0;
+{const I=[1,2,3,4].map(n=>$('#c'+n)),O=I.map(e=>e.parentElement.querySelector('output')),num=n=>Math.round(n).toLocaleString('en-US');
+const nice=n=>{const p=10**Math.max(0,Math.floor(Math.log10(n))-1);return Math.round(n/p)*p};let shown=0,id=0,flow;
 const run=()=>{const v=I.map(e=>+e.value),see=nice(1000*1000**(v[0]/100)),a=v[1]/2,b=v[2]/2,w=nice(10*500**(v[3]/100)),vis=see*a/100,cus=vis*b/100,rev=cus*w;
  O[0].textContent=num(see);O[1].textContent=a+'%';O[2].textContent=b+'%';O[3].textContent='$'+num(w);I.forEach(e=>e.style.setProperty('--v',(e.value-e.min)/(e.max-e.min)*100+'%'));
- [vis,cus].forEach((n,i)=>{B[i].style.width=Math.max(2,Math.min(70,Math.log10(n+1)*13))+'%';B[i].firstChild.textContent=num(n)});
+ $('#n1').textContent=num(see);$('#n2').textContent=num(vis);$('#n3').textContent=num(cus);flow={rate:.35+.65*v[0]/100,a:.2+.6*v[1]/20,b:.2+.6*v[2]/20,z:.7+.6*v[3]/100};
  cancelAnimationFrame(id);const go=()=>{shown+=(rev-shown)*.16;if(calm||Math.abs(rev-shown)<1)shown=rev;$('#cr').textContent=shown>=1e6?'$'+(shown/1e6).toFixed(1)+'M':'$'+num(shown);if(shown!==rev)id=requestAnimationFrame(go)};go()};
-I.forEach(e=>e.addEventListener('input',run));run()}
+I.forEach(e=>e.addEventListener('input',run));run();
+// people stream in from the left; some visit, some of those buy. Shares are exaggerated so they can be seen.
+const cv=$('#flow'),g=cv.getContext('2d'),G1=.36,G2=.7,P=[];const born=(p,x)=>{p.x=x;p.y=Math.random()*2-1;p.s=.07+Math.random()*.05;p.r1=Math.random();p.r2=Math.random();p.k=Math.random();p.w=Math.random()*6;p.out=0;p.f=0;return p};
+for(let i=0;i<520;i++){const p=born({},Math.random());if(p.x>G1&&p.r1>.38||p.x>G2&&p.r2>.38)p.x*=G1;P.push(p)}
+const hits=[];let last=0;loop($('#worth'),t=>{const dt=Math.min(.05,t-last||.016);last=t;const W=cv.clientWidth,H=cv.clientHeight,D=DPR();if(cv.width!==Math.round(W*D)||cv.height!==Math.round(H*D)){cv.width=Math.round(W*D);cv.height=Math.round(H*D)}g.setTransform(D,0,0,D,0,0);g.clearRect(0,0,W,H);g.globalAlpha=1;
+ const m=W<760?.72:1,n=W<760?300:520,wd=x=>x<G1?.94-.3*sm((x-.16)/(G1-.16)):x<G2?.64-.34*sm((x-G1-.06)/(G2-G1-.06)):.3-.16*sm((x-G2)/.2);
+ g.strokeStyle='#3d3d3d';g.lineWidth=1;for(const x of[G1,G2]){g.beginPath();g.moveTo(x*W,H*.04);g.lineTo(x*W,H*.96);g.stroke()}
+ for(let i=0;i<n;i++){const p=P[i];if(p.k>flow.rate&&p.x<.02){p.k=Math.random();p.x=Math.random()*.01;continue}
+  if(!calm)p.x+=p.s*dt*(p.out?.35:1);if(!p.out){if(p.x>=G1&&p.x<G1+.03&&p.r1>flow.a)p.out=1;else if(p.x>=G2&&p.x<G2+.03&&p.r2>flow.b)p.out=2}
+  if(p.out){p.f+=dt*.9;if(p.f>=1){born(p,0);continue}}if(p.x>=1){hits.push([W-6,H/2+p.y*wd(1)*H/2,t]);born(p,0);continue}
+  const st=p.x<G1||p.out===1?0:p.x<G2||p.out===2?1:2,y=H/2+(p.y*wd(p.x)*H/2)+Math.sin(t*1.3+p.w)*3+p.f*p.f*H*.22*Math.sign(p.y),R=[1.7,3.1,6.2*flow.z][st]*m,c=[.42,.75,1][st]*(1-p.f)*cl(p.x*14);
+  if(c>0){g.globalAlpha=c;g.fillStyle='#fff';g.beginPath();g.arc(p.x*W,y,R,0,7);g.fill()}}
+ for(let i=hits.length;i--;){const[x,y,s]=hits[i],f=(t-s)/.7;if(f>=1){hits.splice(i,1);continue}g.globalAlpha=1-f;g.strokeStyle='#fff';g.lineWidth=2;g.beginPath();g.arc(x,y,6+f*38,0,7);g.stroke()}g.globalAlpha=1})}
 
 // ---- done for you: the list crosses itself out ----
 {const sec=$('#done'),L=[...sec.querySelectorAll('li')],n=L.length-1;const f=()=>{const p=calm?1:cl(prog(sec)*1.12-.04)*n;let k=0;L.forEach((e,i)=>{const x=i<n?cl((p-i)*1.5):0;e.style.setProperty('--x',x);const ok=x>=.9;e.classList.toggle('ok',ok);k+=ok});
