@@ -14,10 +14,9 @@ window.SITE = {
     { name: "Star Wars",  about: "Explainer", file: "starwars" },
     { name: "Muji",       about: "Explainer", file: "muji" }
   ],
-  // YouTube edits show as stills until they can play. To make one play, add youtube: "the id after v= in its link"
-  // or put name.mp4 in the films folder and remove still: true.
+  // A film can also play from YouTube: add youtube: "the id after v= in its link" to its line.
   long: [
-    { name: "Creator edit", about: "YouTube", file: "yt-creator", still: true },
-    { name: "Finance edit", about: "YouTube", file: "yt-finance", still: true }
+    { name: "Creator edit", about: "YouTube", file: "yt-creator" },
+    { name: "Finance edit", about: "YouTube", file: "yt-finance" }
   ]
 };
