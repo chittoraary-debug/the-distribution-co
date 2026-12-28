@@ -1,6 +1,7 @@
 // Edit this file to update the site.
 window.SITE = {
   email: "founder@earlycustomers.com",
+  booking: "", // your Calendly or Cal.com link. While empty, Book a call opens an email.
   // To add a film: put name.mp4 (full film), name-loop.mp4 (short silent clip)
   // and name.jpg (cover) in the films folder, then add a line here.
   launch: [
