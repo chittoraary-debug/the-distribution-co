@@ -77,7 +77,7 @@ def page(path,title,desc,body,crumbs,kind):
 </main>
 {HT}<footer><div class="fh"><p>You built something good. Let’s get it seen.</p><a href="mailto:{MAIL}">{MAIL}</a></div>
 {links_all([('/','Home')])}
-<p class="ft">© {datetime.date.today().year} The Distribution Co.</p><p class="fw" aria-hidden="true">The Distribution Co.</p></footer>
+<p class="ft"><span>© {datetime.date.today().year} The Distribution Co.</span><a class="ec" href="https://earlycustomers.com" target="_blank" rel="noopener"><img src="/brand/early-customers.svg" alt="" width="29" height="30">An Earlycustomers.com product</a></p><p class="fw" aria-hidden="true">The Distribution Co.</p></footer>
 <script src="/content.js"></script><script src="/pages.js"></script><script src="/sections.js"></script>
 </body></html>
 '''
