@@ -64,7 +64,7 @@ def page(path,title,desc,body,crumbs,kind):
 <meta name="description" content="{q(desc)}">
 <link rel="canonical" href="{B}{path}">
 <meta name="theme-color" content="#000000">
-<meta property="og:type" content="website"><meta property="og:url" content="{B}{path}"><meta property="og:title" content="{q(title)}"><meta property="og:description" content="{q(desc)}"><meta property="og:image" content="{B}/og.png"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website"><meta property="og:url" content="{B}{path}"><meta property="og:title" content="{q(title)}"><meta property="og:description" content="{q(desc)}"><meta property="og:site_name" content="The Distribution Co."><meta property="og:image" content="{B}/share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="The Distribution Co. People don’t buy from the launch video."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{B}/share.png">
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/font.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/pages.css"><link rel="stylesheet" href="/sections.css">
