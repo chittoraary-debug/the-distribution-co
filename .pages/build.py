@@ -65,7 +65,7 @@ def page(path,title,desc,body,crumbs,kind):
 <link rel="canonical" href="{B}{path}">
 <meta name="theme-color" content="#000000">
 <meta property="og:type" content="website"><meta property="og:url" content="{B}{path}"><meta property="og:title" content="{q(title)}"><meta property="og:description" content="{q(desc)}"><meta property="og:image" content="{B}/og.png"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32'/%3E%3Ccircle cx='16' cy='16' r='8' fill='white'/%3E%3C/svg%3E">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/font.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/pages.css"><link rel="stylesheet" href="/sections.css">
 <script type="application/ld+json">{json.dumps(ld,ensure_ascii=False).replace('<','\\u003c')}</script>

@@ -12,7 +12,7 @@ p{color:var(--soft);max-width:36em}.lead{font-size:clamp(20px,1.9vw,25px);line-h
 section{padding:clamp(64px,8.5vw,130px) var(--g)}.w{background:#fff;color:#000}.w p{color:#444}
 .btn{display:inline-flex;align-items:center;min-height:56px;padding:0 28px;border-radius:28px;background:#fff;color:#000;font-weight:600;font-size:18px;text-decoration:none;border:0;cursor:pointer;font-family:inherit}.btn.o{background:none;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}.w .btn:not(.o){background:#000;color:#fff}
 header{position:sticky;top:0;z-index:5;background:#000;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 24px;padding:12px var(--g)}
-header a{text-decoration:none}.logo{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.02em;min-height:44px}.logo::before{content:"";flex:none;width:14px;height:14px;border-radius:50%;background:#fff}
+header a{text-decoration:none}.logo{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.02em;min-height:44px}.logo::before{content:"";flex:none;width:26px;height:26px;background:url(/brand/mark-white.svg) center/contain no-repeat}
 header nav{display:flex;gap:30px;margin-left:auto;font-size:16px}header nav a{display:flex;align-items:center;min-height:44px}header nav a:hover,header nav [aria-current]{text-decoration:underline;text-underline-offset:6px}header .btn{min-height:46px;font-size:16px;padding:0 20px}
 @media(max-width:800px){header nav{order:3;width:100%;margin:0;justify-content:space-between;gap:12px;font-size:15px}}
 .bc{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:16px;color:var(--soft);margin-bottom:clamp(24px,3vw,40px)}.bc a{min-height:28px}.bc li+li::before{content:"/";margin-right:10px}
@@ -35,3 +35,4 @@ footer{background:#fff;color:#000;padding:clamp(44px,5vw,76px) var(--g) 0;overfl
 @media(max-width:1000px){.fa{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:640px){.fa{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 18px}.fa a{padding:7px 0}}
 .ft{border-top:1px solid #000;margin-top:32px;padding:18px 0;font-size:15px;color:#444;max-width:none}.fw{font-size:11.15vw;font-weight:700;letter-spacing:-.06em;line-height:.8;white-space:nowrap;margin:clamp(40px,6vw,90px) 0 0 -.05em;color:#000;max-width:none;padding-bottom:.1em}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important}}
+@media(max-width:480px){header{column-gap:10px}.logo{gap:8px;font-size:16px;white-space:nowrap}.logo::before{width:24px;height:24px}header .btn{padding:0 15px;font-size:15px;white-space:nowrap}}
