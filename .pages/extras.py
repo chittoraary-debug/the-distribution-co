@@ -1,13 +1,13 @@
 # page: (first line of the fourteen-videos section, what the viewer finally does, what comes out of the line, two extra jobs on the done-for-you list)
 X={
-"fintech":("Nobody connects a bank account after one video.","Opened an account.","funded accounts","Explain your fees.","Pass compliance review."),
+"fintech":("Nobody connects a bank account after one video.","Opened an account.","funded accounts","Explain your fees.","Prepare it for compliance."),
 "crypto":("Nobody trusts a wallet after one thread.","Connected their wallet.","active wallets","Explain the risk plainly.","Answer the hard questions."),
 "ai-tools":("Nobody adds another AI tool after one demo.","Used it on real work.","active users","Record one real task.","Compare it with a chatbot."),
 "developer-tools":("Developers don’t install after one post.","Shipped with it.","installs that stick","Record the terminal demo.","Show the benchmark method."),
 "cybersecurity":("Security teams don’t switch after one video.","Booked the technical call.","qualified demos","Explain one attack clearly.","Say what you don’t cover."),
 "hr-tech":("HR doesn’t change systems after one demo.","Set a rollout date.","rollouts","Film day one for staff.","Write the clip for managers."),
 "edtech":("Parents and schools don’t sign up after one video.","Started the first lesson.","finished lessons","Follow the school calendar.","Show teachers the setup."),
-"healthtech":("Clinics don’t trust you after one video.","Brought their clinic on.","active clinics and patients","Answer the privacy questions.","Pass clinical review."),
+"healthtech":("Clinics don’t trust you after one video.","Brought their clinic on.","active clinics and patients","Answer the privacy questions.","Prepare it for clinical review."),
 "legaltech":("Lawyers don’t trust one video. They want fourteen.","Signed after reading everything.","firms that stay","Check every claim twice.","Show where humans review."),
 "proptech":("Landlords don’t switch after one tour.","Moved their units over.","units on your platform","Film the product tour.","Answer one landlord question a week."),
 "marketing-software":("Marketers can ignore a first video. It’s their job.","Connected a live account.","connected accounts","Tear down a real campaign.","Source every result."),
@@ -71,4 +71,10 @@ X={
 "industry":("In every market, nobody buys the first time.","Bought.","customers","Learn your market.","Find its doubts."),
 "use-case":("Whatever the goal, one video won’t do it.","Bought.","customers","Pick the right job first.","Measure what matters."),
 "service":("One great piece is a start. Not a plan.","Bought.","customers","Choose the right format.","Keep every piece connected."),
+"renewals":("Nobody renews because of one email.","Renewed without a discount.","customers who stay","Spot who’s going quiet.","Show them what changed."),
+"what-to-post":("One good guess isn’t a plan.","Said “this is exactly my problem.”","content with a reason","Read what buyers say.","Drop what didn’t work."),
+"reviews":("One review doesn’t convince anyone.","Read the reviews, and bought.","buyers who trust you","Ask at the right moment.","Reply to every review."),
+"aeo-geo":("One mention won’t get you recommended.","Asked AI, and heard your name.","buyers who heard about you from AI","Ask what buyers ask.","Fix what AI gets wrong."),
+"social-tracking":("One post can’t tell you what buyers want.","Felt understood, and signed up.","ideas worth making","Collect what’s being said.","Read it properly."),
+"revenue-tracking":("One click never tells the whole story.","Paid. And you know why.","customers you can trace","Tag everything.","Do more of what paid."),
 }

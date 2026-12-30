@@ -41,13 +41,24 @@ for(const id of['launch','short','long'])for(const v of [...(S[id]||[])].sort((a
  if(v.file&&!v.still&&!v.youtube&&!calm){const p=el('video');p.dataset.src=`/films/${v.file}-loop.mp4`;p.muted=p.loop=p.playsInline=true;p.preload='none';m.append(p);io.observe(p)}
  m.append(el('i'));c.append(el('span',v.about));b.append(m,c);if(play)b.onclick=()=>open(v);$('#'+id).append(b)}}
 
+// ---- credibility: the scene follows the step you are reading ----
+{const st=$('.stg'),d=[...document.querySelectorAll('.stp>div')];
+const f=()=>{const line=innerWidth<=800?innerHeight*.78:innerHeight*.55;let n=0;d.forEach((e,i)=>{if(e.getBoundingClientRect().top<line)n=i});d.forEach((e,i)=>e.classList.toggle('on',i===n));if(st.dataset.s!=n+1)st.dataset.s=n+1};addEventListener('scroll',f,{passive:true});f()}
+
+// ---- why us: five salaries add up, then fold into one dot ----
+{const sec=$('#why'),pin=sec.querySelector('.pin'),L=[...sec.querySelectorAll('.roles li')],V=L.map(e=>+e.querySelector('span').textContent.replace(/\D/g,'')),T=$('#pay'),tb=sec.querySelector('.tot'),dc=sec.querySelector('.disc'),us=sec.querySelector('.us'),h=sec.querySelector('h2');
+const f=()=>{const p=calm?.5:prog(sec),k=sm((p-.52)/.16),z=sm((p-.6)/.16),o=sm((p-.74)/.08),H=pin.clientHeight;let sum=0;
+ L.forEach((e,i)=>{const a=sm((p-.02-i*.07)/.07);sum+=V[i]*a;const y=(H/2-e.offsetTop-e.offsetHeight/2)*k;e.style.opacity=a*(1-sm((p-.6)/.06));e.style.transform=`translateY(${(1-a)*40+y}px) scale(${1-k*.85})`});
+ T.textContent='$'+Math.round(sum).toLocaleString('en-US');h.style.opacity=tb.style.opacity=1-k;tb.style.visibility=k>.95?'hidden':'';
+ dc.style.transform=`scale(${sm((p-.55)/.07)*.6+z*Math.hypot(innerWidth,H)/92})`;us.style.opacity=o;us.style.visibility=o>0?'visible':'hidden';us.style.transform=`translateY(${(1-o)*30}px)`};addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f()}
+
+// ---- outcomes: each line lights up as you reach it ----
+{const L=[...document.querySelectorAll('.oc>div')],f=()=>L.forEach(e=>e.classList.toggle('on',calm||e.getBoundingClientRect().top<innerHeight*.72));addEventListener('scroll',f,{passive:true});f()}
+
 // ---- done for you: the list crosses itself out ----
 {const sec=$('#done'),L=[...sec.querySelectorAll('li')],n=L.length-1;const f=()=>{const p=calm?1:cl(prog(sec)*1.12-.04)*n;let k=0;L.forEach((e,i)=>{const x=i<n?cl((p-i)*1.5):0;e.style.setProperty('--x',x);const ok=x>=.9;e.classList.toggle('ok',ok);k+=ok});
  $('#lc').textContent=n+1-k;$('#lt').textContent=k===n?'thing left for you':'things on your list'};addEventListener('scroll',f,{passive:true});f()}
 
-// ---- pricing: switch between SaaS and D2C ----
-{const T=[...document.querySelectorAll('.sw button')],pick=(b,f)=>{T.forEach(t=>{const on=t===b;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;$('#'+t.getAttribute('aria-controls')).hidden=!on});if(f)b.focus()};
-T.forEach((b,i)=>{b.onclick=()=>pick(b);b.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();pick(T[1-i],1)}}});}
 // opens the visitor's mail app; also copies the address for anyone without one
 if(S.email){const n=el('p','','toast');n.setAttribute('role','status');document.body.append(n);let h;document.addEventListener('click',e=>{if(!e.target.closest('a[href^="mailto:"]'))return;const say=m=>{n.textContent=m;n.classList.add('on');clearTimeout(h);h=setTimeout(()=>n.classList.remove('on'),5000)};
  navigator.clipboard?.writeText(S.email).then(()=>say('Opening your email. Address copied: '+S.email),()=>say('Email us at '+S.email))})}
