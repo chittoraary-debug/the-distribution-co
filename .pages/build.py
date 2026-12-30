@@ -1,6 +1,6 @@
 """Builds the industry, use case and service pages and sitemap.xml. Run: python3 .pages/build.py
 Edit the text in industries.py, usecases.py, services.py and extras.py.
-The fourteen, pipeline, films, credibility, why us, outcomes, done-for-you and pricing sections are copied from index.html, so change them there and rebuild.
+The fourteen, pipeline, films, credibility, tools, why us, done-for-you and pricing sections are copied from index.html, so change them there and rebuild.
 In index.html itself only the link lists between the two footer comments are rewritten."""
 import os,re,json,html,shutil,datetime,sys
 from urllib.parse import quote
@@ -16,7 +16,7 @@ def one(t,a,b):
     assert t.count(a)==1,(t.count(a),a);return t.replace(a,b)
 sec=lambda i:re.search(rf'<section id="{i}".*?</section>',land,re.S)[0]
 root=lambda t:re.sub(r'(["`\'])(films|logos|brand)/',r'\1/\2/',t)
-L14,LINE,FILMS,CRED,WHY,TEAM,OUT,DONE,PRICE=(root(sec(i)) for i in('fourteen','line','films','credibility','why','team','outcomes','done','pricing'));DLG=re.search('<dialog.*?</dialog>',land,re.S)[0];HT=re.search('<div class="ht" .*?</div>',land)[0]
+L14,LINE,FILMS,CRED,TOOLS,WHY,DONE,PRICE=(root(sec(i)) for i in('fourteen','line','films','credibility','tools','why','done','pricing'));DLG=re.search('<dialog.*?</dialog>',land,re.S)[0];HT=re.search('<div class="ht" .*?</div>',land)[0];HF=HT.replace('class="ht"','class="ht f"')
 for a,b in {'#films">Watch our films':'/service/launch-films">About our films','#youtube">See the edits':'/service/youtube-editing">About our edits','#films">Watch the clips':'/service/short-form-video">About our clips','#credibility">See why it matters':'/service/reddit-marketing">How we do Reddit','#done">See what we handle':'/service/linkedin-content">About our posts','#worth">See what you could earn':'/">See what you could earn'}.items(): LINE=one(LINE,'href="'+a,'href="'+b)
 up=lambda t:t[0].upper()+t[1:]
 def shared(k,study,name,film,ideas=None,low=None,ask=None):
@@ -25,23 +25,23 @@ def shared(k,study,name,film,ideas=None,low=None,ask=None):
     b=one(LINE,'Customers come out.',q(up(out))+(' comes out.' if out.startswith(('a ','content')) else ' come out.'))
     b=one(b,'Then our team finds the gap, and what you can say that nobody else has.',q(study))
     if out!='customers': b=one(b,'Demos, trials, customers and revenue,',q(up(out))+' and revenue,')
-    c=one(FILMS,'Launch films, vertical explainers and YouTube edits.','Launch films, vertical explainers and YouTube edits. Pick a style and we’ll make yours.').replace('<section id="films"',f'<section id="films" data-first="{film}"')
+    c=one(FILMS,'All made by our own team.','Pick a style and we’ll make yours.').replace('<section id="films"',f'<section id="films" data-first="{film}"')
     d=one(DONE,'Script the film.',q(t1));d=one(d,'Do it again next month.',q(t2));g=one(CRED,'What’s the best tool for this problem?',q(ask)) if ask else CRED
     if ask: g=one(g,'For this, look at <mark>Your product</mark>. Customers rate it well, and people on Reddit recommend it for exactly this problem.','<mark>Your product</mark> comes up often here. Customers rate it well, and people on Reddit say it does what it promises.')
-    e=one(PRICE,'You pay for what moves your product forward, not for a menu.',f'We talk first, then quote for the work that brings you {q(out)}.')
+    e=one(PRICE,'Just the work that moves your product forward.',f'We talk first, then quote for the work that brings you {q(out)}.')
     if low:
         e=one(one(e,'Pricing that fits your SaaS.',f'Pricing that fits {q(low)}.'),'For SaaS and tech',f'For {q(low)}')
         i=re.findall('<li>.*?</li>',e.split('</ul>')[0]);e=one(e,''.join(i),''.join(f'<li>{q(t)}</li>' for t in ideas)+i[0]+''.join(i[3:]))
-    return a+b+c+DLG+g+WHY+TEAM+OUT+d+bk(e)
+    return a+HF+b+c+DLG+HT+g+HF+TOOLS+HT+WHY+d+bk(e)
 # the matching styles and scripts
 css=land.split('<style>');blk=lambda m:next(x.split('</style>')[0] for x in css if m in x)
 hero_css=[l for l in blk('#hero{height').splitlines() if l.startswith('.pin')]
-open(R+'/sections.css','w').write('/* Made by .pages/build.py from index.html. Edit index.html, not this file. */\n#line h2,#films h2,#credibility>h2,#outcomes h2,#done h2,#pricing h2{font-size:clamp(42px,8vw,108px);line-height:.96}\n'+'\n'.join(hero_css)+'\n'+'\n'.join(l for l in blk('#fourteen{').splitlines() if not l.startswith(('#after','@media(min-width:761px){#after','@media(max-width:760px){#after')))+blk('#films{padding-bottom')+blk('#credibility{')+blk('#why{padding')+blk('#outcomes{padding')+blk('#done{padding')+'\n'.join(l for l in blk('#pricing .lead').splitlines() if l.startswith(('#pricing','.pc','@media(max-width:860px)')))+'\n'+blk('.toast{')+'\n@media(max-width:800px){#done .pin{padding-top:116px}#fourteen .pin,#why .pin{padding-top:max(136px,14svh)}.stg{top:128px}}\n')
+open(R+'/sections.css','w').write('/* Made by .pages/build.py from index.html. Edit index.html, not this file. */\n#line h2,#films h2,#credibility>h2,#tools h2,#done h2,#pricing h2{font-size:clamp(42px,8vw,108px);line-height:.96}\n'+'\n'.join(hero_css)+'\n'+'\n'.join(l for l in blk('#fourteen{').splitlines() if not l.startswith(('#after','@media(min-width:761px){#after','@media(max-width:760px){#after')))+blk('#films{padding-bottom')+blk('#credibility{')+blk('#why{padding')+blk('#tools{padding')+blk('#done{padding')+'\n'.join(l for l in blk('#pricing .lead').splitlines() if l.startswith(('#pricing','.pc','@media(max-width:860px)')))+'\n'+blk('.toast{')+'\n@media(max-width:800px){#done .pin{padding-top:116px}#fourteen .pin,#why .pin{padding-top:max(136px,14svh)}.stg{top:128px}}\n')
 js=re.search(r'\n<script>\{\n(.*)\}</script></body>',land,re.S)[1];parts=re.split(r'\n(?=// ---- )',js);part=lambda m:root(next(x for x in parts if x.startswith('// ---- '+m)))
 j14=one(part('fourteen'),"'People don’t buy from the first video.'","H0");j14=one(j14,"let was=0;","H0=h.textContent;let was=0;")
 jf=one(part('films'),"for(const v of S[id]||[])","for(const v of [...(S[id]||[])].sort((a,b)=>(b.file===$('#films').dataset.first)-(a.file===$('#films').dataset.first)))")
 toast=one(root(re.search(r"// opens the visitor's mail app.*",js,re.S)[0]),"'.mail,.book[data-m]'","'a[href^=\"mailto:\"]'")
-open(R+'/sections.js','w').write('// Made by .pages/build.py from index.html. Edit index.html, not this file.\n{\n'+parts[0].split("$('#yr')")[0]+'\n'+'\n'.join([j14,part('the line'),jf,part('credibility'),part('why us'),part('outcomes'),part('done for you'),toast])+'\n}\n')
+open(R+'/sections.js','w').write('// Made by .pages/build.py from index.html. Edit index.html, not this file.\n{\n'+parts[0].split("$('#yr')")[0]+'\n'+'\n'.join([j14,part('the line'),jf,part('credibility'),part('why us'),part('tools'),part('done for you'),toast])+'\n}\n')
 HUB={'industry':'Industries','use-case':'Use cases','service':'Services'}
 book=lambda n:f'<a class="btn book" href="mailto:{MAIL}?subject={quote("Book a call: "+n)}&amp;body={quote("Brand:"+chr(10)+"Website:"+chr(10)+"What we sell:"+chr(10)+"Good times for a call (with time zone):"+chr(10))}">Book a call</a>'
 GR=[('Launching something',['product-launch','after-launch','product-hunt-launch','feature-launch','app-launch','waitlist','rebrand','funding-announcement']),('Getting found',['found-on-reddit','reddit-reputation','ai-answers','competitor-comparison','new-category','new-market','founder-led-content']),('Winning and keeping customers',['first-100-customers','demo-bookings','free-trial-signups','renewals','customer-education','what-to-post','low-ad-budget','ad-fatigue','one-video-into-many'])]
@@ -120,7 +120,7 @@ idx=lambda k,L:'<div class="idx">'+''.join(f'<a href="/{k}/{x[0]}"><b>{q(x[1])}<
 def hub(k,h1,intro,desc,title,body,n): c=[('Home','/'),(HUB[k],f'/{k}')];page(f'/{k}',title,desc,hero(c,h1,intro,n)+body,c,k)
 hub('industry','Every software market has its own doubts.','Find yours. Each page covers what your buyers ask, what we’d make first and where we’d be careful.',f'Marketing for SaaS and tech companies in {len(I)} markets: what buyers ask in each one, and what we would make first.','SaaS and tech industries we work with | The Distribution Co.','<section class="w"><h2>SaaS and tech</h2>'+idx('industry',I)+'</section>'+shared('industry','We learn your market: what buyers ask, what they doubt and what makes them care.','Industries','skai'),2)
 hub('use-case','What are you trying to do?','Start with the job. Each page has a simple plan, the usual mistake and what to measure.','Marketing use cases: launches, Reddit, demo bookings, renewals and more, each with a plan, a common mistake and what to measure.','Marketing use cases and plans | The Distribution Co.',''.join(f'<section{" class=w" if n%2==0 else ""}><h2>{a}</h2>{idx("use-case",[UN[y] for y in g])}</section>' for n,(a,g) in enumerate(GR))+shared('use-case','Then we find the gap, and choose what to make for the job you picked.','Use cases','create'),4)
-hub('service','One team for all of it.','From knowing what to post to showing you the revenue. Take one, or run them together.','Services for SaaS and tech: films, content, Reddit, reviews, AEO and GEO, social tracking and revenue tracking, all done for you.','Services: content, credibility, tracking | The Distribution Co.','<section class="w"><h2>What we make</h2>'+idx('service',[x for x in S if x[0] not in TR])+'</section><section><h2>How we make it count</h2>'+idx('service',[SN[x] for x in TR])+'</section>'+shared('service','Then we choose the formats that fit what we found.','Services','flowly'),0)
+hub('service','One team for all of it.','From knowing what to post to showing you the revenue, all on tools we built in-house. Take one, or run them together.','Services for SaaS and tech: films, content, Reddit, reviews, AEO and GEO, social tracking and revenue tracking, all done for you.','Services: content, credibility, tracking | The Distribution Co.','<section class="w"><h2>What we make</h2>'+idx('service',[x for x in S if x[0] not in TR])+'</section><section><h2>How we make it count</h2>'+idx('service',[SN[x] for x in TR])+'</section>'+shared('service','Then we choose the formats that fit what we found.','Services','flowly'),0)
 # pages from the old consumer-brand version: send visitors and Google to the right place
 OLD={'industry':'skincare haircare fashion jewelry supplements food-and-snacks coffee-and-tea pet-products home-decor baby-products fitness-equipment consumer-electronics sleep-and-mattress outdoor-gear','use-case':'seasonal-sale new-drop repeat-orders'}
 for k,v in OLD.items():

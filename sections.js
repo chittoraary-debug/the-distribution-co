@@ -52,8 +52,8 @@ const f=()=>{const p=calm?.5:prog(sec),k=sm((p-.52)/.16),z=sm((p-.6)/.16),o=sm((
  T.textContent='$'+Math.round(sum).toLocaleString('en-US');h.style.opacity=tb.style.opacity=1-k;tb.style.visibility=k>.95?'hidden':'';
  dc.style.transform=`scale(${sm((p-.55)/.07)*.6+z*Math.hypot(innerWidth,H)/92})`;us.style.opacity=o;us.style.visibility=o>0?'visible':'hidden';us.style.transform=`translateY(${(1-o)*30}px)`};addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f()}
 
-// ---- outcomes: each line lights up as you reach it ----
-{const L=[...document.querySelectorAll('.oc>div')],f=()=>L.forEach(e=>e.classList.toggle('on',calm||e.getBoundingClientRect().top<innerHeight*.72));addEventListener('scroll',f,{passive:true});f()}
+// ---- tools: each panel comes alive when you reach it ----
+{const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}}),{threshold:.35});document.querySelectorAll('.tk').forEach(e=>io.observe(e))}
 
 // ---- done for you: the list crosses itself out ----
 {const sec=$('#done'),L=[...sec.querySelectorAll('li')],n=L.length-1;const f=()=>{const p=calm?1:cl(prog(sec)*1.12-.04)*n;let k=0;L.forEach((e,i)=>{const x=i<n?cl((p-i)*1.5):0;e.style.setProperty('--x',x);const ok=x>=.9;e.classList.toggle('ok',ok);k+=ok});

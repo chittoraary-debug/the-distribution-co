@@ -5,6 +5,7 @@ window.SITE = {
   // To add a film: put name.mp4 (full film), name-loop.mp4 (short silent clip)
   // and name.jpg (cover) in the films folder, then add a line here.
   launch: [
+    { name: "Early Customers", about: "Launch film", file: "earlycustomers" },
     { name: "Skai.trade", about: "Launch film", file: "skai" },
     { name: "Create",     about: "Launch film", file: "create" },
     { name: "Skedul",     about: "Launch film", file: "skedul" },
