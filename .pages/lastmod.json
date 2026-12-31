@@ -1,0 +1,246 @@
+{
+"/": [
+"2578b873cd00787d",
+"2026-12-31"
+],
+"/industry": [
+"5c520068804314bd",
+"2026-12-31"
+],
+"/industry/ai-tools": [
+"8060d94a5644da1c",
+"2026-12-31"
+],
+"/industry/analytics": [
+"596a479e1b26be75",
+"2026-12-31"
+],
+"/industry/crypto": [
+"48fd303f65d5eec1",
+"2026-12-31"
+],
+"/industry/cybersecurity": [
+"1d71605738cd5dac",
+"2026-12-31"
+],
+"/industry/developer-tools": [
+"e74e605d5d97c917",
+"2026-12-31"
+],
+"/industry/ecommerce-software": [
+"9daa4211547b3d20",
+"2026-12-31"
+],
+"/industry/edtech": [
+"27b247541b61964b",
+"2026-12-31"
+],
+"/industry/fintech": [
+"f9d4cb732975480f",
+"2026-12-31"
+],
+"/industry/healthtech": [
+"941aea8b44faba92",
+"2026-12-31"
+],
+"/industry/hr-tech": [
+"78187234aa14c069",
+"2026-12-31"
+],
+"/industry/legaltech": [
+"0893b2b3e4786ba0",
+"2026-12-31"
+],
+"/industry/logistics": [
+"64bda044f3f07797",
+"2026-12-31"
+],
+"/industry/marketing-software": [
+"f4626b51d851ab73",
+"2026-12-31"
+],
+"/industry/project-management": [
+"eab0ec0a6d64f15b",
+"2026-12-31"
+],
+"/industry/proptech": [
+"9d3250ca4b80c929",
+"2026-12-31"
+],
+"/industry/sales-software": [
+"5699861198b92f9d",
+"2026-12-31"
+],
+"/service": [
+"d7e563e60b60142b",
+"2026-12-31"
+],
+"/service/ad-creative": [
+"cc7730f87ed93dae",
+"2026-12-31"
+],
+"/service/aeo-geo": [
+"580c76a968e5c21f",
+"2026-12-31"
+],
+"/service/content-repurposing": [
+"37bcecefb60859ec",
+"2026-12-31"
+],
+"/service/explainer-videos": [
+"b10568826cae40b7",
+"2026-12-31"
+],
+"/service/launch-films": [
+"89f9568a4cd9f7dd",
+"2026-12-31"
+],
+"/service/linkedin-content": [
+"cdf0c73271c9a65e",
+"2026-12-31"
+],
+"/service/map-animation": [
+"51f0b9c31faf954a",
+"2026-12-31"
+],
+"/service/motion-graphics": [
+"094ac8b380df56e7",
+"2026-12-31"
+],
+"/service/product-demo-videos": [
+"caa96d52b75ace10",
+"2026-12-31"
+],
+"/service/reddit-marketing": [
+"d3a6d6be6a152adb",
+"2026-12-31"
+],
+"/service/revenue-tracking": [
+"d64fb1d0bc08ac9f",
+"2026-12-31"
+],
+"/service/reviews": [
+"ff557dc74f280d69",
+"2026-12-31"
+],
+"/service/short-form-video": [
+"0babdeca6bb95a4c",
+"2026-12-31"
+],
+"/service/social-tracking": [
+"4e673914bbf0717c",
+"2026-12-31"
+],
+"/service/talking-head-editing": [
+"cc0961f4f912209b",
+"2026-12-31"
+],
+"/service/x-content": [
+"f41cfe66c71540b1",
+"2026-12-31"
+],
+"/service/youtube-editing": [
+"8e5c3ad165f8934c",
+"2026-12-31"
+],
+"/use-case": [
+"95b94286ef000bc8",
+"2026-12-31"
+],
+"/use-case/ad-fatigue": [
+"277258dec9495d9a",
+"2026-12-31"
+],
+"/use-case/after-launch": [
+"582a13fcf6f10012",
+"2026-12-31"
+],
+"/use-case/ai-answers": [
+"0979c02345870832",
+"2026-12-31"
+],
+"/use-case/app-launch": [
+"44bdc9f5ae83c932",
+"2026-12-31"
+],
+"/use-case/competitor-comparison": [
+"5339602df2e9aca0",
+"2026-12-31"
+],
+"/use-case/customer-education": [
+"de7b3a3c7fb388b6",
+"2026-12-31"
+],
+"/use-case/demo-bookings": [
+"3dcd66926bac5237",
+"2026-12-31"
+],
+"/use-case/feature-launch": [
+"5e58ac5b851fa2c4",
+"2026-12-31"
+],
+"/use-case/first-100-customers": [
+"01e3a64125cadfff",
+"2026-12-31"
+],
+"/use-case/found-on-reddit": [
+"4373d3a704bec9f0",
+"2026-12-31"
+],
+"/use-case/founder-led-content": [
+"05b2581ecfd8ef7e",
+"2026-12-31"
+],
+"/use-case/free-trial-signups": [
+"86d948aba356085d",
+"2026-12-31"
+],
+"/use-case/funding-announcement": [
+"84d4a5d11e360988",
+"2026-12-31"
+],
+"/use-case/low-ad-budget": [
+"b575339113422bc5",
+"2026-12-31"
+],
+"/use-case/new-category": [
+"ae6618e3c6c44086",
+"2026-12-31"
+],
+"/use-case/new-market": [
+"0b7d11eaf927ddf2",
+"2026-12-31"
+],
+"/use-case/one-video-into-many": [
+"cb2627236af1aece",
+"2026-12-31"
+],
+"/use-case/product-hunt-launch": [
+"9d8744cdade12c3d",
+"2026-12-31"
+],
+"/use-case/product-launch": [
+"b3186635e05da4dc",
+"2026-12-31"
+],
+"/use-case/rebrand": [
+"96f4751621800d13",
+"2026-12-31"
+],
+"/use-case/reddit-reputation": [
+"6e187fcb2f875f61",
+"2026-12-31"
+],
+"/use-case/renewals": [
+"7165ecb031032819",
+"2026-12-31"
+],
+"/use-case/waitlist": [
+"8566494bea4fb7b7",
+"2026-12-31"
+],
+"/use-case/what-to-post": [
+"5eca9d73215a4d69",
+"2026-12-31"
+]
+}

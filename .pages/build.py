@@ -54,6 +54,7 @@ def links_all(company):
     uc=lambda a:[(f'/use-case/{y}',UN[y][1]) for y in a]
     return '<div class="fa">'+col('Content',[(f'/service/{x[0]}',x[1]) for x in S if x[0] not in TR])+col('Credibility and tracking',[(f'/service/{x}',SN[x][1]) for x in TR])+col('Industries',ind('saas'))+col('Use cases: launches',uc(GR[0][1]))+col('Use cases: growth',uc(GR[1][1]+GR[2][1]))+col('Company',company+[('/industry','All industries'),('/use-case','All use cases'),('/service','All services')])+'</div>'
 def page(path,title,desc,body,crumbs,kind):
+    if len(title)>65:title=title.replace(', done for you |',' |').replace(': how to plan it |',' |')  # keep titles short enough to show in full
     ld={'@context':'https://schema.org','@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':n+1,'name':a,'item':B+(b if b!='/' else '/')} for n,(a,b) in enumerate(crumbs)]}
     cur=lambda k:' aria-current="page"' if kind==k else ''
     h=f'''<!DOCTYPE html>
@@ -61,9 +62,10 @@ def page(path,title,desc,body,crumbs,kind):
 <title>{q(title)}</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="{q(desc)}">
+<meta name="robots" content="index, follow">
 <link rel="canonical" href="{B}{path}">
 <meta name="theme-color" content="#000000">
-<meta property="og:type" content="website"><meta property="og:url" content="{B}{path}"><meta property="og:title" content="{q(title)}"><meta property="og:description" content="{q(desc)}"><meta property="og:site_name" content="The Distribution Co."><meta property="og:image" content="{B}/share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="The Distribution Co. People don’t buy from the launch video."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{B}/share.png">
+<meta property="og:type" content="website"><meta property="og:url" content="{B}{path}"><meta property="og:title" content="{q(title)}"><meta property="og:description" content="{q(desc)}"><meta property="og:site_name" content="The Distribution Co."><meta property="og:image" content="{B}/share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="The Distribution Co. People don’t buy from the launch video."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{q(title)}"><meta name="twitter:description" content="{q(desc)}"><meta name="twitter:image" content="{B}/share.png">
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/font.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/pages.css"><link rel="stylesheet" href="/sections.css">
@@ -126,8 +128,16 @@ OLD={'industry':'skincare haircare fashion jewelry supplements food-and-snacks c
 for k,v in OLD.items():
     for x in v.split():
         d=f'{R}/{k}/{x}';os.makedirs(d,exist_ok=True);open(d+'/index.html','w').write(f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>This page has moved</title><link rel="canonical" href="{B}/{k}"><meta http-equiv="refresh" content="0;url=/{k}"></head><body><p>This page has moved to <a href="/{k}">{HUB[k]}</a>.</p></body></html>')
-t=datetime.date.today().isoformat();P=['/']+sorted(URLS,key=lambda u:(u.split('/')[1],u))
-open(R+'/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{B}{u}</loc><lastmod>{t}</lastmod></url>\n' for u in P)+'</urlset>\n')
+t=datetime.date.today().isoformat()
+# lastmod only moves when that page's HTML really changed
+import hashlib
+LM=os.path.join(R,'.pages/lastmod.json');old=json.load(open(LM)) if os.path.exists(LM) else {}
+P=['/']+sorted(URLS,key=lambda u:(u.split('/')[1],u))
+new={}
+for u in P:
+    h=hashlib.sha256(open(R+(u if u!='/' else '')+'/index.html','rb').read()).hexdigest()[:16];o=old.get(u);new[u]=o if o and o[0]==h else [h,t]
+json.dump(new,open(LM,'w'),indent=0)
+open(R+'/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{B}{u}</loc><lastmod>{new[u][1]}</lastmod></url>\n' for u in P)+'</urlset>\n')
 print(len(URLS),'pages,',len(P),'sitemap addresses')
 new=re.sub(r'<!-- all pages -->.*?<!-- /all pages -->',lambda m:'<!-- all pages -->'+links_all([('#hero','The story'),('#who','Who it’s for'),('#pricing','Pricing'),('#faq','Questions')])+'<!-- /all pages -->',land,flags=re.S)
 open(R+'/index.html','w').write(new)
