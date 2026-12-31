@@ -2,5 +2,62 @@ services:
   - type: web
     name: the-distribution-co
     runtime: static
-    buildCommand: ""
-    staticPublishPath: .
+    repo: https://github.com/chittoraary-debug/the-distribution-co
+    branch: main
+    buildCommand: echo "Static site, nothing to build"
+    staticPublishPath: ./
+    domains:
+      - thedistributionco.com
+    renderSubdomainPolicy: disabled
+    routes:
+      - type: redirect
+        source: /industry/baby-products
+        destination: /industry
+      - type: redirect
+        source: /industry/coffee-and-tea
+        destination: /industry
+      - type: redirect
+        source: /industry/consumer-electronics
+        destination: /industry
+      - type: redirect
+        source: /industry/fashion
+        destination: /industry
+      - type: redirect
+        source: /industry/fitness-equipment
+        destination: /industry
+      - type: redirect
+        source: /industry/food-and-snacks
+        destination: /industry
+      - type: redirect
+        source: /industry/haircare
+        destination: /industry
+      - type: redirect
+        source: /industry/home-decor
+        destination: /industry
+      - type: redirect
+        source: /industry/jewelry
+        destination: /industry
+      - type: redirect
+        source: /industry/outdoor-gear
+        destination: /industry
+      - type: redirect
+        source: /industry/pet-products
+        destination: /industry
+      - type: redirect
+        source: /industry/skincare
+        destination: /industry
+      - type: redirect
+        source: /industry/sleep-and-mattress
+        destination: /industry
+      - type: redirect
+        source: /industry/supplements
+        destination: /industry
+      - type: redirect
+        source: /use-case/new-drop
+        destination: /use-case
+      - type: redirect
+        source: /use-case/repeat-orders
+        destination: /use-case
+      - type: redirect
+        source: /use-case/seasonal-sale
+        destination: /use-case
