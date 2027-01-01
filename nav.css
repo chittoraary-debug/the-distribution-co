@@ -18,3 +18,5 @@ header nav a:not(.btn):hover{transform:translateY(-2px)}header nav [aria-current
 header .mb{display:none}
 @media(max-width:1239px){header nav>a:not(.btn){display:none}header .mb{display:block;margin-left:0}header nav{gap:8px}}
 @media(prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+/* nine menu words still fit on a small laptop */
+@media(min-width:1240px) and (max-width:1420px){header nav{gap:0}header nav a:not(.btn){padding:0 8px;font-size:15px}header nav a:not(.btn):hover::after,header nav a:not(.btn):focus-visible::after{width:calc(100% - 16px);margin-left:calc(-50% + 8px)}}

@@ -1,270 +1,354 @@
 {
 "/": [
-"7a10191a60bba0d4",
+"5742979978ac9258",
 "2027-01-01"
 ],
 "/ai-answers": [
-"2241c138d7af8d69",
+"0864d0e06bcbd39d",
 "2027-01-01"
 ],
 "/films": [
-"a7536c208b70a312",
+"4149b293f7572811",
 "2027-01-01"
 ],
 "/how-it-works": [
-"9e97925399b8f799",
+"1985d74d3bb9aebd",
 "2027-01-01"
 ],
 "/industry": [
-"27c26deb8c540055",
+"b2ab1714ba5adc4d",
 "2027-01-01"
 ],
 "/industry/ai-tools": [
-"79fcb47b9a084a02",
+"fe9ab6cc9baef64b",
 "2027-01-01"
 ],
 "/industry/analytics": [
-"ed8dc50f66e26e8f",
+"6ca23ecd508194a3",
 "2027-01-01"
 ],
 "/industry/crypto": [
-"faa129a27e95dd01",
+"fe22746fd4e96090",
 "2027-01-01"
 ],
 "/industry/cybersecurity": [
-"dc436b582a099694",
+"2d45341bf8642027",
 "2027-01-01"
 ],
 "/industry/developer-tools": [
-"b0cf371fecc78c25",
+"e662e06d14d5e860",
 "2027-01-01"
 ],
 "/industry/ecommerce-software": [
-"1a6d2b7b29602e92",
+"eebed4296b9d2fbd",
 "2027-01-01"
 ],
 "/industry/edtech": [
-"133253d661afba1a",
+"06c5e9926125911d",
 "2027-01-01"
 ],
 "/industry/fintech": [
-"3f29c968b9ba0520",
+"70d6e3794a4f538a",
 "2027-01-01"
 ],
 "/industry/healthtech": [
-"4fc4a4eb92bf4a91",
+"724d24810f9897ba",
 "2027-01-01"
 ],
 "/industry/hr-tech": [
-"79ed11455f8d6386",
+"a4a991c96bf49a4d",
 "2027-01-01"
 ],
 "/industry/legaltech": [
-"f4385eb3592f42d8",
+"13a73406c9ffd99c",
 "2027-01-01"
 ],
 "/industry/logistics": [
-"dff1f106a70ec81e",
+"424016c1b9231709",
 "2027-01-01"
 ],
 "/industry/marketing-software": [
-"4f6abf9132b0949f",
+"314c52a5b83a69c6",
 "2027-01-01"
 ],
 "/industry/project-management": [
-"b100c9000ec4e79e",
+"a0f16cde06ef3358",
 "2027-01-01"
 ],
 "/industry/proptech": [
-"a2409cc963589953",
+"73e48bc868b7f336",
 "2027-01-01"
 ],
 "/industry/sales-software": [
-"537698edc28fb303",
+"8cc2e9676a9434a2",
 "2027-01-01"
 ],
 "/outcomes": [
-"9c75eac38267908a",
+"64f77f39faf34004",
 "2027-01-01"
 ],
 "/pricing": [
-"a1837e73411e2a83",
+"14446bdb7bd43005",
+"2027-01-01"
+],
+"/seo-playbook": [
+"e27b77f4a32e24b7",
+"2027-01-01"
+],
+"/seo-playbook/backlinks": [
+"467cb10fcd8bb6dd",
+"2027-01-01"
+],
+"/seo-playbook/breadcrumb-and-local-schema": [
+"182153cb8708dba9",
+"2027-01-01"
+],
+"/seo-playbook/building-internal-links": [
+"e8c01f00a5c07c35",
+"2027-01-01"
+],
+"/seo-playbook/content-planning": [
+"a650ee3d3c92603f",
+"2027-01-01"
+],
+"/seo-playbook/content-pruning": [
+"6307f2e36307ebee",
+"2027-01-01"
+],
+"/seo-playbook/crawl-budget": [
+"9fb0b1b2a276cc3c",
+"2027-01-01"
+],
+"/seo-playbook/how-ai-answers-work": [
+"22684591bd19ec89",
+"2027-01-01"
+],
+"/seo-playbook/how-google-ranks-pages": [
+"3324d224179a4968",
+"2027-01-01"
+],
+"/seo-playbook/how-google-works": [
+"b39491e487e4c480",
+"2027-01-01"
+],
+"/seo-playbook/htaccess": [
+"b9c8cd00cbe315d7",
+"2027-01-01"
+],
+"/seo-playbook/internal-links": [
+"cb690f41df82775a",
+"2027-01-01"
+],
+"/seo-playbook/keyword-research": [
+"6e8721d8e3f5c5f8",
+"2027-01-01"
+],
+"/seo-playbook/outreach": [
+"dd3ef694d469f438",
+"2027-01-01"
+],
+"/seo-playbook/publishing-a-page": [
+"ec98a1d79f5fef30",
+"2027-01-01"
+],
+"/seo-playbook/robots-txt": [
+"992d234897bc3918",
+"2027-01-01"
+],
+"/seo-playbook/schema-basics": [
+"2add281c62d9dce7",
+"2027-01-01"
+],
+"/seo-playbook/sources": [
+"01a916ac1bf1c6c4",
+"2027-01-01"
+],
+"/seo-playbook/titles-and-meta-tags": [
+"5c14c4999e4bc412",
+"2027-01-01"
+],
+"/seo-playbook/what-is-seo-aeo-geo": [
+"291f5cbb26b5f10b",
+"2027-01-01"
+],
+"/seo-playbook/writing-with-ai": [
+"f29801fed224f14d",
 "2027-01-01"
 ],
 "/service": [
-"bf8e76d922d38e16",
+"60592a9d212dba6c",
 "2027-01-01"
 ],
 "/service/ad-creative": [
-"0ca5c940b11e6a53",
+"a92990c88bc18344",
 "2027-01-01"
 ],
 "/service/aeo-geo": [
-"83f99ef253c29fff",
+"ea16a4b163fc6289",
 "2027-01-01"
 ],
 "/service/content-repurposing": [
-"a5df6a4047347f1f",
+"cb61a5284c129b3c",
 "2027-01-01"
 ],
 "/service/explainer-videos": [
-"b7a64cf15eec6f3d",
+"dd5e8b02a3b26d96",
 "2027-01-01"
 ],
 "/service/launch-films": [
-"0fe9605e9b31d164",
+"5aded46c21a322a2",
 "2027-01-01"
 ],
 "/service/linkedin-content": [
-"1ed412a6dcda5748",
+"5a709d8e9b012869",
 "2027-01-01"
 ],
 "/service/map-animation": [
-"edd233d178623920",
+"d32cd082f85761c8",
 "2027-01-01"
 ],
 "/service/motion-graphics": [
-"151807d56bad1c94",
+"f660135ebd6d3316",
 "2027-01-01"
 ],
 "/service/product-demo-videos": [
-"86df3a12fffabf2d",
+"6be4211e269d36c9",
 "2027-01-01"
 ],
 "/service/reddit-marketing": [
-"332329b6ef98fc54",
+"0cf582e9a6c38ca8",
 "2027-01-01"
 ],
 "/service/revenue-tracking": [
-"7216a8f5bb19e8a7",
+"f6d61d10142ce7aa",
 "2027-01-01"
 ],
 "/service/reviews": [
-"0a5e0e62d765028e",
+"a8314ed47bd165db",
 "2027-01-01"
 ],
 "/service/short-form-video": [
-"c2516151ce263400",
+"b0012e57c8dce191",
 "2027-01-01"
 ],
 "/service/social-tracking": [
-"949ef62b7953d117",
+"bb3303aa7f5bb78f",
 "2027-01-01"
 ],
 "/service/talking-head-editing": [
-"8903eda80607a544",
+"17433ce3848736c6",
 "2027-01-01"
 ],
 "/service/x-content": [
-"97776ff9e4cd5601",
+"e97dd66248bede1c",
 "2027-01-01"
 ],
 "/service/youtube-editing": [
-"5293f5d86f419698",
+"486fe05ea7c431a2",
 "2027-01-01"
 ],
 "/use-case": [
-"1873d518040d63e6",
+"bedda9749d2ba28c",
 "2027-01-01"
 ],
 "/use-case/ad-fatigue": [
-"9468f6f791fc6566",
+"59c8a890be072802",
 "2027-01-01"
 ],
 "/use-case/after-launch": [
-"12d8cb366bff5632",
+"d8f417274ca784bf",
 "2027-01-01"
 ],
 "/use-case/ai-answers": [
-"f61afd692954e58f",
+"f06699d673e5b8b5",
 "2027-01-01"
 ],
 "/use-case/app-launch": [
-"4147216960849436",
+"00205af3e1a6c887",
 "2027-01-01"
 ],
 "/use-case/competitor-comparison": [
-"2bc43ed59e7691c2",
+"02fc4dc2449cd9f1",
 "2027-01-01"
 ],
 "/use-case/customer-education": [
-"b33c99cdd9ec75a7",
+"14a762e4d4b613c3",
 "2027-01-01"
 ],
 "/use-case/demo-bookings": [
-"18ca448ab799bcb4",
+"e10cd975793e963b",
 "2027-01-01"
 ],
 "/use-case/feature-launch": [
-"1219f2837dab5d46",
+"45ffff85cf7cb5d9",
 "2027-01-01"
 ],
 "/use-case/first-100-customers": [
-"15628a876eac9051",
+"0945c8dacaa84411",
 "2027-01-01"
 ],
 "/use-case/found-on-reddit": [
-"46292ec19d3dbf38",
+"17c106a4d3562e1f",
 "2027-01-01"
 ],
 "/use-case/founder-led-content": [
-"852807883fa4deec",
+"457cc2389aea3e3d",
 "2027-01-01"
 ],
 "/use-case/free-trial-signups": [
-"c2d10d8dfc86d633",
+"37ef6394b6a5ce67",
 "2027-01-01"
 ],
 "/use-case/funding-announcement": [
-"6df7d6cec3576019",
+"ef838fc3721449ba",
 "2027-01-01"
 ],
 "/use-case/low-ad-budget": [
-"60990243a925b64e",
+"ff1f044d3e7f442f",
 "2027-01-01"
 ],
 "/use-case/new-category": [
-"528929d039ddaff2",
+"0651bcc0ae477771",
 "2027-01-01"
 ],
 "/use-case/new-market": [
-"84b86c7547c4ddda",
+"42bd26ce2432526f",
 "2027-01-01"
 ],
 "/use-case/one-video-into-many": [
-"3ae28f9e7b8adad9",
+"4d1296633eeeb273",
 "2027-01-01"
 ],
 "/use-case/product-hunt-launch": [
-"42d407fa50cb0cd6",
+"10ec8a06d32a4d7d",
 "2027-01-01"
 ],
 "/use-case/product-launch": [
-"5c54afa336547e65",
+"f6b81c16ee50b1f2",
 "2027-01-01"
 ],
 "/use-case/rebrand": [
-"1fa94d016bb66f03",
+"8ff726ad6a50dbea",
 "2027-01-01"
 ],
 "/use-case/reddit-reputation": [
-"530dc6ae2aae6b5e",
+"26fbaefcfb0807cb",
 "2027-01-01"
 ],
 "/use-case/renewals": [
-"4cbaac974be1b341",
+"7d7d2f2bc143d037",
 "2027-01-01"
 ],
 "/use-case/waitlist": [
-"b0a3bae083541489",
+"6fe9f2d1cf2121c2",
 "2027-01-01"
 ],
 "/use-case/what-to-post": [
-"b1458fda117b745b",
+"106e3aa2120d891d",
 "2027-01-01"
 ],
 "/whyus": [
-"03c9f5d0b6d60b9c",
+"681ccb1d335160c1",
 "2027-01-01"
 ]
 }
