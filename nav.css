@@ -1,8 +1,9 @@
 /* Top menu, hover effects and page changes. Used by every page. */
 @view-transition{navigation:auto}
 header{view-transition-name:top}
-::view-transition-old(root){animation:vo .18s ease-in both}::view-transition-new(root){animation:vn .34s .06s cubic-bezier(.2,.8,.2,1) both}
-@keyframes vo{to{opacity:0}}@keyframes vn{from{opacity:0;transform:translateY(14px)}}
+/* the old page stays solid underneath while the new one fades in on top, so nothing flashes */
+::view-transition-old(root){animation:none;mix-blend-mode:normal}::view-transition-new(root){animation:vn .2s ease-out both;mix-blend-mode:normal}
+@keyframes vn{from{opacity:0}}
 header nav{display:flex;align-items:center;gap:clamp(4px,.7vw,12px);margin:0 0 0 auto;font-size:16px;white-space:nowrap}
 header nav a:not(.btn){position:relative;display:inline-flex;align-items:center;min-height:44px;padding:0 9px;text-decoration:none!important;transition:transform .35s cubic-bezier(.2,.9,.3,1.3)}
 /* a dot drops under the word and opens into a line */

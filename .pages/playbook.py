@@ -263,7 +263,7 @@ def build(g):
 <link rel="preload" href="/font.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/pages.css"><link rel="stylesheet" href="/nav.css"><link rel="stylesheet" href="/playbook.css">
 <script type="application/ld+json">{json.dumps({'@context':'https://schema.org','@graph':ld},ensure_ascii=False).replace('<',chr(92)+'u003c')}</script>
-</head><body class="pb{" st" if hero else ""}">
+</head><body class="pb{" start" if hero else ""}">
 <a class="skip" href="#top">Skip to the chapter</a>
 <header><a class="logo" href="/">The Distribution Co.</a><nav aria-label="Main">{''.join(f'<a href="{a}"{cu(a)}>{t}</a>' for a,t in NAV)}{bk}<button class="mb" aria-label="Open menu" aria-expanded="false"><i></i></button></nav></header>
 <div id="menu" hidden><a href="/">Home</a>{''.join(f'<a href="{a}">{t}</a>' for a,t in NAV+[('/industry','Industries')])}<a href="mailto:{MAIL}?subject=Get%20seen">Get seen</a></div>

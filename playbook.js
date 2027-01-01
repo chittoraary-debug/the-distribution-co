@@ -39,9 +39,7 @@ const boot=()=>{
   io&&removeEventListener('scroll',io);const T=$$('.toc nav a'),Hs=T.map(a=>document.getElementById(a.getAttribute('href').slice(1)));let tick=0;
   io=()=>{if(tick)return;tick=requestAnimationFrame(()=>{tick=0;let n=0;Hs.forEach((h,i)=>{if(h&&h.getBoundingClientRect().top<180)n=i});if(innerHeight+scrollY>document.querySelector('.doc').offsetHeight+120)n=Math.max(n,0);T.forEach((a,i)=>a.classList.toggle('on',i===n));const a=T[n],v=a?.parentElement;if(a&&v&&(a.offsetTop-v.offsetTop<v.scrollTop||a.offsetTop-v.offsetTop+a.offsetHeight>v.scrollTop+v.clientHeight))v.scrollTop=a.offsetTop-v.offsetTop-v.clientHeight/2})};
   const rd=()=>{const d=$('.doc'),m=d.offsetTop+d.offsetHeight-innerHeight;$('.bar').style.setProperty('--rd',T.length?Math.min(1,Math.max(0,scrollY/Math.max(1,m))):0)};const io0=io;io=()=>{rd();io0()};
-  addEventListener('scroll',io,{passive:true});io();
-  // diagrams build themselves as you reach them
-  if('IntersectionObserver'in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){const seen=new IntersectionObserver(E=>E.forEach(e=>{if(e.isIntersecting){e.target.classList.replace('wait','go');seen.unobserve(e.target)}}),{threshold:.12});$$('.fs').forEach(f=>{[...$('svg',f).children].forEach((c,i)=>c.style.setProperty('--i',Math.min(i,40)));f.classList.remove('go');f.classList.add('wait');seen.observe(f)});addEventListener('beforeprint',()=>$$('.fs.wait').forEach(f=>f.classList.remove('wait')))}};
+  addEventListener('scroll',io,{passive:true});io();};
 addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();find()}if(e.key==='Escape'){document.body.classList.remove('op');document.documentElement.style.overflow=''}});
 window.PB_BOOT=boot;boot();
 }
