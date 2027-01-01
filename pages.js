@@ -13,5 +13,5 @@ document.querySelectorAll('canvas[data-n]').forEach(c=>loop(c,art(+c.dataset.n))
 document.querySelectorAll('.end canvas').forEach(c=>loop(c,(g,w,h,t)=>{const s=w<760?18:24;g.fillStyle='#5c5c5c';for(let y=s/2;y<h;y+=s)for(let x=s/2;x<w;x+=s){const d=Math.hypot(x-w/2,y-h/2);ball(g,x,y,.8+Math.max(0,Math.sin(d*.018-t*1.6))**3*s*.27*cl((Math.hypot((x-w/2)/Math.min(w*.46,560),(y-h/2)/210)-.8)*2.5))}}));
 // menu on small screens
 {const b=document.querySelector('.mb'),m=document.querySelector('#menu'),set=o=>{m.hidden=!o;b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu');document.documentElement.style.overflow=o?'hidden':''};b.onclick=()=>set(m.hidden);m.onclick=e=>{if(e.target.closest('a'))set(false)};addEventListener('keydown',e=>{if(e.key==='Escape'&&!m.hidden){set(false);b.focus()}});addEventListener('pageshow',()=>set(false))}
-// Book a call uses the booking link in content.js when there is one
+// Get seen uses the booking link in content.js when there is one
 const S=window.SITE||{};if(S.booking)document.querySelectorAll('.book').forEach(a=>{a.href=S.booking;a.target='_blank';a.rel='noopener'})}

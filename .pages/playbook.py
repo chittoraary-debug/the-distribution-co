@@ -1,6 +1,6 @@
 # Builds /seo-playbook from .pages/playbook/source.md (the Notion document) and .pages/playbook/svg (its diagrams).
 import re,json,os,html,shutil,math
-from playbook_art import art
+from playbook_art import art,small,keys,ALT
 H=os.path.join(os.path.dirname(os.path.abspath(__file__)),'playbook')
 PUB='2027-01-01'
 # slug, short name, part, menu question, page title, description, icon
@@ -26,6 +26,18 @@ CH=[
 ('outreach','Outreach',5,'Who do I contact for links, and how?','Link building outreach that gets replies','Find the right articles, score them, reach the right person and write short, honest emails. Includes five templates and a scoring sheet.','M3 5h14v10H3zM3 6l7 5 7-5')]
 PARTS=['Understand the basics','Choose what to write','Write and publish','Fix the technical side','Connect and label pages','Clean up and grow']
 U='/seo-playbook'
+# where each chapter helps on the rest of the site
+REL={'what-is-seo-aeo-geo':['/service/aeo-geo','/ai-answers','/how-it-works'],'how-google-works':['/service/aeo-geo','/use-case/new-category','/outcomes'],'how-ai-answers-work':['/ai-answers','/service/aeo-geo','/use-case/ai-answers'],'how-google-ranks-pages':['/use-case/competitor-comparison','/service/reviews','/industry/marketing-software'],'keyword-research':['/service/social-tracking','/use-case/what-to-post','/use-case/new-market'],'content-planning':['/use-case/what-to-post','/service/content-repurposing','/how-it-works'],'writing-with-ai':['/service/linkedin-content','/use-case/founder-led-content','/whyus'],'publishing-a-page':['/service/explainer-videos','/use-case/customer-education','/films'],'titles-and-meta-tags':['/service/aeo-geo','/use-case/feature-launch','/industry/ecommerce-software'],'robots-txt':['/ai-answers','/industry/developer-tools','/industry/cybersecurity'],'crawl-budget':['/industry/ecommerce-software','/industry/analytics','/service/revenue-tracking'],'htaccess':['/use-case/rebrand','/industry/developer-tools','/industry/project-management'],'internal-links':['/use-case/free-trial-signups','/use-case/demo-bookings','/industry/hr-tech'],'building-internal-links':['/use-case/demo-bookings','/use-case/customer-education','/industry/sales-software'],'schema-basics':['/service/aeo-geo','/service/reviews','/industry/legaltech'],'breadcrumb-and-local-schema':['/service/reviews','/industry/proptech','/industry/healthtech'],'content-pruning':['/use-case/one-video-into-many','/service/content-repurposing','/use-case/renewals'],'backlinks':['/service/reddit-marketing','/use-case/found-on-reddit','/service/reviews'],'outreach':['/service/reddit-marketing','/use-case/funding-announcement','/use-case/first-100-customers']}
+# and which chapters fit each page of the site
+FIT={'/service/reddit-marketing':'backlinks outreach how-ai-answers-work','/service/reviews':'breadcrumb-and-local-schema backlinks how-google-ranks-pages','/service/aeo-geo':'what-is-seo-aeo-geo how-ai-answers-work schema-basics','/service/social-tracking':'keyword-research content-planning how-ai-answers-work','/service/revenue-tracking':'content-planning building-internal-links crawl-budget','/service/linkedin-content':'writing-with-ai content-planning keyword-research','/service/x-content':'writing-with-ai content-planning outreach','/service/content-repurposing':'content-pruning content-planning writing-with-ai',
+'/use-case/ai-answers':'how-ai-answers-work what-is-seo-aeo-geo robots-txt','/use-case/found-on-reddit':'backlinks outreach how-ai-answers-work','/use-case/reddit-reputation':'how-google-ranks-pages backlinks content-pruning','/use-case/competitor-comparison':'keyword-research how-google-ranks-pages writing-with-ai','/use-case/rebrand':'htaccess titles-and-meta-tags content-pruning','/use-case/what-to-post':'keyword-research content-planning writing-with-ai','/use-case/new-category':'keyword-research what-is-seo-aeo-geo content-planning','/use-case/new-market':'keyword-research breadcrumb-and-local-schema content-planning','/use-case/renewals':'content-pruning internal-links publishing-a-page','/use-case/one-video-into-many':'content-planning publishing-a-page content-pruning','/use-case/demo-bookings':'building-internal-links publishing-a-page keyword-research','/use-case/free-trial-signups':'internal-links publishing-a-page titles-and-meta-tags','/use-case/funding-announcement':'outreach backlinks publishing-a-page','/use-case/product-hunt-launch':'outreach backlinks titles-and-meta-tags',
+'/industry/developer-tools':'robots-txt htaccess schema-basics','/industry/cybersecurity':'robots-txt how-google-ranks-pages outreach','/industry/ecommerce-software':'crawl-budget titles-and-meta-tags internal-links','/industry/proptech':'breadcrumb-and-local-schema crawl-budget keyword-research','/industry/healthtech':'how-google-ranks-pages breadcrumb-and-local-schema writing-with-ai','/industry/legaltech':'schema-basics how-google-ranks-pages content-pruning','/industry/fintech':'how-google-ranks-pages titles-and-meta-tags backlinks','/industry/ai-tools':'how-ai-answers-work what-is-seo-aeo-geo keyword-research','/industry/analytics':'crawl-budget internal-links content-planning','/industry/crypto':'how-google-ranks-pages backlinks outreach','/industry/marketing-software':'keyword-research content-planning backlinks','/industry/hr-tech':'internal-links content-planning titles-and-meta-tags','/industry/edtech':'content-planning publishing-a-page schema-basics','/industry/logistics':'keyword-research building-internal-links how-google-works','/industry/project-management':'content-planning internal-links content-pruning','/industry/sales-software':'outreach building-internal-links keyword-research',
+'/how-it-works':'content-planning keyword-research what-is-seo-aeo-geo','/films':'publishing-a-page content-planning titles-and-meta-tags','/ai-answers':'how-ai-answers-work what-is-seo-aeo-geo schema-basics','/outcomes':'content-planning crawl-budget content-pruning','/whyus':'writing-with-ai content-planning outreach','/pricing':'what-is-seo-aeo-geo keyword-research backlinks','/service':'what-is-seo-aeo-geo keyword-research how-ai-answers-work','/use-case':'content-planning keyword-research backlinks','/industry':'how-google-works keyword-research content-planning'}
+REST=['publishing-a-page writing-with-ai content-planning','titles-and-meta-tags how-google-works publishing-a-page','keyword-research building-internal-links backlinks','content-planning titles-and-meta-tags outreach']
+def promo(path):
+    if path=='/sitemap': return ''
+    by={c[0]:c for c in CH};L=(FIT.get(path) or REST[sum(map(ord,path))%4]).split()
+    return '<section class="pbx"><div class="pbh"><h2>Learn to do it yourself.</h2><p>Free chapters from our <a href="/seo-playbook">SEO playbook</a>.</p></div><div class="pbc">'+''.join(f'<a href="{U}/{x}"><img src="/playbook-art/{x}.svg" alt="" width="700" height="440" loading="lazy"><b>{by[x][3]}</b></a>' for x in L)+'</div></section>'
 e=lambda s:html.escape(s,quote=False)
 ids={}
 # ---------- text to HTML ----------
@@ -214,16 +226,20 @@ def parse():
     S=[l for l in src.split('\n') if l.startswith('- [')]
     cut=next(i for i,l in enumerate(S) if 'Ryan Doser' in l);return out,S[:cut]     # the last sources only back up the tools section
 def build(g):
-    R_,B,q,NAV,MAIL,book,links_all,HT,URLS=(g[k] for k in('R','B','q','NAV','MAIL','book','links_all','HT','URLS'))
+    R_,B,q,NAV,MAIL,book,links_all,HT,URLS,NM=(g[k] for k in('R','B','q','NAV','MAIL','book','links_all','HT','URLS','NM'))
     import datetime
     shutil.rmtree(R_+U,ignore_errors=True);doc,S=parse();index=[]
-    P=[(c[0],c[1]) for c in CH]
+    os.makedirs(R_+'/playbook-art',exist_ok=True)
+    for c in CH: open(f'{R_}/playbook-art/{c[0]}.svg','w').write(small(c[0]))
+    pic=lambda k:f'<img src="/playbook-art/{k}.svg" alt="" width="700" height="440" loading="lazy">'
+    kp=lambda k:'<ul class="kp">'+''.join(f'<li><b>{a}</b>{" "+b if b else ""}</li>' for a,b in keys(k))+'</ul>'
     side=lambda cur:f'<a class="si" href="{U}"{" aria-current=page" if cur=="" else ""}>{ic("M3 10l7-7 7 7M5 9v8h10V9")}Start here</a><a class="si" href="{U}/sources"{" aria-current=page" if cur=="sources" else ""}>{ic("M5 3h10v14l-5-3-5 3z")}Sources</a>'+''.join(f'<div class="sg"><p>{p}</p>'+''.join(f'<a class="si" href="{U}/{c[0]}"{" aria-current=page" if c[0]==cur else ""}>{ic(c[6])}{c[1]}</a>' for c in CH if c[2]==n)+'</div>' for n,p in enumerate(PARTS))
-    def shell(sl,title,desc,h1,sub,body,toc,mins,part):
+    def shell(sl,title,desc,h1,sub,body,toc,mins,part,hero=''):
         path=U+('/'+sl if sl else '');cr=[('Home','/'),('SEO playbook',U)]+([(h1,path)] if sl else [])
         ld=[{'@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':n+1,'name':a,'item':B+b} for n,(a,b) in enumerate(cr)]}]
         org={'@type':'Organization','@id':B+'/#organization','name':'The Distribution Co.','url':B+'/','logo':B+'/brand/icon-1024.png'}
-        ld.append({'@type':'Article' if sl else 'CollectionPage',('headline' if sl else 'name'):h1,'description':desc,'url':B+path,'inLanguage':'en','publisher':org,**({'mainEntityOfPage':B+path,'image':B+'/share.png','datePublished':PUB,'author':org,'isPartOf':{'@type':'CollectionPage','name':'SEO playbook','url':B+U}} if sl else {})})
+        ld.append({'@type':'Article' if sl else 'CollectionPage',('headline' if sl else 'name'):h1,'description':desc,'url':B+path,'inLanguage':'en','publisher':org,**({'mainEntityOfPage':B+path,'image':f'{B}/playbook-art/{sl}.png' if sl!='sources' else B+'/share.png','datePublished':PUB,'author':org,'isPartOf':{'@type':'CollectionPage','name':'SEO playbook','url':B+U}} if sl else {})})
+        oi='share.png' if sl=='sources' else f'playbook-art/{sl or "start"}.png'
         ft=f'{title} | The Distribution Co.' if len(title)<=42 else title
         i=next((n for n,c in enumerate(CH) if c[0]==sl),None);nx=''
         if i is not None:
@@ -242,19 +258,19 @@ def build(g):
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="{B}{path}">
 <meta name="theme-color" content="#000000">
-<meta property="og:type" content="article"><meta property="og:url" content="{B}{path}"><meta property="og:title" content="{q(ft)}"><meta property="og:description" content="{q(desc)}"><meta property="og:site_name" content="The Distribution Co."><meta property="og:image" content="{B}/share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{q(ft)}"><meta name="twitter:description" content="{q(desc)}"><meta name="twitter:image" content="{B}/share.png">
+<meta property="og:type" content="article"><meta property="og:url" content="{B}{path}"><meta property="og:title" content="{q(ft)}"><meta property="og:description" content="{q(desc)}"><meta property="og:site_name" content="The Distribution Co."><meta property="og:image" content="{B}/{oi}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{q(ft)}"><meta name="twitter:description" content="{q(desc)}"><meta name="twitter:image" content="{B}/{oi}">
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/font.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/pages.css"><link rel="stylesheet" href="/nav.css"><link rel="stylesheet" href="/playbook.css">
 <script type="application/ld+json">{json.dumps({'@context':'https://schema.org','@graph':ld},ensure_ascii=False).replace('<',chr(92)+'u003c')}</script>
-</head><body class="pb">
+</head><body class="pb{" st" if hero else ""}">
 <a class="skip" href="#top">Skip to the chapter</a>
 <header><a class="logo" href="/">The Distribution Co.</a><nav aria-label="Main">{''.join(f'<a href="{a}"{cu(a)}>{t}</a>' for a,t in NAV)}{bk}<button class="mb" aria-label="Open menu" aria-expanded="false"><i></i></button></nav></header>
-<div id="menu" hidden><a href="/">Home</a>{''.join(f'<a href="{a}">{t}</a>' for a,t in NAV+[('/industry','Industries')])}<a href="mailto:{MAIL}?subject=Book%20a%20call">Book a call</a></div>
+<div id="menu" hidden><a href="/">Home</a>{''.join(f'<a href="{a}">{t}</a>' for a,t in NAV+[('/industry','Industries')])}<a href="mailto:{MAIL}?subject=Get%20seen">Get seen</a></div>
 <div class="bar"><button type="button" class="ch" aria-expanded="false" aria-controls="side">{ic("M3 5h14M3 10h14M3 15h14")}Chapters</button><nav class="tabs" aria-label="Parts of the playbook">{tabs}</nav><button type="button" class="sb">{ic("M9 3a6 6 0 1 0 0 12A6 6 0 0 0 9 3zM13.5 13.5L17 17")}<span>Search the playbook</span><kbd>Ctrl K</kbd></button></div>
-<div class="doc"><aside class="side" id="side"><button type="button" class="cl" aria-label="Hide the chapter list" aria-expanded="true">{ic("M3 4h14v12H3zM8 4v12")}</button><nav aria-label="Chapters list">{side(sl)}</nav></aside>
+{hero}<div class="doc"><aside class="side" id="side"><button type="button" class="cl" aria-label="Hide the chapter list" aria-expanded="true">{ic("M3 4h14v12H3zM8 4v12")}</button><nav aria-label="Chapters list">{side(sl)}</nav></aside>
 <main id="top"><p class="ey"><a href="{U}">SEO playbook</a>{f"<span>{PARTS[part]}</span>" if part is not None else ""}{f"<span>{mins} min read</span>" if mins else ""}</p>
-<div class="hd"><h1>{h1}</h1><div class="cy"><button type="button" class="cpg">{ic("M7 7h9v9H7zM4 13V4h9")}<span>Copy page</span></button><button type="button" class="cm" aria-label="More ways to use this page" aria-expanded="false">{ic("M5 8l5 5 5-5")}</button><div class="mn" hidden><button type="button" class="cpl">Copy the link</button><a data-ai="https://chatgpt.com/?q=" target="_blank" rel="noopener">Ask ChatGPT about it</a><a data-ai="https://claude.ai/new?q=" target="_blank" rel="noopener">Ask Claude about it</a></div></div></div>
+<div class="hd">{"" if hero else f"<h1>{h1}</h1>"}<div class="cy"><button type="button" class="cpg">{ic("M7 7h9v9H7zM4 13V4h9")}<span>Copy page</span></button><button type="button" class="cm" aria-label="More ways to use this page" aria-expanded="false">{ic("M5 8l5 5 5-5")}</button><div class="mn" hidden><button type="button" class="cpl">Copy the link</button><a data-ai="https://chatgpt.com/?q=" target="_blank" rel="noopener">Ask ChatGPT about it</a><a data-ai="https://claude.ai/new?q=" target="_blank" rel="noopener">Ask Claude about it</a></div></div></div>
 {f'<p class="sub">{sub}</p>' if sub else ''}
 {body}
 {nx}</main>
@@ -273,20 +289,21 @@ def build(g):
         mins=max(2,round(len(plain(re.sub(r'<svg.*?</svg>|<pre.*?</pre>','',b,flags=re.S)).split())/220))
         for m in re.finditer(r'<h([23]) id="([^"]+)">(.*?)</h\1>(.*?)(?=<h[23] id=|$)',b,re.S): index.append([c[1],c[0]+'#'+m[2],plain(m[3]),plain(re.sub(r'<svg.*?</svg>|<div class="cb">.*?</div>|<thead>.*?</thead>','',m[4],flags=re.S).replace('</li>','. </li>').replace('..','.'))[:240]])
         index.append([c[1],c[0],c[3],c[5]])
-        cov=f'<div class="cv">{art(c[0])}</div>'
-        shell(c[0],c[4],c[5],inline(h1),c[5] if 0 else '',cov+b,toc,mins,c[2])
+        cov=f'<div class="cv">{art(c[0])}{kp(c[0])}</div>';rel='<section class="rel"><h2 id="where-this-helps">Where this helps</h2><p>The same idea, applied to real work.</p><div>'+''.join(f'<a href="{u}">{NM[u]}<span>{dict(service="Service",industry="Industry").get(u.split("/")[1],"Use case" if "use-case" in u else "Our work")}</span></a>' for u in REL[c[0]])+'</div></section>'
+        shell(c[0],c[4],c[5],inline(h1),c[5],cov+b+rel,toc,mins,c[2])
     assert sorted(figs)==list(range(1,123)),len(figs)
     # start page
     it={c[0]:c for c in CH}
     roles=[('Writer','You turn ideas into pages.',['keyword-research','content-planning','writing-with-ai','publishing-a-page']),('SEO executive','You look after the whole job.',['what-is-seo-aeo-geo','how-google-works','keyword-research','internal-links']),('Developer','You keep the site fast and readable.',['robots-txt','crawl-budget','htaccess','schema-basics']),('Outreach','You earn links from other people.',['backlinks','outreach']),('Manager','You decide what gets done.',['what-is-seo-aeo-geo','content-planning'])]
-    b=f'<div class="cv">{art("")}</div><p><strong>This is our team’s SEO handbook.</strong> Each section explains one job in plain words and ends with a checklist. You don’t have to read it in one go. Click what you need.</p><h2 id="what-do-you-want-to-learn">What do you want to learn?</h2>'
+    hero=f'<section class="ph"><div><h1>SEO playbook</h1><p class="lead">Everything we know about getting a page found, in plain words. 19 chapters, 122 diagrams, and a checklist at the end of each one.</p><div class="act"><a class="btn" href="{U}/{CH[0][0]}">Start with chapter one</a><a class="btn o" href="#what-do-you-want-to-learn">Pick a question</a></div></div>{art("")}{kp("")}</section>'
+    b=f'<p class="fst"><strong>This is our team’s SEO handbook.</strong> Each section explains one job in plain words and ends with a checklist. You don’t have to read it in one go. Click what you need.</p><h2 id="what-do-you-want-to-learn">What do you want to learn?</h2>'
     toc=[(2,'What do you want to learn?','what-do-you-want-to-learn')]
     for n,p in enumerate(PARTS):
         h=slug(p,set());toc.append((3,p,h))
-        b+=f'<h3 id="{h}">{p}</h3><div class="cards c{sum(c[2]==n for c in CH)}">'+''.join(f'<a href="{U}/{c[0]}"><div>{art(c[0])}</div><b>{c[3]}</b><span>{c[1]}</span></a>' for c in CH if c[2]==n)+'</div>'
+        b+=f'<h3 id="{h}">{p}</h3><div class="cards c{sum(c[2]==n for c in CH)}">'+''.join(f'<a href="{U}/{c[0]}"><div>{pic(c[0])}</div><b>{c[3]}</b><span>{c[1]}</span></a>' for c in CH if c[2]==n)+'</div>'
     toc.append((2,'Where each person should start','where-each-person-should-start'))
     b+='<h2 id="where-each-person-should-start">Where each person should start</h2><div class="roles">'+''.join(f'<div><b>{r}</b><p>{d}</p><ol>'+''.join(f'<li><a href="{U}/{x}">{it[x][1]}</a></li>' for x in X)+'</ol></div>' for r,d,X in roles)+'</div>'
-    shell('','SEO playbook: a free guide in plain words','A free SEO playbook in 19 chapters: keywords, content, technical SEO, links, schema and AI answers, in plain words with checklists.','SEO playbook','Everything we know about getting a page found, in plain words. 19 chapters, 122 diagrams, and a checklist at the end of each one.',b,toc,0,None)
+    shell('','SEO playbook: a free guide in plain words','A free SEO playbook in 19 chapters: keywords, content, technical SEO, links, schema and AI answers, in plain words with checklists.','SEO playbook','',b,toc,0,None,hero)
     shell('sources','Sources for the SEO playbook','Every source behind the SEO playbook: Google’s own documents, studies and reports, each with a link so you can check it yourself.','Sources','Every claim in the playbook should be easy to check. These are the pages we used.','<ul class="src">'+''.join(f'<li>{inline(l[2:])}</li>' for l in S)+'</ul>',[],0,None)
     json.dump(index,open(R_+'/playbook-search.json','w'),ensure_ascii=False,separators=(',',':'))
     print('playbook:',len(CH),'chapters,',len(figs),'diagrams,',len(S),'sources,',len(index),'search entries')

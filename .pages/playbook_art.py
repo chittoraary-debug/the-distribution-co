@@ -1,89 +1,167 @@
-# Chapter illustrations. White on black, 960 x 380. Each one draws the story its chapter opens with.
-import math,random
-W='#fff'
-def R(x,y,w,h,r=0,f='none',s=W,sw=2.5,c='',e=''): return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}" fill="{f}" stroke="{s}" stroke-width="{sw}"{f" class={chr(34)}{c}{chr(34)}" if c else ""} {e}/>'
-def F(x,y,w,h,r=0,f=W,c=''): return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}" fill="{f}"{f" class={chr(34)}{c}{chr(34)}" if c else ""}/>'
-def C(x,y,r,f=W,s='none',sw=2.5,c=''): return f'<circle cx="{x}" cy="{y}" r="{r}" fill="{f}" stroke="{s}" stroke-width="{sw}"{f" class={chr(34)}{c}{chr(34)}" if c else ""}/>'
-def P(d,f='none',s=W,sw=2.5,c='',dash=''): return f'<path d="{d}" fill="{f}" stroke="{s}" stroke-width="{sw}" stroke-linecap="round" stroke-linejoin="round"{f" class={chr(34)}{c}{chr(34)}" if c else ""}{f" stroke-dasharray={chr(34)}{dash}{chr(34)}" if dash else ""}/>'
-def T(x,y,t,z=18,f=W,a='middle',w=700): return f'<text x="{x}" y="{y}" font-size="{z}" font-weight="{w}" fill="{f}" text-anchor="{a}">{t}</text>'
-def G(b,c='',t=''): return f'<g{f" class={chr(34)}{c}{chr(34)}" if c else ""}{f" transform={chr(34)}{t}{chr(34)}" if t else ""}>{b}</g>'
-def dots(x,y,w,h,gap,fn): # halftone: fn(u,v) gives the dot radius
-    o='';j=0
-    yy=y
-    while yy<=y+h:
-        xx=x+(gap/2 if j%2 else 0)
-        while xx<=x+w:
-            r=fn((xx-x)/w,(yy-y)/h)
-            if r>.35:o+=f'M{xx-r:.1f} {yy:.1f}a{r:.1f} {r:.1f} 0 1 0 {2*r:.1f} 0a{r:.1f} {r:.1f} 0 1 0 {-2*r:.1f} 0'
-            xx+=gap
-        yy+=gap*.87;j+=1
-    return f'<path d="{o}" fill="#fff"/>'
-def man(x,y,f=W,h=1,c=''): return G(C(0,-62,15,f)+f'<path d="M-24 0v-18a24 24 0 0 1 48 0v18z" fill="{f}"/>',c,f'translate({x} {y}) scale({h})')
-def bot(x,y,k=1,c=''): return G(P('M0 -66v-16')+C(0,-86,5,c='bl')+F(-30,-66,60,42,13)+C(-12,-45,5,'#000')+C(12,-45,5,'#000')+F(-22,-18,44,30,9)+P('M-22 -6h-12M22 -6h12',sw=5),c,f'translate({x} {y}) scale({k})')
-floor=P('M40 332H920',sw=2.5)
-def bub(x,y,w,h,inner='',f=W,c='fl'): return G(f'<path d="M{x+18} {y}h{w-36}a18 18 0 0 1 18 18v{h-36}a18 18 0 0 1 -18 18h{-(w-64)}l-20 20v-20h-8a18 18 0 0 1 -18 -18v{-(h-36)}a18 18 0 0 1 18 -18z" fill="{f}"/>'+inner,c)
-def shop():
-    a=''.join(f'<path d="M{300+i*45} 116h45v34a22.5 22.5 0 0 1 -45 0z" fill="{W if i%2==0 else "#000"}" stroke="#fff" stroke-width="2.5"/>' for i in range(8))
-    return floor+R(312,172,336,160)+a+R(330,58,300,46,10,W)+T(480,90,'Open for questions',23,'#000')+R(430,196,100,136)+C(514,266,5)+R(336,196,76,82)+R(548,196,76,82)+dots(340,200,68,74,11,lambda u,v:1+3*v)+dots(552,200,68,74,11,lambda u,v:1+3*v)+man(212,332)+man(140,332,'#777',.86)+bot(762,320,1.15)+bub(716,120,176,70,T(804,163,'Is it any good?',19,'#000'))
-def library():
-    random.seed(4);o=''
-    for r in range(3):
-        y=46+r*94;x=70;o+=P(f'M60 {y+84}H590',sw=4)
-        while x<572:
-            w=random.choice([12,16,20,26]);h=random.randint(46,76);f=random.choice([W,'none','none','#8a8a8a']);o+=R(x,y+82-h,w,h,2,f);x+=w+6
-    d=''.join(R(660+c*72,90+r*52,64,44,5)+F(684+c*72,110+r*52,16,5,2) for r in range(4) for c in range(3))
-    return o+floor+d+G(R(724,186,80,60,6,'#000')+F(734,138,60,62,4)+P('M744 154h40M744 168h40M744 182h24',s='#000',sw=3)+F(744,222,40,6,3),'fl')+R(650,80,228,222,8)
-def exam():
-    desk=lambda x:P(f'M{x-110} 262H{x+110}M{x-92} 262V332M{x+92} 262V332',sw=4)
-    books=''.join(R(636+i*5,250-k*18,104-i*8,16,3,W if k%2 else '#000') for k,i in enumerate([0,1,2,0]))
-    cl=dots(190,36,170,104,13,lambda u,v:5.4*max(0,1-((u-.5)**2*3.6+(v-.5)**2*4)))
-    return floor+desk(270)+desk(690)+man(270,258)+man(790,258)+cl+C(292,158,5)+C(284,172,3)+books+G(f'<path d="M588 150q44 -18 80 4q36 -22 80 -4v66q-44 -16 -80 4q-36 -20 -80 -4z" fill="#fff"/>'+P('M668 154v66M602 168q28 -8 52 2M602 184q28 -8 52 2M682 170q24 -10 52 -2M682 186q24 -10 52 -2',s='#000'),'fl')+bub(764,60,112,54,T(820,94,'Source 1',18,'#000'))+T(270,312,'From memory',17)+T(690,312,'Open book',17)
-def judges():
-    def j(x,n,h): return G(R(x-38,112-h,76,72,14,W)+T(x,164-h,n,42,'#000')+P(f'M{x} {184-h}V234',sw=6),'sw')+man(x+54,258,'#8a8a8a',.95)
-    return P('M90 258H640',sw=4)+R(90,258,550,74,8,'#000')+dots(100,266,530,60,15,lambda u,v:1+3.6*v)+j(170,'9',0)+j(350,'4',20)+j(530,'8',0)+floor+P('M700 268H900',sw=6)+f'<path d="M716 256a84 84 0 0 1 168 0z" fill="#fff"/>'+C(800,164,10)+P('M742 236a58 58 0 0 1 44 -46',s='#000',sw=4)+P('M760 148q-12 -16 0 -30M800 140q-12 -16 0 -30M840 148q-12 -16 0 -30',c='st')
-def desert():
-    u=lambda x,y,k,c='':G(f'<path d="M-50 0a50 50 0 0 1 100 0q-12 -12 -25 0q-12 -12 -25 0q-12 -12 -25 0q-12 -12 -25 0z" fill="#fff"/>'+P('M0 -50v-10M0 -6v64a10 10 0 0 0 20 0',sw=4),c,f'translate({x} {y}) scale({k})')
-    return dots(40,210,880,130,15,lambda a,v:6.4*max(0,v-.28-.2*math.sin(a*7)))+C(790,92,44)+C(790,92,62,'none',W,2,'pu')+P('M150 262V160M150 226h-28v-34M150 206h28v-30',sw=15)+R(330,96,300,164,10,'#000')+R(330,64,300,42,10,W)+T(480,93,'Umbrellas only',23,'#000')+u(395,180,.8,'fl')+u(480,180,.8)+u(565,180,.8,'fl')+P('M700 262q30 -14 50 0',sw=3)
-def fridge():
-    veg=C(300,120,20)+P('M300 100v-12',sw=5)+f'<path d="M352 144l18 -50 18 50z" fill="#fff"/>'+P('M370 94l-8 -14M370 94l8 -14')+C(300,206,17,'#8a8a8a')+C(338,206,17)+F(370,182,20,42,8)+P('M284 268q22 -30 52 0M350 274q20 -28 44 0',sw=10)
-    rc=''.join(R(600+c*50,120+r*46,42,38,6,W if (c,r) in((0,0),(2,1),(4,2)) else 'none') for r in range(4) for c in range(6))
-    return floor+R(260,40,160,292,16)+P('M260 150H420M260 232H420')+R(420,40,120,292,16,'#000')+P('M438 120H522M438 200H522')+F(446,78,20,40,5)+F(474,86,20,32,5,'#8a8a8a')+F(452,160,24,38,5,'#8a8a8a')+F(486,150,18,48,5)+veg+R(580,58,320,250,14)+T(740,94,'Cook one each week',20)+rc+P('M612 138l8 8 16 -18',s='#000',sw=4)+man(150,332)
-def intern():
-    return floor+P('M250 262H760M280 262V332M730 262V332',sw=4)+R(390,170,230,92,14,W)+''.join(C(420+i*28+(r*12),206+r*24,7,'#000') for r in range(2) for i in range(6))+R(424,46,162,126,4,'#000')+P('M446 74H560M446 96H540M446 118H556M446 140H500',sw=4,c='ty')+bot(220,322,1.5)+G(P('M690 250l60 -96 24 16 -60 94 -28 10z',W)+P('M750 154l10 -16 24 16 -10 16',W,'#000'),'fl')+man(840,332,'#8a8a8a',1.1)+P('M640 110l14 16 30 -36',sw=8)
-def plate():
-    heap=''.join(C(x,y,r,f) for x,y,r,f in[(180,216,22,W),(214,196,26,'#8a8a8a'),(250,214,24,W),(224,236,24,W),(196,244,18,'#8a8a8a'),(262,240,18,'#8a8a8a')])
-    return P('M90 268H352M130 268q20 30 92 30t92 -30',sw=4)+heap+P('M128 150q10 -14 0 -28M330 158q10 -14 0 -28',c='st')+T(222,92,'Dropped',20)+P('M420 200h74m-16 -14l16 14-16 14',sw=5,c='fl')+C(718,198,126,'none',W,4)+C(718,198,98,'none','#8a8a8a',2)+C(718,182,38)+dots(640,212,80,60,11,lambda u,v:4.4*max(0,1-((u-.5)**2+(v-.5)**2)*4))+P('M744 232q34 -6 40 -44M752 246q44 -8 48 -52',sw=5)+P('M560 110v176M548 110v40q12 14 24 0v-40M876 286v-90q-18 -40 0 -88z',sw=4)
-def book():
-    return floor+G(R(220,60,210,260,8,W)+F(220,60,24,260,8,'#8a8a8a')+T(337,140,'A clear',28,'#000')+T(337,172,'title',28,'#000')+P('M284 198H390',s='#000',sw=4),'')+R(470,60,210,260,8,'#000')+P('M500 110H650M500 134H636M500 158H650M500 182H590',sw=4)+T(575,290,'The back cover',18)+P('M430 90Q700 20 760 130',dash='2 8',c='da')+G(f'<path d="M712 132h130a10 10 0 0 1 10 10v72a10 10 0 0 1 -10 10h-130l-26 -46z" fill="#fff"/>'+C(716,178,6,'#000')+T(788,172,'Don’t lend',18,'#000')+T(788,196,'this one',18,'#000'),'sw')
-def door():
-    return floor+R(400,36,180,296,6)+R(424,62,58,92,4)+R(498,62,58,92,4)+R(424,222,132,90,4)+C(558,196,8)+G(f'<path d="M440 108h100v104h-76l-24 -22z" fill="#fff"/>'+P('M456 132h66M456 150h66M456 168h40',s='#000',sw=4)+F(478,98,24,18,3,'#8a8a8a'),'sw')+bot(276,322,1.35)+bot(150,322,.95)+P('M640 332q-2 -30 22 -30q20 10 48 12q12 4 12 18zM742 332q-2 -30 22 -30q20 10 48 12q12 4 12 18z',W)+P('M376 332H604',sw=10)+bub(200,96,148,58,T(274,132,'Shoes off?',20,'#000'))
-def inspector():
-    o=''
-    for i in range(8):
-        for r in range(2): o+=R(70+i*62,60+r*138,46,100,4)+C(108+i*62,114+r*138,3)
-    return o+P('M52 166H566M52 304H566',sw=3)+R(620,60,270,244,10,W)+F(640,80,104,70,6,'#000')+C(668,116,14)+C(712,116,14,'none',W,4)+T(818,120,'Kitchen',24,'#000')+P('M640 190H870M640 246H870',s='#000',sw=4)+''.join(F(652+i*36,206,22,38,5,'#000' if i%2 else '#8a8a8a') for i in range(6))+P('M84 334H600',dash='2 12',c='da',sw=5)+G(C(0,0,24,'#000',W,4)+P('M0 -14V0l10 7',sw=4),'',f'translate(586 334)')
-def desk():
-    return floor+R(250,214,400,118,10,W)+dots(262,226,376,96,16,lambda u,v:0)+P('M250 244H650',s='#000',sw=3)+T(450,296,'Reception',28,'#000')+man(450,210,W,1.2)+G(f'<path d="M560 200a26 26 0 0 1 52 0z" fill="#fff"/>'+F(552,202,68,8,4)+C(586,170,5),'sw')+G(R(286,110,92,96,8,'#000')+P('M300 134h64M300 152h64M300 170h40',sw=4),'fl')+P('M720 332V70',sw=6)+f'<path d="M720 84h120l24 24-24 24h-120z" fill="#fff"/>'+T(786,116,'Room 5',20,'#000')+f'<path d="M720 152h-0h110v48h-110z" fill="#000" stroke="#fff" stroke-width="2.5"/>'+T(775,183,'Gone',20)+man(140,332,'#8a8a8a')+P('M180 300h46m-12 -10l12 10-12 10',sw=4,c='fl')
-def corridor():
-    s=lambda x,y,w,t,k:G(P(f'M{x+20} {y-26}v26M{x+w-20} {y-26}v26')+F(x,y,w,48,8,W if k else '#000')+(R(x,y,w,48,8) if not k else '')+T(x+w/2-10,y+32,t,20,'#000' if k else W)+P(f'M{x+w-34} {y+24}h16m-7 -7l7 7-7 7',s='#000' if k else W,sw=3.5),'sw')
-    return P('M40 30L360 130V250L40 350M920 30L600 130V250L920 350M360 130H600M360 250H600')+R(440,160,80,90,3,W)+C(506,208,4,'#000')+R(120,110,84,190,3)+R(244,140,56,126,3)+R(756,110,84,190,3)+R(660,140,56,126,3)+s(360,44,240,'Root canal',1)+P('M480 340V262',dash='2 12',sw=6,c='da')+man(424,346,'#8a8a8a',.8)
-def night():
-    return dots(40,30,880,310,22,lambda u,v:1.5*abs(math.sin(u*37+v*53))**6*2)+f'<path d="M170 60a62 62 0 1 0 62 92a50 50 0 0 1 -62 -92z" fill="#fff"/>'+R(400,24,170,330,26,'#000',W,5)+F(418,60,134,34,8)+P('M432 77h70',s='#000',sw=4)+''.join(R(418,110+i*50,134,38,8)+P(f'M432 {129+i*50}h{[80,60,92][i]}',sw=4) for i in range(3))+F(418,268,134,44,22,c='pu')+T(485,297,'Book',20,'#000')+T(485,50,'2:00',15)+P('M572 290C660 290 640 180 730 180',dash='2 11',sw=5,c='da')+f'<path d="M760 130q30 -24 56 0q28 -24 56 0q24 30 0 74q-10 74 -30 74q-14 0 -18 -46q-4 -12 -14 0q-6 46 -20 46q-20 0 -30 -74q-22 -44 0 -74z" fill="#fff"/>'+P('M784 148q10 -8 20 -4',s='#000',sw=4)
-def jars():
-    def j(x,t,k): return R(x,126,128,166,20)+R(x+14,98,100,28,6,W)+dots(x+10,210 if k%2 else 180,108,76 if k%2 else 104,12,lambda u,v:4.6)+(F(x+18,164,92,46,6)+T(x+64,194,t,20,'#000') if t else G(C(x+64,186,26,'#000',W,3)+T(x+64,197,'?',32),'pu'))
-    return P('M60 296H900',sw=8)+P('M120 300v32M840 300v32',sw=5)+j(96,'Name',0)+j(256,'Date',1)+j(416,'Price',2)+j(576,'Place',3)+j(736,'',4)
-def suitcase():
-    return floor+R(250,196,440,136,18,W)+P('M250 236H690',s='#000',sw=4)+F(440,222,60,30,6,'#000')+P('M264 196L300 60H640L676 196',sw=4)+G(R(312,112,70,84,8,'#000')+P('M326 136h42M326 154h42'),'fl')+R(398,128,92,68,8,'#8a8a8a')+G(R(506,98,58,98,8,'#000')+C(535,132,12),'fl')+R(578,140,64,56,8,'#000')+P('M590 168h40',sw=4)+G(f'<path d="M810 60a52 52 0 0 1 52 52c0 40 -52 92 -52 92s-52 -52 -52 -92a52 52 0 0 1 52 -52z" fill="#fff"/>'+C(810,112,20,'#000'),'fl')+f'<ellipse cx="810" cy="232" rx="44" ry="10" fill="none" stroke="#fff" stroke-width="2.5"/>'+T(140,200,'Only what',20)+T(140,226,'this trip needs',20)
-def tree():
-    return floor+P('M480 332V196M480 236L390 160M480 214L580 140M480 250L560 210',sw=14)+dots(290,20,390,190,17,lambda u,v:8.2*max(0,1-((u-.5)**2*4.4+(v-.5)**2*4.6)))+C(372,206,13,c='sg')+C(606,196,13,c='sg')+C(548,222,11,c='sg')+P('M480 280L350 262M350 262l-34 -22M350 262l-38 12',s='#8a8a8a',sw=7,dash='3 12')+G(P('M0 0L70 -34M0 -34L70 0',sw=8)+C(-14,8,14,'none',W,6)+C(-14,-42,14,'none',W,6),'sw','translate(212 282)')+man(790,332)+R(834,278,70,54,6)+C(852,272,10)+C(874,268,11)+C(892,274,8)
-def recommend():
-    return floor+R(400,150,170,182,6,W)+f'<path d="M380 156l105 -76 105 76z" fill="#fff" stroke="#000" stroke-width="3"/>'+F(460,244,50,88,4,'#000')+F(420,184,40,36,4,'#000')+F(510,184,40,36,4,'#000')+''.join(man(x,332,f,h) for x,f,h in[(120,W,1),(210,'#8a8a8a',.9),(760,W,1),(850,'#8a8a8a',.9)])+bub(70,150,150,58,T(145,186,'Go there',20,'#000'))+bub(736,150,160,58,T(816,186,'They’re good',20,'#000'))+P('M236 180C300 150 330 160 384 190',dash='2 11',sw=5,c='da')+P('M720 180C660 150 640 160 590 190',dash='2 11',sw=5,c='da')+C(485,40,8,c='pu')
-def gate():
-    return floor+R(560,110,44,222,4,W)+R(800,110,44,222,4,W)+''.join(P(f'M{626+i*25} 332V{170-12*math.sin(i/6*3.14):.0f}',sw=5) for i in range(7))+P('M604 200H800M604 300H800',sw=5)+R(566,66,32,40,6)+P('M574 76l16 20M590 76l-16 20',sw=3)+R(806,66,32,40,6,W)+dots(740,10,164,150,14,lambda u,v:4.6*max(0,1-((u-.5)**2+(v-.5)**2)*4.4))+man(330,332,W,1.35)+G(C(430,196,24)+F(419,216,22,20,4)+P('M430 156v-16M466 172l12 -10M394 172l-12 -10',sw=4,c='st'),'fl')+P('M362 282L424 240',sw=12)+man(140,332,'#8a8a8a')+bub(56,140,168,58,T(140,176,'Buy my thing!',19,'#000'),c='')
-def atlas():
-    pts=[(110,250),(260,130),(410,230),(560,110),(710,220),(850,100)];nm=['Basics','Choose','Write','Fix','Connect','Grow']
-    d='M110 250C160 250 200 130 260 130S350 230 410 230S500 110 560 110S650 220 710 220S800 100 850 100'
-    return dots(0,0,960,380,19,lambda u,v:.5+3.1*max(0,math.sin(u*9+v*4)*math.cos(v*6-u*3))**2)+P(d,s='#000',sw=34)+P(d,sw=5,dash='2 13',c='da')+''.join(C(x,y,30,'#000',W,4)+C(x,y,13,c='pu' if i==5 else '')+F(x-50,y+42,100,32,16)+T(x,y+64,nm[i],17,'#000') for i,(x,y) in enumerate(pts))
-ART={'what-is-seo-aeo-geo':shop,'how-google-works':library,'how-ai-answers-work':exam,'how-google-ranks-pages':judges,'keyword-research':desert,'content-planning':fridge,'writing-with-ai':intern,'publishing-a-page':plate,'titles-and-meta-tags':book,'robots-txt':door,'crawl-budget':inspector,'htaccess':desk,'internal-links':corridor,'building-internal-links':night,'schema-basics':jars,'breadcrumb-and-local-schema':suitcase,'content-pruning':tree,'backlinks':recommend,'outreach':gate,'':atlas}
-ALT={'what-is-seo-aeo-geo':'A shop with an open sign, two people at the door and a small robot asking “Is it any good?”','how-google-works':'A library with full shelves and a cabinet of index cards, one drawer open','how-ai-answers-work':'Two students in an exam: one answers from memory, the other has the book open','how-google-ranks-pages':'Three judges holding up the scores 9, 4 and 8 in front of a covered dish','keyword-research':'A shop in the desert that only sells umbrellas','content-planning':'An open fridge full of vegetables beside a weekly cooking calendar','writing-with-ai':'A small robot at a typewriter while a person checks the page','publishing-a-page':'The same food dropped in a heap, then served neatly on a plate','titles-and-meta-tags':'A book with a clear title, its back cover, and a tag that says don’t lend this one','robots-txt':'A robot at a front door with a note on it, asking “Shoes off?”','crawl-budget':'A long row of empty rooms and, at the end, the kitchen that matters','htaccess':'A receptionist with an instruction card beside signs for Room 5 and Gone','internal-links':'A hospital corridor with a sign pointing to Root canal','building-internal-links':'A phone at 2:00 at night with a path of dots leading to a tooth','schema-basics':'Five jars on a shelf, four with labels and one with a question mark','breadcrumb-and-local-schema':'A suitcase packed with only a few things, and a map pin','content-pruning':'A fruit tree being pruned: the dead branch goes, the fruit stays','backlinks':'People pointing others to the same house','outreach':'One stranger shouts “Buy my thing!” while another brings a spare bulb for a broken gate light','':'A dotted path through six stops: Basics, Choose, Write, Fix, Connect, Grow'}
-def art(k): return f'<svg class="art" viewBox="0 0 960 380" role="img" aria-label="{ALT[k]}">{ART[k]()}</svg>'
+# Chapter illustrations: isometric scenes in black, white and grey, 960 x 470, with labels that explain the chapter.
+# Coordinates are in blocks: x goes right and down, y goes left and down, z goes up. Draw from back to front.
+import random
+S=38;CX=.866;OX,OY=455,92
+W=('#fff','#c9c9c9','#8b8b8b');K=('#3d3d3d','#262626','#161616');M=('#a8a8a8','#7d7d7d','#555')
+def at(x,y,z=0): return OX+(x-y)*CX*S,OY+(x+y)*.5*S-z*S
+def pl(pts,f,st='#000',w=1.2,c=''): return f'<path d="M{"L".join(f"{a:.1f} {b:.1f}" for a,b in pts)}Z" fill="{f}" stroke="{st}" stroke-width="{w}" stroke-linejoin="round"{c}/>'
+def box(x,y,z,w,d,h,t=W,e=None):
+    e=e or ('#777' if t is K else '#000');a=at
+    return pl([a(x,y+d,z+h),a(x+w,y+d,z+h),a(x+w,y+d,z),a(x,y+d,z)],t[1],e)+pl([a(x+w,y+d,z+h),a(x+w,y,z+h),a(x+w,y,z),a(x+w,y+d,z)],t[2],e)+pl([a(x,y,z+h),a(x+w,y,z+h),a(x+w,y+d,z+h),a(x,y+d,z+h)],t[0],e)
+def L(x,y,z,b): X,Y=at(x,y,z);return f'<g transform="matrix(.866 .5 0 1 {X:.1f} {Y:.1f})">{b}</g>'      # on the face that looks left
+def Rr(x,y,z,b): X,Y=at(x,y,z);return f'<g transform="matrix(.866 -.5 0 1 {X:.1f} {Y:.1f})">{b}</g>'   # on the face that looks right
+def Tp(x,y,z,b): X,Y=at(x,y,z);return f'<g transform="matrix(.866 .5 -.866 .5 {X:.1f} {Y:.1f})">{b}</g>' # on the top
+def tx(x,y,t,z=16,f='#000',a='start',w=700): return f'<text x="{x}" y="{y}" font-size="{z}" font-weight="{w}" fill="{f}" text-anchor="{a}">{t}</text>'
+def rc(x,y,w,h,r=0,f='#000',e=''): return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}" fill="{f}" {e}/>'
+def G(b,c): return f'<g class="{c}">{b}</g>'
+def ground(w=11,d=8,x=0,y=0,h=.35):
+    o='';o2=''
+    for i in range(1,int(w*2)):
+        for j in range(1,int(d*2)):
+            a,b=at(x+i/2,y+j/2);o+=f'M{a-1.1:.1f} {b:.1f}a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0 -2.2 0'
+    return box(x,y,-h,w,d,h,('#1b1b1b','#2e2e2e','#101010'),'#4a4a4a')+f'<path d="{o}" fill="#555"/>'
+def shade(x,y,r=.5,z=0):
+    a,b=at(x,y,z);return f'<ellipse cx="{a:.1f}" cy="{b:.1f}" rx="{r*S:.1f}" ry="{r*S*.5:.1f}" fill="#000" opacity=".55"/>'
+def man(x,y,z=0,k=1,hair='#444',coat='#fff',arm='',c=''):
+    a,b=at(x,y,z);d='#b4b4b4' if coat=='#fff' else '#3f3f3f'
+    s=f'<path d="M-9 0v-15h7.500v15zM1.500 0v-15h7.500v15z" fill="#8a8a8a" stroke="#000"/><path d="M-13 -13v-21a13 12 0 0 1 26 0v21z" fill="{coat}" stroke="#000" stroke-width="1.2"/><path d="M1 -46a13 12 0 0 1 12 12v21h-9q3 -18 -3 -33z" fill="{d}"/><circle cx="0" cy="-54" r="10.500" fill="#f2f2f2" stroke="#000" stroke-width="1.2"/><path d="M-10.500 -55a10.500 10.500 0 0 1 21 0q-5 2 -9 -4q-5 5 -12 4z" fill="{hair}"/>'.replace('.500','.5')
+    arms={'up':'<path d="M-11 -34L-24 -52" stroke="%s" stroke-width="7" stroke-linecap="round"/>'%coat,'out':'<path d="M10 -32L27 -36" stroke="%s" stroke-width="7" stroke-linecap="round"/>'%d,'left':'<path d="M-10 -32L-27 -34" stroke="%s" stroke-width="7" stroke-linecap="round"/>'%coat}.get(arm,'')
+    return shade(x,y,.42*k,z)+f'<g transform="translate({a:.1f} {b:.1f}) scale({k})"><g{f" class={chr(34)}{c}{chr(34)}" if c else ""}>{s}{arms}</g></g>'
+def bot(x,y,z=0,c='fl',t=W,say=''):
+    b=shade(x+.35,y+.35,.6,z)+G(box(x+.1,y+.1,z+.12,.55,.5,.5,t)+box(x-.05,y,z+.72,.85,.7,.62,t)+L(x-.05,y+.7,z+1.34,rc(5,6,22,12,5)+f'<circle cx="11" cy="12" r="2.600" fill="#fff" class="bl"/><circle cx="21" cy="12" r="2.600" fill="#fff" class="bl"/>'.replace('.600','.6'))+(lambda p:f'<path d="M{p[0]:.1f} {p[1]:.1f}v-11" stroke="#fff" stroke-width="2"/><circle cx="{p[0]:.1f}" cy="{p[1]-13:.1f}" r="3.5" fill="#fff"/>')(at(x+.37,y+.35,z+1.34)),c)
+    return b
+def page(x,y,w=1.5,h=2,z=0,t=W,title='',n=4,pic=0,mark=''):   # a web page standing up like a board
+    W_=w*S;H=h*S;ink='#000' if t is not K else '#fff';g='#8f8f8f' if t is not K else '#777'
+    b=rc(0,0,W_,8,0,ink)+''.join(f'<circle cx="{5+i*6}" cy="4" r="1.6" fill="{"#fff" if ink=="#000" else "#000"}"/>' for i in range(3))
+    yy=15
+    if title: b+=tx(6,yy+9,title,min(12,int(W_/max(3,len(title))*1.75)),ink);yy+=17
+    else: b+=rc(6,yy,W_*.6,6,1,ink);yy+=12
+    if pic: b+=rc(6,yy,W_-12,H*.26,2,g)+f'<path d="M8 {yy+H*.26-2:.0f}l{W_*.25:.0f} -{H*.16:.0f} {W_*.2:.0f} {H*.1:.0f} {W_*.1:.0f} -{H*.05:.0f} {W_*.16:.0f} {H*.11:.0f}z" fill="{ink}"/>';yy+=H*.26+6
+    for i in range(n):
+        if yy+4>H-5: break
+        b+=rc(6,yy,(W_-12)*(1,.86,.94,.6)[i%4],3.4,1,g);yy+=8
+    if mark: b+=f'<circle cx="{W_-13}" cy="{H-14}" r="9" fill="{ink}"/>'+(f'<path d="M{W_-17} {H-14}l3 3 6 -6" stroke="{"#fff" if ink=="#000" else "#000"}" stroke-width="2.4" fill="none"/>' if mark=='ok' else tx(W_-13,H-10,mark,11,'#fff' if ink=='#000' else '#000','middle'))
+    return shade(x+w/2,y+.1,w*.55,z)+box(x,y,z,w,.16,h,t)+L(x,y+.16,z+h,b)
+def tower(x,y,w=1.2,d=1.2,h=2.5,t=W,name='',door=1):
+    ink='#000' if t is W else '#fff';r=int(h*2.1);b=''.join(rc(6+i*(w*S-8)/3,8+j*17,(w*S-20)/3,9,1,ink if (i*7+j*5)%4 else '#9a9a9a') for j in range(r-1 if door else r) for i in range(3) if 8+j*17<h*S-22)
+    o=box(x,y,0,w,d,h,t)+L(x,y+d,h,b+(rc(w*S/2-5,h*S-17,10,17,1,ink) if door else ''))+Rr(x+w,y+d,h,b)
+    return shade(x+w/2+.2,y+d/2+.2,w*.95)+o+(Tp(x,y,h,tx(w*S/2,d*S/2+4,name,11,ink,'middle')) if name else '')
+def road(pts,c='da',col='#fff',w=4): return f'<path d="M{"L".join("%.1f %.1f"%at(*p) for p in pts)}" fill="none" stroke="{col}" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 12" class="{c}"/>'
+def arc(a,b,lift=60,c='da',col='#fff',w=4,dash='2 12'):
+    p,q=at(*a),at(*b);return f'<path d="M{p[0]:.1f} {p[1]:.1f}Q{(p[0]+q[0])/2:.1f} {min(p[1],q[1])-lift:.1f} {q[0]:.1f} {q[1]:.1f}" fill="none" stroke="{col}" stroke-width="{w}" stroke-linecap="round" stroke-dasharray="{dash}" class="{c}"/>'
+def call(x,y,t,to,sub='',a='l'):   # a label with a line to the thing it names
+    p=at(*to);w=max(len(t)*9.3,len(sub)*7.3)+30;h=50 if sub else 34;x0=min(x,942-w)
+    ex=x0+w if p[0]>x0+w else x0 if p[0]<x0 else min(max(p[0],x0+16),x0+w-16);ey=y+h/2 if ex in(x0,x0+w) else (y if p[1]<y else y+h)
+    return f'<g class="lb"><path d="M{ex:.1f} {ey:.1f}L{p[0]:.1f} {p[1]:.1f}" stroke="#fff" stroke-width="1.6"/><circle cx="{p[0]:.1f}" cy="{p[1]:.1f}" r="4.5" fill="#fff" stroke="#000" stroke-width="1.5"/>'+rc(round(x0,1),y,round(w,1),h,17,'#fff')+tx(round(x0+w/2,1),y+(21 if sub else 22.5),t,16.5,'#000','middle')+(tx(round(x0+w/2,1),y+39,sub,13.5,'#555','middle',500) if sub else '')+'</g>'
+def tree(x,y,k=1,f='#fff',dead=0):
+    a,b=at(x,y);r=random.Random(int(x*10+y*100))
+    if dead: return shade(x,y,.4)+f'<g transform="translate({a:.1f} {b:.1f}) scale({k})"><path d="M0 0V-44M0 -22L-16 -40M0 -30L14 -50M-10 -33l-10 -2" stroke="#8a8a8a" stroke-width="6" stroke-linecap="round" fill="none"/></g>'
+    fr=''.join(f'<circle cx="{r.randint(-20,20)}" cy="{r.randint(-78,-44)}" r="4" fill="#000"/>' for _ in range(5))
+    return shade(x,y,.55*k)+f'<g transform="translate({a:.1f} {b:.1f}) scale({k})"><path d="M0 0V-34" stroke="#8a8a8a" stroke-width="8" stroke-linecap="round"/><g class="sw"><circle cx="0" cy="-60" r="30" fill="{f}" stroke="#000"/><path d="M12 -88a30 30 0 0 1 -6 57q22 -26 6 -57z" fill="#a8a8a8"/>{fr}</g></g>'
+def belt(x,y,w,d=1): return box(x,y,0,w,d,.45,K)+L(x,y+d,.45,''.join(f'<circle cx="{10+i*22}" cy="9" r="5" fill="#000" stroke="#999"/>' for i in range(int(w*S/22))))
+# ---------- scenes ----------
+def s_what():
+    roof=''.join(pl([at(5+i*.5,4.5,2.1),at(5.5+i*.5,4.5,2.1),at(5.5+i*.5,5.3,1.6),at(5+i*.5,5.3,1.6)],'#fff' if i%2==0 else '#222') for i in range(6))
+    shop=shade(6.6,3.4,2.4)+box(5,1.8,0,3,2.7,2.7,W)+L(5,4.5,2.7,rc(10,6,94,17,4)+tx(57,19,'Your site',13,'#fff','middle')+rc(10,48,30,40,2,'#333')+rc(74,48,30,40,2,'#333')+rc(46,46,22,57,2))+Rr(8,4.5,2.7,rc(14,20,30,34,2,'#333')+rc(58,20,30,34,2,'#333')+rc(14,66,74,8,2,'#333'))+roof
+    return ground()+tree(9.8,1)+shop+road([(1,6.6),(5,6.6),(6.3,5.4)])+road([(9.9,5),(8.7,5.6),(6.8,5.4)])+road([(4.2,7.6),(6,7),(6.5,5.5)])+man(1,6.5,arm='out')+man(4,7.5,coat='#9a9a9a',arm='up')+bot(9.5,4.7)+call(20,250,'SEO',(.9,6.5,.75),'found in search')+call(400,410,'AEO',(4,7.5,.1),'used in an answer')+call(780,330,'GEO',(9.9,5,1.4),'cited by AI')+call(20,60,'One good site serves all three',(5,1.8,2.7))
+def s_google():
+    cab=box(6.2,1,0,1.5,1.5,2.6,W)+L(6.2,2.5,2.6,''.join(rc(5+c*24,6+r*18,21,14,2,'#000' if (r,c)!=(2,1) else '#999')+rc(12+c*24,12+r*18,7,2.5,1,'#fff') for r in range(5) for c in range(2)))+Rr(7.7,2.5,2.6,''.join(rc(6,7+r*23,44,18,2,'#333') for r in range(4)))
+    pod=box(8.6,4.6,0,.9,.9,.8,M)+box(9.3,3.6,0,1,1,1.4,W)+Rr(10.3,4.6,1.4,tx(19,32,'1',24,'#000','middle'))+box(10.3,2.7,0,.9,.9,.6,M)
+    scan=box(3.5,2.7,.45,.3,1.6,1.8,K)+box(3.5,2.7,2.25,1.1,1.6,.35,W)+L(3.5,4.3,2.6,tx(21,11,'READ',10,'#000','middle'))+box(4.3,2.7,.45,.3,1.6,1.8,K)
+    return ground()+cab+belt(.6,3,5)+page(1.1,3.4,1,1.3,.45)+scan+page(4.9,3.4,.9,1.2,.45)+bot(.5,5)+road([(6,3.6),(6.9,3.4),(6.9,2.8)])+road([(7.9,1.9),(9,2.4),(9.5,3.3)])+pod+page(9.45,3.95,.75,1.05,1.4,n=2)+man(8,6.6,arm='up')+call(20,290,'1 Collect',(.9,5.35,1.34),'Googlebot visits')+call(150,62,'2 Understand',(3.9,3.4,2.6),'reads each page')+call(560,18,'3 Store',(6.9,1.6,2.6),'saves a copy')+call(780,290,'4 Rank',(10.3,4,.9),'puts them in order')
+def s_ai():
+    brain=box(1.2,1.2,0,2.4,2.4,2.4,K)+L(1.2,3.6,2.4,''.join(f'<circle cx="{10+i*14.5:.0f}" cy="{12+j*14:.0f}" r="{2+((i*j+i)%4)*1.1:.1f}" fill="#fff"/>' for i in range(6) for j in range(6)))+Rr(3.6,3.6,2.4,''.join(f'<circle cx="{10+i*14.5:.0f}" cy="{12+j*14:.0f}" r="{1.5+((i+j*2)%4)*.9:.1f}" fill="#8a8a8a"/>' for i in range(6) for j in range(6)))
+    sh=box(6.6,.6,0,3.6,.7,2.7,K)+''.join(L(6.6,1.3,2.7-i*.88,rc(4,4,128,27,2,'#000')+''.join(rc(8+j*12.2,6+((j*5+i*3)%4)*2,9,25-((j*5+i*3)%4)*2,1,('#fff','#a8a8a8','#fff','#777')[(j+i)%4]) for j in range(10))) for i in range(3))
+    ans=page(7.6,5.6,2.1,2.1,0,title='Answer',n=3)
+    return ground()+brain+sh+bot(3.7,4.4)+bot(7,2.7)+road([(7.4,1.6),(7.6,3.6),(8.4,5.3)])+page(8.6,2,.8,1,.9,n=2)+ans+L(7.6,5.76,.62,''.join(rc(7+i*23,0,19,15,7,'#000')+tx(16.5+i*23,11.5,str(i+1),10,'#fff','middle') for i in range(3)))+page(3.2,6.6,1.4,1.2,0,K,n=2)+call(20,92,'From memory',(1.2,2.6,2),'quick, can be old')+call(740,60,'From a live search',(9.4,1,2.6),'looks things up first')+call(760,330,'Sources',(9,5.7,.5),'your page can be here')
+def s_rank():
+    def gate(x,i): return box(x,2.6,0,.35,.35,2.3,K)+box(x,5,0,.35,.35,2.3,K)+box(x,2.6,2.3,.35,2.75,.5,W)+Rr(x+.35,5.35,2.8,tx(52,14,i,12.5,'#000','middle'))
+    return ground()+box(8.3,2.9,0,2.2,2.2,.5,M)+box(8.6,3.2,.5,1.6,1.6,.5,W)+road([(.4,4.1),(8,4.1)])+page(.5,3.7,.9,1.2,n=2)+gate(1.9,'Meaning')+page(2.8,3.7,.9,1.2,n=2)+gate(4,'Quality')+page(4.7,3.7,.9,1.2,n=2)+gate(5.9,'Moment')+gate(7.5,'Clean')+G(page(8.95,3.9,1.1,1.55,1,title='Best',n=3),'fl')+man(9.8,6.6,arm='up')+man(8.7,7,coat='#9a9a9a',k=.95)+page(2.6,6.7,.9,1,0,K,n=2)+page(5.3,6.7,.9,1,0,K,n=2)+call(20,290,'Every page that matches',(.9,3.9,.9))+call(300,402,'Left behind',(5.7,6.8,.6),'thin, copied or spam')+call(740,92,'First result',(9.6,3.9,2.3),'passed every check')
+def s_kw():
+    r=random.Random(7);pile=''
+    P=sorted([(r.uniform(.3,2.6),r.uniform(1.6,4.8),0) for _ in range(15)]+[(r.uniform(.8,2.1),r.uniform(2.3,3.9),.5) for _ in range(6)]+[(1.2,2.8,1),(1.7,3.3,1)],key=lambda p:p[0]+p[1]+p[2]*3)
+    for i,(x,y,z) in enumerate(P): t=(W,M,K)[i%3];pile+=box(x,y,z,.55,.55,.5,t)
+    def sieve(x,t): return box(x,2,0,.25,2.9,.5,K)+box(x,2,.5,.25,.3,1.5,W)+box(x,4.6,.5,.25,.3,1.5,W)+box(x,2,2,.25,2.9,.5,W)+Rr(x+.25,4.9,2.5,tx(55,14,t,12.5,'#000','middle'))+''.join(Rr(x+.25,4.6-i*.4,2,rc(0,0,2.5,57,0,'#fff')) for i in range(1,6))
+    out=''.join(box(x,y,0,.8,.8,.75,W)+Tp(x,y,.75,tx(15,20,str(i+1),16,'#000','middle')) for i,(x,y) in enumerate([(8.6,1.9),(8.6,3.1),(8.6,4.3)]))
+    return ground()+pile+sieve(3.6,'Fits us?')+box(4.3,3,0,.55,.55,.5,W)+box(4.5,4,0,.55,.55,.5,M)+sieve(5.4,'Can rank?')+box(6.1,3.3,0,.55,.55,.5,W)+sieve(7.1,'Ready to buy?')+out+man(10.2,5,arm='left')+road([(.9,6.6),(8.6,6.6)])+G(box(2.6,6.2,0,.5,.5,.45,W)+box(5,6.2,0,.5,.5,.45,M),'fl')+call(20,240,'200 ideas',(1,4,.9),'everything people type')+call(560,24,'Three checks',(5.5,2.2,2.5),'most ideas drop out')+call(790,300,'12 pages',(9.4,4.6,.7),'made in this order')
+def s_plan():
+    cal=box(1,1,0,5.4,.25,3.5,W)+L(1,1.25,3.5,rc(0,0,205,20,0,'#000')+tx(10,15,'January',13,'#fff')+''.join(rc(8+c*38.5,27+r*26,34,22,3,'#000' if (r,c) in((0,1),(1,3),(2,0),(3,2)) else '#ededed') for r in range(4) for c in range(5)))
+    hub=tower(8,3.3,1.3,1.3,1.5,W,'Main',0)
+    hs=[(7,1.5),(9.7,2),(9.7,5),(7.2,5.7)]
+    return ground()+cal+''.join(road([(8.65,3.95),(x+.4,y+.3)]) for x,y in hs)+page(7,1.3,.9,1.1,n=2)+page(9.7,1.9,.9,1.1,n=2)+hub+page(9.7,4.9,.9,1.1,n=2)+page(7.1,5.7,.9,1.1,n=2)+man(3.2,2.7,arm='up')+box(1.1,4.4,0,2.6,1.4,.8,K)+Tp(1.1,4.4,.8,rc(12,8,32,38,2,'#fff')+rc(17,14,20,4,1)+rc(17,22,22,3,1,'#999')+rc(17,29,18,3,1,'#999')+rc(56,10,30,32,2,'#c9c9c9'))+man(1.9,6.6,coat='#9a9a9a')+call(20,120,'A date for every page',(1.4,1.25,2.6))+call(20,360,'A brief for the writer',(1.6,5,.8))+call(765,96,'One main page',(9.2,3.5,1.5),'with helpers linked')
+def s_write():
+    desk=lambda x,y:box(x,y,0,.25,1.5,.9,K)+box(x+2.4,y,0,.25,1.5,.9,K)+box(x,y,.9,2.65,1.5,.16,W)
+    return ground()+bot(1.6,1.2,.0,'')+desk(.9,2)+box(1.5,2.4,1.06,1.5,.12,1.05,K)+L(1.5,2.52,2.11,''.join(rc(6,7+i*7,(44,36,40,22)[i],3.5,1,'#fff',"class='ty'") for i in range(4)))+Tp(1.3,2.8,1.06,rc(0,0,60,16,2,'#777'))+belt(4,2.9,3)+page(4.3,3.3,.9,1.25,.45,n=3)+page(5.7,3.3,.9,1.25,.45,n=3)+desk(7.3,2)+page(7.7,2.6,1.2,1.5,1.06,title='Draft',n=3,mark='ok')+man(10.3,3.1,arm='left')+box(7.6,5.4,0,2.3,1.5,.2,W)+Tp(7.6,5.4,.2,tx(44,34,'Publish',17,'#000','middle'))+road([(8.7,4),(8.7,5.2)])+page(1.2,5.9,1.3,1.1,0,K,title='Facts',n=2)+man(3.4,6.7,coat='#9a9a9a',arm='out')+call(20,60,'AI writes the draft',(1.5,1.9,1.4))+call(20,372,'Collect facts first',(1.5,6,.7))+call(770,110,'A person checks it',(10.4,3,.8),'and adds what’s ours')
+def s_pub():
+    b=box(2.6,1.2,0,6,.3,4.3,W)+L(2.6,1.5,4.3,rc(0,0,228,16,0,'#000')+''.join(f'<circle cx="{9+i*10}" cy="8" r="3" fill="#fff"/>' for i in range(3))+tx(14,42,'How to choose a clinic',17)+''.join(rc(14,52+i*8,(98,88,94,60)[i],4,1,'#9a9a9a') for i in range(4))+rc(122,52,92,54,4,'#d9d9d9')+'<path d="M126 102l24 -30 18 18 10 -10 30 22z" fill="#555"/>'+rc(14,92,70,20,10)+tx(49,106,'Book',12,'#fff','middle')+rc(14,122,96,14,3,'#fff','stroke="#000"')+rc(118,122,96,14,3,'#fff','stroke="#000"'))
+    crane=box(9.3,2.4,0,.35,.35,5,M)+box(5.6,2.45,5,4.4,.25,.25,W)
+    a=at(6.2,2.6,5);hook=f'<path d="M{a[0]:.0f} {a[1]:.0f}v34" stroke="#fff" stroke-width="2"/>'
+    return ground()+b+G(hook+box(5.8,2.3,3.1,.9,.6,.8,K)+L(5.8,2.9,3.9,'<path d="M4 26l9 -12 7 7 5 -4 7 9z" fill="#fff"/>'),'sw')+crane+man(4,3.4,arm='up')+box(2.2,4.6,0,1.3,.8,.5,W)+L(2.2,5.4,.5,tx(25,14,'H1',13,'#000','middle'))+box(4.4,5.2,0,1.5,.7,.45,K)+L(4.4,5.9,.45,tx(28,13,'Button',12,'#fff','middle'))+man(7.2,5.6,coat='#9a9a9a')+call(20,120,'One clear heading',(2.8,1.5,3.4))+call(20,300,'One main button',(3.3,1.5,1.6))+call(770,40,'Pictures with a job',(6.5,2.7,3.6))+call(770,330,'A short form',(8,1.5,.9))
+def s_titles():
+    card=box(2.3,1.6,.9,6.2,.3,2.9,W)+box(2.8,1.6,0,.3,.3,.9,M)+box(7.6,1.6,0,.3,.3,.9,M)+L(2.3,1.9,3.8,f'<circle cx="20" cy="18" r="8" fill="#000"/>'+rc(34,12,80,5,2,'#9a9a9a')+rc(34,20,56,4,2,'#c4c4c4')+tx(12,50,'How to choose a clinic',19.5)+rc(12,62,208,5,2,'#8a8a8a')+rc(12,72,190,5,2,'#8a8a8a')+rc(12,82,120,5,2,'#8a8a8a'))
+    tag=G(box(8.9,3,0,1.4,.25,1.3,K)+L(8.9,3.25,1.3,tx(26,20,'noindex',11.5,'#fff','middle')+rc(10,28,33,4,1,'#777')),'sw')
+    return ground()+card+tag+man(3.2,4.7,arm='up')+man(4.4,5.3,coat='#9a9a9a')+bot(6.3,4.6)+bot(8.5,5.6,0,'fl',M)+page(1.2,6.2,1.1,1.1,0,K,n=2)+call(20,80,'Title',(2.6,1.9,2.9),'makes them look')+call(20,250,'Description',(2.5,1.9,1.9),'helps them click')+call(780,270,'Robots tag',(10.2,3.2,.9),'a note for Google')
+def s_robots():
+    arm=at(4.6,4.1,1)
+    return ground()+box(3.6,1.6,0,1.3,1.3,2,W)+L(3.6,2.9,2,rc(8,10,33,26,3)+rc(14,44,20,32,2,'#333'))+Rr(4.9,2.9,2,rc(9,10,31,26,3))+box(3.4,1.4,2,1.7,1.7,.25,K)+box(4.5,3.9,0,.3,.3,1.1,M)+G(box(4.55,4.1,.95,.2,2.9,.2,W),'')+page(1.7,1.7,1.5,2,0,title='robots.txt',n=3)+road([(.2,5.6),(4.2,5.6)])+bot(.5,5.2)+bot(2.3,5.2,0,'fl',M)+road([(5.2,5),(7,3.2),(7.7,2.5)])+road([(5.2,6.2),(8,6.2)],'', '#666')+tower(7.8,1,1.5,1.3,2.4,W,'Guides')+tower(9.5,2.2,1,1,1.6,W)+box(8.2,5.2,0,1.7,1.5,1.2,K)+L(8.2,6.7,1.2,tx(32,26,'/cart',14,'#fff','middle'))+Rr(9.9,6.7,1.2,'<path d="M14 10l28 24M42 10l-28 24" stroke="#fff" stroke-width="5" stroke-linecap="round"/>')+call(20,70,'The rules',(1.8,1.86,1.5),'read before entering')+call(780,40,'Allowed',(8.6,1.3,2.4),'pages people need')+call(790,350,'Blocked',(9.9,6,1),'no use in search')
+def s_crawl():
+    junk=''.join(box(x,y,0,.62,.62,.6,K)+L(x,y+.62,.6,tx(11.7,16,'?',14,'#9a9a9a','middle')) for y in(.7,1.7,2.7) for x in[i*.95+.6 for i in range(6)])
+    clock=box(.9,5.3,0,.9,.9,2.2,W)+L(.9,6.2,2.2,'<circle cx="17" cy="19" r="12.500" fill="#000"/><path d="M17 11v8l6 4" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/>'.replace('.500','.5'))
+    return ground()+junk+tower(7.5,.8,1.3,1.3,2.5,W,'Best')+tower(9.3,1.6,1.1,1.1,1.7)+tower(7.8,3.3,1.2,1.2,1.9)+clock+road([(3,5.3),(6.4,5.3),(8.2,4.9)])+road([(3,5),(3,3.7),(5.6,3.7)],'', '#666')+bot(2.7,4.8)+man(9.6,5.6,arm='up')+call(20,60,'Junk addresses',(1,1.5,.6),'filters and copies')+call(20,330,'Limited time',(1,6.2,1.7),'for each website')+call(790,60,'Pages that matter',(8.8,1.3,2.5),'get seen sooner')
+def s_hta():
+    srv=box(3.9,2.4,0,1.7,1.7,2.9,K)+L(3.9,4.1,2.9,''.join(rc(7,8+i*24,51,18,3,'#000','stroke="#888"')+f'<circle cx="16" cy="{17+i*24}" r="3" fill="#fff" class="bl"/>'+rc(26,15+i*24,26,4,2,'#888') for i in range(4)))+Rr(5.6,4.1,2.9,''.join(rc(8,8+i*12,48,5,2,'#333') for i in range(8)))
+    return ground()+srv+page(.7,2.9,1.2,1.5,0,M,title='Old',n=2)+road([(1.8,3.6),(3.7,3.4)])+road([(5.8,3),(8,2)])+road([(5.8,3.8),(8.2,5.3)],'','#777')+page(8.1,1.2,1.6,2.1,0,title='New',n=3,mark='ok')+box(8,4.9,0,1.7,1.3,.3,K)+L(8,6.2,.3,'')+page(8.3,5.3,1.2,1.3,.3,K,title='Gone',n=1)+page(4,5.5,1.9,1.3,0,title='.htaccess',n=3)+man(2.6,6.5,coat='#fff',arm='out')+man(.8,5.2,coat='#9a9a9a')+call(20,92,'Someone asks',(1.2,3,1.4),'for an old address')+call(330,20,'The server reads the card',(4.6,3,2.9))+call(790,70,'301',(9.6,1.3,1.8),'moved for good')+call(790,330,'410',(9.5,5.5,1.2),'gone for good')
+def s_links():
+    T=[(1.3,1.2),(4.2,.8),(7.6,.9),(9.4,3.3),(1.6,4.6),(4.5,6.1),(8.2,6)]
+    o=ground()+''.join(road([(x+.5,y+.5),(5.6,3.6)]) for x,y in T[:6])
+    for i,(x,y) in enumerate(T[:3]): o+=tower(x,y,1,1,(1.3,1.6,1.1)[i],M)
+    o+=tower(4.9,2.9,1.5,1.5,3.3,W,'Service')+tower(9.4,3.3,1,1,1.4,M)+tower(1.6,4.6,1,1,1.2,M)+tower(4.5,6.1,1,1,1,M)
+    return o+box(8.3,6.1,0,1,1,1.1,K)+L(8.3,7.1,1.1,rc(5,6,28,10,2,'#555')+rc(5,22,28,10,2,'#555'))+man(3.4,5.3,arm='out')+call(20,110,'Articles point in',(1.8,1.7,1.3))+call(590,14,'The page that matters',(5.6,3,3.3),'gets the most links')+call(790,350,'Orphan page',(9.3,6.6,.9),'nothing links to it')
+def s_build():
+    st=[(.5,3.6,.5,'Home'),(3.2,3,1.1,'Handbook'),(6,2.4,1.7,'Article'),(8.7,1.7,2.4,'Service')];o=ground()
+    for i,(x,y,h,t) in enumerate(st[::1]):
+        o+=box(x,y,0,1.9,1.9,h,(M,M,M,W)[i]);o+=page(x+.3,y+.7,1.3,1.35,h,title=t,n=2,mark='ok' if i==3 else '')
+        if i<3: n=st[i+1];o+=arc((x+1.9,y+.9,h+.1),(n[0]+.1,n[1]+1.2,n[2]),16)
+    return o+man(1.2,6.6,arm='out')+box(3.2,6.2,0,1.3,.35,.25,W)+man(5.6,6.5,coat='#9a9a9a',arm='left')+call(20,120,'A visitor arrives',(.6,4.4,1.6))+call(380,408,'One link at a time',(3.9,6.5,.2))+call(470,16,'Each step leads to the next',(6.7,3.1,3))+call(800,300,'Ready to book',(10.6,2.6,1.6))
+def s_schema():
+    def jar(x,y,t,f=W): return box(x,y,.95,1.25,1.1,1.5,f)+box(x+.15,y+.15,2.45,.95,.8,.25,K)+L(x,y+1.1,2.45,rc(5,13,37,28,3,'#000')+tx(23.5,32,t,12.5 if len(t)<6 else 11,'#fff','middle'))
+    sh=box(.9,2.4,0,8.9,1.5,.8,K)+box(.8,2.3,.8,9.1,1.7,.15,W)
+    return ground()+sh+jar(1.2,2.6,'Name')+jar(2.9,2.6,'Date')+jar(4.6,2.6,'Price')+jar(6.3,2.6,'Author')+box(8,2.6,.95,1.25,1.1,1.5,M)+box(8.15,2.75,2.45,.95,.8,.25,K)+L(8,3.7,2.45,tx(23.5,40,'?',34,'#000','middle'))+bot(3.3,5.4)+f'<path d="M{at(3.9,5.7,1.2)[0]:.0f} {at(3.9,5.7,1.2)[1]:.0f}L{at(3,3.7,2.1)[0]:.0f} {at(3,3.7,2.1)[1]:.0f}L{at(4.1,3.7,1.3)[0]:.0f} {at(4.1,3.7,1.3)[1]:.0f}Z" fill="#fff" opacity=".28" class="st"/>'+man(8.6,5.7,arm='up')+call(20,70,'Labelled facts',(1.6,3.7,2),'no guessing')+call(20,340,'Search engines read labels',(3.5,6,.9))+call(790,330,'No label',(9.2,3.5,1.4),'so it has to guess')
+def s_local():
+    map_=Tp(5.4,.6,.02,rc(0,0,200,260,4,'#2b2b2b')+'<path d="M0 84H200M0 180H200M62 0V260M140 0V260" stroke="#777" stroke-width="9"/><path d="M0 84H200M0 180H200M62 0V260M140 0V260" stroke="#fff" stroke-width="1.5" stroke-dasharray="6 7"/>')
+    p=at(8.4,3.1,2.2);pin=f'<g class="fl"><path d="M{p[0]:.0f} {p[1]:.0f}c-30 -36 -33 -50 -33 -60a33 33 0 0 1 66 0c0 10 -3 24 -33 60z" fill="#fff" stroke="#000" stroke-width="2"/><circle cx="{p[0]:.0f}" cy="{p[1]-60:.0f}" r="13" fill="#000"/></g>'
+    tr=''
+    for i,(x,t) in enumerate([(.3,'Home'),(2.1,'Treatments'),(3.9,'Root canal')]): tr+=box(x,5.4+0*i,0,1.6,1.5,.3+.25*i,(M,M,W)[i])+Tp(x,5.4,.3+.25*i,tx(30,32,t,11.5 if i else 14,'#000','middle'))
+    cl=box(7.4,2.2,0,1.9,1.8,1.7,W)+L(7.4,4,1.7,rc(6,6,60,16,3)+tx(36,18,'Clinic',12,'#fff','middle')+rc(10,30,18,18,2,'#333')+rc(44,30,18,34,2,'#333'))+Rr(9.3,4,1.7,rc(10,14,20,20,2,'#333')+rc(40,14,20,20,2,'#333'))
+    return ground()+map_+page(1.6,1.2,2.3,2.6,0,title='Open 10 to 8',n=3,pic=1)+cl+pin+tr+man(1,4.7,arm='out',c='')+man(6.6,6.5,coat='#9a9a9a',arm='up')+call(20,92,'Hours, phone, prices',(1.8,1.36,2))+call(20,372,'Breadcrumbs show the path',(2.9,6.6,.5))+call(790,92,'The exact place',(8.8,3,3))
+def s_prune():
+    plot=lambda x,y,t:box(x,y,0,4.5,3.1,.3,('#2c2c2c','#3c3c3c','#1b1b1b'),'#777')+L(x,y+3.1,.3,'')
+    can=box(8.8,2.4,.3,.6,.5,.6,W)
+    return ground()+plot(.6,.5,0)+tree(2,1.8,1.05)+tree(3.9,1.9,.9)+plot(5.9,.5,0)+tree(7.4,2,.85,'#b9b9b9')+can+man(9.4,2.1,.3,arm='left')+arc((9,2.5,1),(7.7,2,.9),20)+plot(.6,4.2,0)+tree(1.3,5,.5)+tree(1.5,6.3,.5)+arc((1.7,5.4,.8),(3.5,5.7,.6),30)+tree(3.8,5.8,1.05)+plot(5.9,4.2,0)+tree(7,5.5,.9,dead=1)+man(8.6,5.9,.3,coat='#9a9a9a',arm='left')+tree(9.5,5.2,.7,dead=1)+call(20,110,'Keep',(1.4,1.8,1.4),'still gives fruit')+call(790,80,'Update',(9.7,1.6,.6),'good topic, old facts')+call(20,350,'Merge',(1.5,6.3,.5),'two weak into one strong')+call(790,350,'Delete',(9.5,5.6,.6),'last choice')
+def s_back():
+    return ground()+tower(.7,1,1.4,1.3,2,M,'News')+tower(4.4,.5,1.3,1.2,1.6,M,'Blog')+tower(1,5,1.3,1.3,1.5,M,'Local')+arc((2.1,1.8,2),(7.4,2.9,2.8),34)+arc((5.7,1.2,1.6),(7.6,2.7,2.5),20)+arc((2.3,5.6,1.5),(7.3,3.9,1.6),30)+tower(7.3,2.4,1.8,1.8,3.2,W,'Your site')+man(3,3.1,arm='out')+man(3,6.9,coat='#9a9a9a',arm='out')+''.join(box(x,y,0,.5,.5,.45,K) for x,y in((6,6.3),(6.7,6.5),(6.3,7),(7.1,7.1),(7.5,6.4)))+road([(7.6,6.3),(8.1,4.6)],'','#666')+call(20,70,'They chose to link',(1.3,2.3,1.7),'like a recommendation')+call(790,50,'You earn trust',(8.6,2.6,3.2))+call(790,370,'Bought links',(7.9,6.9,.3),'ignored, or worse')
+def s_out():
+    pg=box(5.9,1.3,0,3.6,.3,3.4,W)+L(5.9,1.6,3.4,rc(0,0,137,11,0,'#000')+tx(10,31,'Their article',15)+''.join(rc(10,40+i*8,(116,104,110)[i],4,1,'#9a9a9a') for i in range(3))+rc(10,68,54,46,3,'#fff','stroke="#000" stroke-width="2" stroke-dasharray="5 4"')+''.join(rc(72,70+i*9,(54,46,52,38)[i],4,1,'#9a9a9a') for i in range(4)))
+    piece=G(box(4,3.5,1.1,1.4,.25,1.2,W)+L(4,3.75,2.3,'<path d="M6 38l9 -15 9 8 7 -14 12 21z" fill="#000"/>'+rc(6,6,24,4,1)),'fl')
+    env=G(box(1,5.5,.3,1.9,.15,1.15,W)+L(1,5.65,1.45,'<path d="M2 2L36 25L70 2" stroke="#000" stroke-width="2.5" fill="none"/>'),'fl')
+    return ground()+page(.8,1.2,1,1.2,0,K,n=2)+page(2.1,1,1,1.2,0,K,n=2)+page(1.5,2.4,1,1.2,0,K,n=2)+page(2.9,2.1,1,1.2,0,K,n=2)+pg+arc((4.9,3.6,2.5),(6.6,1.7,1.4),26)+arc((2.9,5.5,1),(8.2,5,1.4),30)+man(3.8,4.5,arm='out')+piece+env+man(8.6,5,arm='left')+box(9,5.6,0,1.4,1,.75,K)+call(20,70,'Skip most articles',(1.3,1.5,1.2))+call(20,372,'One short, honest email',(1.6,5.65,.9))+call(560,14,'Find the gap',(6.8,1.6,1.5))+call(790,340,'The right person',(8.8,5,.8),'can edit that page')
+def s_index():
+    st=[(.4,5,.3,'Basics'),(2.1,3.4,.7,'Choose'),(3.9,4.9,1.1,'Write'),(5.3,2.6,1.6,'Fix'),(7.2,3.8,2.1,'Connect'),(8.7,1.5,2.8,'Grow')]
+    o=ground();D={}
+    top=[lambda x,y,z:box(x+.45,y+.4,z,.35,.35,.5,K)+box(x+.8,y+.55,z,.35,.35,.8,W),lambda x,y,z:box(x+.5,y+.5,z,.6,.6,.5,W)+box(x+.65,y+.65,z+.5,.3,.3,.3,K),lambda x,y,z:page(x+.35,y+.7,.95,1.1,z,n=3),lambda x,y,z:box(x+.45,y+.45,z,.7,.7,1.1,K)+L(x+.45,y+1.15,z+1.1,''.join(rc(4,5+i*12,19,7,1,'#fff') for i in range(3))),lambda x,y,z:box(x+.25,y+.3,z,.45,.45,.45,W)+box(x+1,y+.9,z,.45,.45,.45,W)+box(x+.25,y+.95,z,.45,.45,.45,K),lambda x,y,z:'']
+    for i in sorted(range(6),key=lambda i:st[i][0]+st[i][1]):
+        x,y,h,t=st[i];o+=shade(x+.9,y+.9,1.3)+box(x,y,0,1.6,1.6,h,W if i==5 else M)+L(x,y+1.6,h,tx(5,min(h*S-3,18) if h>.5 else 11,str(i+1),17 if h>.5 else 11))+top[i](x,y,h)
+        if i==5: a=at(x+.8,y+.8,h);o+=f'<g class="sw"><path d="M{a[0]:.0f} {a[1]:.0f}v-58" stroke="#fff" stroke-width="4"/><path d="M{a[0]:.0f} {a[1]-58:.0f}h46l-11 13 11 13h-46z" fill="#fff"/></g>'+man(x+1.05,y+1.15,h,arm='up')
+    for i in range(5):
+        a,b=st[i],st[i+1];o+=arc((a[0]+1.2,a[1]+.5,a[2]+.1),(b[0]+.2,b[1]+1.3,b[2]+.1),26)
+    return o+call(20,330,'1 Understand the basics',(.9,6.1,.3))+call(20,110,'2 Choose what to write',(2.6,3.9,1.3))+call(330,425,'3 Write and publish',(4.7,6,1.1))+call(300,22,'4 Fix the technical side',(5.9,3.1,2.7))+call(760,330,'5 Connect your pages',(8.5,5,2.2))+call(790,60,'6 Grow',(10,2.1,2.8),'get found, keep growing')
+ART={'what-is-seo-aeo-geo':s_what,'how-google-works':s_google,'how-ai-answers-work':s_ai,'how-google-ranks-pages':s_rank,'keyword-research':s_kw,'content-planning':s_plan,'writing-with-ai':s_write,'publishing-a-page':s_pub,'titles-and-meta-tags':s_titles,'robots-txt':s_robots,'crawl-budget':s_crawl,'htaccess':s_hta,'internal-links':s_links,'building-internal-links':s_build,'schema-basics':s_schema,'breadcrumb-and-local-schema':s_local,'content-pruning':s_prune,'backlinks':s_back,'outreach':s_out,'':s_index}
+ALT={'what-is-seo-aeo-geo':'A shop called Your site. A searcher, a person asking a question and an AI robot all walk to the same door: SEO, AEO and GEO','how-google-works':'A production line: Googlebot collects pages, a scanner reads them, a cabinet stores them and a podium ranks them','how-ai-answers-work':'One robot answers from a block of memory. Another takes a page from a shelf and writes an answer with sources','how-google-ranks-pages':'Pages pass through four gates called Meaning, Quality, Moment and Clean before one reaches the top','keyword-research':'A heap of 200 ideas passes three checks and becomes 12 numbered pages','content-planning':'A wall calendar with planned pages, a brief on a desk, and one main page linked to four helper pages','writing-with-ai':'A robot writes drafts at a desk. A person checks each one before it is published','publishing-a-page':'A web page built like a house: a crane adds the picture, and the heading, button and form are labelled','titles-and-meta-tags':'People and robots stand in front of a giant search result with a title, a description and a noindex sign','robots-txt':'Robots wait at a barrier beside a robots.txt sign. Guides are open, the cart is blocked','crawl-budget':'Googlebot chooses between rows of junk addresses and the few pages that matter, next to a clock','htaccess':'A server reads the .htaccess card and sends visitors from an old page to the new one, or tells them it is gone','internal-links':'A small city where every building has a road to the main tower, and one orphan building has none','building-internal-links':'Four platforms joined by links: Home, Handbook, Article and Service','schema-basics':'Jars on a shelf labelled Name, Date, Price and Author, and one with only a question mark. A robot reads the labels','breadcrumb-and-local-schema':'A clinic on a map with a pin, a page with opening hours, and three steps: Home, Treatments, Root canal','content-pruning':'Four garden plots: keep the healthy trees, update a tired one, merge two small ones, delete the dead one','backlinks':'A news site, a blog and a local site each send a link to your site, while bought links lie in a heap','outreach':'A person offers the missing piece of someone else’s article and sends one short email to the editor','':'Six steps up to a flag: Basics, Choose, Write, Fix, Connect and Grow'}
+def art(k,small=0): return f'<svg class="art{" sm" if small else ""}" viewBox="{"150 24 700 440" if small else "0 -14 960 490"}" role="img" aria-label="{ALT[k]}">{ART[k]()}</svg>'
+
+import re
+def keys(k): # the labels as plain words, for phones
+    return [(m[0],m[1]) for m in re.findall(r'<g class="lb">.*?<text[^>]*>(.*?)</text>(?:<text[^>]*>(.*?)</text>)?</g>',ART[k]())]
+def small(k): # a picture file without labels, for cards and links
+    b=re.sub(r'<g class="lb">.*?</g>','',ART[k]());b=re.sub(r' class="[^"]*"','',b)
+    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="150 24 700 440" width="700" height="440" font-family="Schibsted Grotesk,Helvetica,Arial,sans-serif" letter-spacing="-.3"><rect x="150" y="24" width="700" height="440" fill="#000"/>{b}</svg>'

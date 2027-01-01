@@ -46,7 +46,7 @@ on=lambda p,i:p.replace('\n{',f"\nif($('{i}')){{",1)  # a page may leave a secti
 open(R+'/sections.js','w').write('// Made by .pages/build.py from index.html. Edit index.html, not this file.\n{\n'+parts[0].split("$('#yr')")[0]+'\n'+'\n'.join([on(j14,'#fourteen'),on(part('the line'),'#line'),on(jf,'#films'),on(part('credibility'),'#credibility'),on(part('what it could'),'#worth'),on(part('why us'),'#why'),on(part('tools'),'#tools'),on(part('done for you'),'#done'),toast])+'\n}\n')
 NAV=[(x['path'],x['nav']) for x in M[:4]]+[('/service','Services'),('/use-case','Use cases')]+[(x['path'],x['nav']) for x in M[4:]]+[('/seo-playbook','SEO playbook')]
 HUB={'industry':'Industries','use-case':'Use cases','service':'Services'}
-book=lambda n:f'<a class="btn book" href="mailto:{MAIL}?subject={quote("Book a call: "+n)}&amp;body={quote("Brand:"+chr(10)+"Website:"+chr(10)+"What we sell:"+chr(10)+"Good times for a call (with time zone):"+chr(10))}">Book a call</a>'
+book=lambda n:f'<a class="btn book" href="mailto:{MAIL}?subject={quote("Get seen: "+n)}&amp;body={quote("Brand:"+chr(10)+"Website:"+chr(10)+"What we sell:"+chr(10)+"Good times for a call (with time zone):"+chr(10))}">Get seen</a>'
 GR=[('Launching something',['product-launch','after-launch','product-hunt-launch','feature-launch','app-launch','waitlist','rebrand','funding-announcement']),('Getting found',['found-on-reddit','reddit-reputation','ai-answers','competitor-comparison','new-category','new-market','founder-led-content']),('Winning and keeping customers',['first-100-customers','demo-bookings','free-trial-signups','renewals','customer-education','what-to-post','low-ad-budget','ad-fatigue','one-video-into-many'])]
 assert sorted(sum((g for _,g in GR),[]))==sorted(UN)
 TR=['reddit-marketing','reviews','aeo-geo','social-tracking','revenue-tracking']
@@ -55,7 +55,9 @@ def links_all(company):
     col=lambda h,l:f'<div><h2>{h}</h2>'+''.join(f'<a href="{a}">{q(t)}</a>' for a,t in l)+'</div>'
     ind=lambda c:[(f'/industry/{x[0]}',x[1]) for x in I if x[2]==c]
     uc=lambda a:[(f'/use-case/{y}',UN[y][1]) for y in a]
-    return '<div class="fa">'+col('Content',[(f'/service/{x[0]}',x[1]) for x in S if x[0] not in TR])+col('Credibility and tracking',[(f'/service/{x}',SN[x][1]) for x in TR])+col('Industries',ind('saas'))+col('Use cases: launches',uc(GR[0][1]))+col('Use cases: growth',uc(GR[1][1]+GR[2][1]))+col('Company',company+[(x['path'],x['nav']) for x in M]+[('/seo-playbook','SEO playbook'),('/industry','All industries'),('/use-case','All use cases'),('/service','All services')])+'</div>'
+    return '<div class="fa">'+col('Content',[(f'/service/{x[0]}',x[1]) for x in S if x[0] not in TR])+col('Credibility and tracking',[(f'/service/{x}',SN[x][1]) for x in TR])+col('Industries',ind('saas'))+col('Use cases: launches',uc(GR[0][1]))+col('Use cases: growth',uc(GR[1][1]+GR[2][1]))+col('Company',company+[(x['path'],x['nav']) for x in M]+[('/seo-playbook','SEO playbook'),('/industry','All industries'),('/use-case','All use cases'),('/service','All services'),('/sitemap','All pages')])+'</div>'
+import playbook
+promo=playbook.promo
 def page(path,title,desc,body,crumbs,kind):
     if len(title)>65:title=title.replace(', done for you |',' |').replace(': how to plan it |',' |')  # keep titles short enough to show in full
     ld={'@context':'https://schema.org','@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':n+1,'name':a,'item':B+(b if b!='/' else '/')} for n,(a,b) in enumerate(crumbs)]}
@@ -75,10 +77,10 @@ def page(path,title,desc,body,crumbs,kind):
 <script type="application/ld+json">{json.dumps(ld,ensure_ascii=False).replace('<','\\u003c')}</script>
 </head><body>
 <header><a class="logo" href="/">The Distribution Co.</a><nav aria-label="Main">{''.join(f'<a href="{a}"{cur(a[1:])}>{t}</a>' for a,t in NAV)}{book(crumbs[-1][0])}<button class="mb" aria-label="Open menu" aria-expanded="false"><i></i></button></nav></header>
-<div id="menu" hidden><a href="/">Home</a>{''.join(f'<a href="{a}">{t}</a>' for a,t in NAV+[('/industry','Industries')])}<a href="mailto:{MAIL}?subject=Book%20a%20call">Book a call</a></div>
+<div id="menu" hidden><a href="/">Home</a>{''.join(f'<a href="{a}">{t}</a>' for a,t in NAV+[('/industry','Industries')])}<a href="mailto:{MAIL}?subject=Get%20seen">Get seen</a></div>
 <main>
 {body}
-<section class="end"><canvas aria-hidden="true"></canvas><h2>Get seen.</h2><p class="lead">See how one idea becomes customers, from first film to fourteenth.</p><div class="act"><a class="btn" href="{"/pricing" if path=="/how-it-works" else "/how-it-works"}">{"See how pricing works" if path=="/how-it-works" else "See how we work"}</a>{book(crumbs[-1][0]).replace('class="btn book"','class="btn o book"')}</div></section>
+{promo(path)}<section class="end"><canvas aria-hidden="true"></canvas><h2>Get seen.</h2><p class="lead">See how one idea becomes customers, from first film to fourteenth.</p><div class="act"><a class="btn" href="{"/pricing" if path=="/how-it-works" else "/how-it-works"}">{"See how pricing works" if path=="/how-it-works" else "See how we work"}</a>{book(crumbs[-1][0]).replace('class="btn book"','class="btn o book"')}</div></section>
 </main>
 {HT}<footer><div class="fh"><p>You built something good. Let’s get it seen.</p><a href="mailto:{MAIL}">{MAIL}</a></div>
 {links_all([('/','Home')])}
@@ -148,7 +150,10 @@ for m in M:
     if t=='w': h+=HF
     c=[('Home','/'),(m['nav'],m['path'])]
     page(m['path'],m['title'],m['desc'],hero(c,m['h1'],m['intro'],m['n'])+h+links(*[(g,[(u,NM[u]) for u in L]) for g,L in m['links']]),c,m['path'][1:])
-import playbook;playbook.build(globals())
+playbook.build(globals())
+# every page of the site on one page, in the same order as the site itself
+c=[('Home','/'),('All pages','/sitemap')]
+page('/sitemap','All pages on our site | The Distribution Co.','Every page on The Distribution Co. in one place: how we work, services, industries, use cases and the full SEO playbook.',f'<section style="padding-bottom:0">{bc(c)}<h1>All pages.</h1><p class="lead" style="margin-top:24px">Everything on this site, in one list.</p></section>'+links(('Start here',[('/','Home')]+[(x['path'],x['nav']) for x in M]),('Services',[('/service','All services')]+[(f'/service/{x[0]}',x[1]) for x in S]),('Industries',[('/industry','All industries')]+[(f'/industry/{x[0]}',x[1]) for x in I]))+links(('Use cases',[('/use-case','All use cases')]+[(f'/use-case/{x[0]}',x[1]) for x in U]),('SEO playbook',[('/seo-playbook','Start here')]+[(f'/seo-playbook/{x[0]}',x[1]) for x in playbook.CH[:10]]),('SEO playbook, continued',[(f'/seo-playbook/{x[0]}',x[1]) for x in playbook.CH[10:]]+[('/seo-playbook/sources','Sources')])),c,'sitemap')
 # old consumer-brand pages are 301 redirects now: see routes in render.yaml
 t=datetime.date.today().isoformat()
 # lastmod only moves when that page's HTML really changed
@@ -159,7 +164,8 @@ new={}
 for u in P:
     h=hashlib.sha256(open(R+(u if u!='/' else '')+'/index.html','rb').read()).hexdigest()[:16];o=old.get(u);new[u]=o if o and o[0]==h else [h,t]
 json.dump(new,open(LM,'w'),indent=0)
-open(R+'/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{B}{u}</loc><lastmod>{new[u][1]}</lastmod></url>\n' for u in P)+'</urlset>\n')
+img=lambda u:f'<image:image><image:loc>{B}/playbook-art/{u.split("/")[-1] if u!="/seo-playbook" else "start"}.png</image:loc></image:image>' if u.startswith('/seo-playbook') and not u.endswith('/sources') else ''
+open(R+'/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'+''.join(f'  <url><loc>{B}{u}</loc><lastmod>{new[u][1]}</lastmod>{img(u)}</url>\n' for u in P)+'</urlset>\n')
 print(len(URLS),'pages,',len(P),'sitemap addresses')
 new=re.sub(r'<!-- all pages -->.*?<!-- /all pages -->',lambda m:'<!-- all pages -->'+links_all([('/','Home')])+'<!-- /all pages -->',land,flags=re.S)
 open(R+'/index.html','w').write(new)
