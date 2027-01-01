@@ -10,8 +10,8 @@ header nav a:not(.btn)::after{content:"";position:absolute;left:50%;bottom:5px;w
 header nav a:not(.btn):hover::after,header nav a:not(.btn):focus-visible::after{transform:none;width:calc(100% - 18px);height:2px;margin-left:calc(-50% + 9px)}
 header nav a:not(.btn):hover{transform:translateY(-2px)}header nav [aria-current]:not(.btn)::after{transform:none}
 /* buttons fill from a dot */
-.btn{position:relative;isolation:isolate;overflow:hidden;transition:color .25s}.btn::after{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:14px;height:14px;margin:-7px;border-radius:50%;background:var(--bh,#000);transform:scale(0);transition:transform .5s cubic-bezier(.2,.8,.2,1)}.btn:hover::after{transform:scale(40)}.btn:hover{color:var(--bc,#fff)!important;box-shadow:inset 0 0 0 1.5px #fff}
-.btn.o{--bh:#fff;--bc:#000}.w .btn:not(.o),.pc .btn{--bh:#fff;--bc:#000}.w .btn:hover,.pc .btn:hover{box-shadow:inset 0 0 0 1.5px #000!important}
+.btn{position:relative;isolation:isolate;overflow:hidden;transition:color .25s}.btn::after{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:14px;height:14px;margin:-7px;border-radius:50%;background:var(--bh,#000);transform:scale(0);transition:transform .5s cubic-bezier(.2,.8,.2,1)}.btn:hover::after{transform:scale(40)}.btn:hover{color:var(--bc,#fff)!important;box-shadow:0 0 0 1.5px #fff}
+.btn.o{--bh:#fff;--bc:#000}.w .btn:not(.o),.pc .btn{--bh:#fff;--bc:#000}.w .btn:hover,.pc .btn:hover{box-shadow:0 0 0 1.5px #000!important}
 /* links in lists step aside for a dot */
 .fa a,.lk a{position:relative;transition:padding .28s cubic-bezier(.2,.8,.2,1)}.fa a::before,.lk a::before{content:"";position:absolute;left:0;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:currentColor;transform:scale(0);transition:transform .28s cubic-bezier(.3,1.6,.5,1)}.fa a:hover,.lk a:hover{padding-left:16px;text-decoration:none!important}.fa a:hover::before,.lk a:hover::before{transform:none}
 .idx a b{transition:transform .28s cubic-bezier(.2,.8,.2,1)}.idx a:hover b{transform:translateX(10px);text-decoration:none!important}
