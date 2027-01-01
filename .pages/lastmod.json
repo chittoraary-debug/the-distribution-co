@@ -1,246 +1,270 @@
 {
 "/": [
-"2578b873cd00787d",
-"2026-12-31"
+"7a10191a60bba0d4",
+"2027-01-01"
+],
+"/ai-answers": [
+"2241c138d7af8d69",
+"2027-01-01"
+],
+"/films": [
+"a7536c208b70a312",
+"2027-01-01"
+],
+"/how-it-works": [
+"9e97925399b8f799",
+"2027-01-01"
 ],
 "/industry": [
-"5c520068804314bd",
-"2026-12-31"
+"27c26deb8c540055",
+"2027-01-01"
 ],
 "/industry/ai-tools": [
-"8060d94a5644da1c",
-"2026-12-31"
+"79fcb47b9a084a02",
+"2027-01-01"
 ],
 "/industry/analytics": [
-"596a479e1b26be75",
-"2026-12-31"
+"ed8dc50f66e26e8f",
+"2027-01-01"
 ],
 "/industry/crypto": [
-"48fd303f65d5eec1",
-"2026-12-31"
+"faa129a27e95dd01",
+"2027-01-01"
 ],
 "/industry/cybersecurity": [
-"1d71605738cd5dac",
-"2026-12-31"
+"dc436b582a099694",
+"2027-01-01"
 ],
 "/industry/developer-tools": [
-"e74e605d5d97c917",
-"2026-12-31"
+"b0cf371fecc78c25",
+"2027-01-01"
 ],
 "/industry/ecommerce-software": [
-"9daa4211547b3d20",
-"2026-12-31"
+"1a6d2b7b29602e92",
+"2027-01-01"
 ],
 "/industry/edtech": [
-"27b247541b61964b",
-"2026-12-31"
+"133253d661afba1a",
+"2027-01-01"
 ],
 "/industry/fintech": [
-"f9d4cb732975480f",
-"2026-12-31"
+"3f29c968b9ba0520",
+"2027-01-01"
 ],
 "/industry/healthtech": [
-"941aea8b44faba92",
-"2026-12-31"
+"4fc4a4eb92bf4a91",
+"2027-01-01"
 ],
 "/industry/hr-tech": [
-"78187234aa14c069",
-"2026-12-31"
+"79ed11455f8d6386",
+"2027-01-01"
 ],
 "/industry/legaltech": [
-"0893b2b3e4786ba0",
-"2026-12-31"
+"f4385eb3592f42d8",
+"2027-01-01"
 ],
 "/industry/logistics": [
-"64bda044f3f07797",
-"2026-12-31"
+"dff1f106a70ec81e",
+"2027-01-01"
 ],
 "/industry/marketing-software": [
-"f4626b51d851ab73",
-"2026-12-31"
+"4f6abf9132b0949f",
+"2027-01-01"
 ],
 "/industry/project-management": [
-"eab0ec0a6d64f15b",
-"2026-12-31"
+"b100c9000ec4e79e",
+"2027-01-01"
 ],
 "/industry/proptech": [
-"9d3250ca4b80c929",
-"2026-12-31"
+"a2409cc963589953",
+"2027-01-01"
 ],
 "/industry/sales-software": [
-"5699861198b92f9d",
-"2026-12-31"
+"537698edc28fb303",
+"2027-01-01"
+],
+"/outcomes": [
+"3a2dfe70f26e26ab",
+"2027-01-01"
+],
+"/pricing": [
+"a1837e73411e2a83",
+"2027-01-01"
 ],
 "/service": [
-"d7e563e60b60142b",
-"2026-12-31"
+"bf8e76d922d38e16",
+"2027-01-01"
 ],
 "/service/ad-creative": [
-"cc7730f87ed93dae",
-"2026-12-31"
+"0ca5c940b11e6a53",
+"2027-01-01"
 ],
 "/service/aeo-geo": [
-"580c76a968e5c21f",
-"2026-12-31"
+"83f99ef253c29fff",
+"2027-01-01"
 ],
 "/service/content-repurposing": [
-"37bcecefb60859ec",
-"2026-12-31"
+"a5df6a4047347f1f",
+"2027-01-01"
 ],
 "/service/explainer-videos": [
-"b10568826cae40b7",
-"2026-12-31"
+"b7a64cf15eec6f3d",
+"2027-01-01"
 ],
 "/service/launch-films": [
-"89f9568a4cd9f7dd",
-"2026-12-31"
+"0fe9605e9b31d164",
+"2027-01-01"
 ],
 "/service/linkedin-content": [
-"cdf0c73271c9a65e",
-"2026-12-31"
+"1ed412a6dcda5748",
+"2027-01-01"
 ],
 "/service/map-animation": [
-"51f0b9c31faf954a",
-"2026-12-31"
+"edd233d178623920",
+"2027-01-01"
 ],
 "/service/motion-graphics": [
-"094ac8b380df56e7",
-"2026-12-31"
+"151807d56bad1c94",
+"2027-01-01"
 ],
 "/service/product-demo-videos": [
-"caa96d52b75ace10",
-"2026-12-31"
+"86df3a12fffabf2d",
+"2027-01-01"
 ],
 "/service/reddit-marketing": [
-"d3a6d6be6a152adb",
-"2026-12-31"
+"332329b6ef98fc54",
+"2027-01-01"
 ],
 "/service/revenue-tracking": [
-"d64fb1d0bc08ac9f",
-"2026-12-31"
+"7216a8f5bb19e8a7",
+"2027-01-01"
 ],
 "/service/reviews": [
-"ff557dc74f280d69",
-"2026-12-31"
+"0a5e0e62d765028e",
+"2027-01-01"
 ],
 "/service/short-form-video": [
-"0babdeca6bb95a4c",
-"2026-12-31"
+"c2516151ce263400",
+"2027-01-01"
 ],
 "/service/social-tracking": [
-"4e673914bbf0717c",
-"2026-12-31"
+"949ef62b7953d117",
+"2027-01-01"
 ],
 "/service/talking-head-editing": [
-"cc0961f4f912209b",
-"2026-12-31"
+"8903eda80607a544",
+"2027-01-01"
 ],
 "/service/x-content": [
-"f41cfe66c71540b1",
-"2026-12-31"
+"97776ff9e4cd5601",
+"2027-01-01"
 ],
 "/service/youtube-editing": [
-"8e5c3ad165f8934c",
-"2026-12-31"
+"5293f5d86f419698",
+"2027-01-01"
 ],
 "/use-case": [
-"95b94286ef000bc8",
-"2026-12-31"
+"1873d518040d63e6",
+"2027-01-01"
 ],
 "/use-case/ad-fatigue": [
-"277258dec9495d9a",
-"2026-12-31"
+"9468f6f791fc6566",
+"2027-01-01"
 ],
 "/use-case/after-launch": [
-"582a13fcf6f10012",
-"2026-12-31"
+"12d8cb366bff5632",
+"2027-01-01"
 ],
 "/use-case/ai-answers": [
-"0979c02345870832",
-"2026-12-31"
+"f61afd692954e58f",
+"2027-01-01"
 ],
 "/use-case/app-launch": [
-"44bdc9f5ae83c932",
-"2026-12-31"
+"4147216960849436",
+"2027-01-01"
 ],
 "/use-case/competitor-comparison": [
-"5339602df2e9aca0",
-"2026-12-31"
+"2bc43ed59e7691c2",
+"2027-01-01"
 ],
 "/use-case/customer-education": [
-"de7b3a3c7fb388b6",
-"2026-12-31"
+"b33c99cdd9ec75a7",
+"2027-01-01"
 ],
 "/use-case/demo-bookings": [
-"3dcd66926bac5237",
-"2026-12-31"
+"18ca448ab799bcb4",
+"2027-01-01"
 ],
 "/use-case/feature-launch": [
-"5e58ac5b851fa2c4",
-"2026-12-31"
+"1219f2837dab5d46",
+"2027-01-01"
 ],
 "/use-case/first-100-customers": [
-"01e3a64125cadfff",
-"2026-12-31"
+"15628a876eac9051",
+"2027-01-01"
 ],
 "/use-case/found-on-reddit": [
-"4373d3a704bec9f0",
-"2026-12-31"
+"46292ec19d3dbf38",
+"2027-01-01"
 ],
 "/use-case/founder-led-content": [
-"05b2581ecfd8ef7e",
-"2026-12-31"
+"852807883fa4deec",
+"2027-01-01"
 ],
 "/use-case/free-trial-signups": [
-"86d948aba356085d",
-"2026-12-31"
+"c2d10d8dfc86d633",
+"2027-01-01"
 ],
 "/use-case/funding-announcement": [
-"84d4a5d11e360988",
-"2026-12-31"
+"6df7d6cec3576019",
+"2027-01-01"
 ],
 "/use-case/low-ad-budget": [
-"b575339113422bc5",
-"2026-12-31"
+"60990243a925b64e",
+"2027-01-01"
 ],
 "/use-case/new-category": [
-"ae6618e3c6c44086",
-"2026-12-31"
+"528929d039ddaff2",
+"2027-01-01"
 ],
 "/use-case/new-market": [
-"0b7d11eaf927ddf2",
-"2026-12-31"
+"84b86c7547c4ddda",
+"2027-01-01"
 ],
 "/use-case/one-video-into-many": [
-"cb2627236af1aece",
-"2026-12-31"
+"3ae28f9e7b8adad9",
+"2027-01-01"
 ],
 "/use-case/product-hunt-launch": [
-"9d8744cdade12c3d",
-"2026-12-31"
+"42d407fa50cb0cd6",
+"2027-01-01"
 ],
 "/use-case/product-launch": [
-"b3186635e05da4dc",
-"2026-12-31"
+"5c54afa336547e65",
+"2027-01-01"
 ],
 "/use-case/rebrand": [
-"96f4751621800d13",
-"2026-12-31"
+"1fa94d016bb66f03",
+"2027-01-01"
 ],
 "/use-case/reddit-reputation": [
-"6e187fcb2f875f61",
-"2026-12-31"
+"530dc6ae2aae6b5e",
+"2027-01-01"
 ],
 "/use-case/renewals": [
-"7165ecb031032819",
-"2026-12-31"
+"4cbaac974be1b341",
+"2027-01-01"
 ],
 "/use-case/waitlist": [
-"8566494bea4fb7b7",
-"2026-12-31"
+"b0a3bae083541489",
+"2027-01-01"
 ],
 "/use-case/what-to-post": [
-"5eca9d73215a4d69",
-"2026-12-31"
+"b1458fda117b745b",
+"2027-01-01"
+],
+"/whyus": [
+"0fdf061b64553613",
+"2027-01-01"
 ]
 }

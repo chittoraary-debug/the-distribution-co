@@ -11,5 +11,7 @@ const art=n=>{const k=n%6,p=2+n%5,q=.6+(n*7%10)/12;return(g,w,h,t)=>{const m=Mat
  else{for(let i=0;i<420;i++){const u=(i*.618+t*.02)%1,s=(i%7)/7-.43,x=cx+(u-.5)*m*.94,y=cy+Math.sin(u*(4+q*4)+t*.6)*m*.17+s*m*.42*(1-u*.72);ball(g,x,y,1+u*2.6)}ball(g,cx+m*.45,cy+Math.sin(4+q*4+t*.6)*m*.17,m*.05)}}};
 document.querySelectorAll('canvas[data-n]').forEach(c=>loop(c,art(+c.dataset.n)));
 document.querySelectorAll('.end canvas').forEach(c=>loop(c,(g,w,h,t)=>{const s=w<760?18:24;g.fillStyle='#5c5c5c';for(let y=s/2;y<h;y+=s)for(let x=s/2;x<w;x+=s){const d=Math.hypot(x-w/2,y-h/2);ball(g,x,y,.8+Math.max(0,Math.sin(d*.018-t*1.6))**3*s*.27*cl((Math.hypot((x-w/2)/Math.min(w*.46,560),(y-h/2)/210)-.8)*2.5))}}));
+// menu on small screens
+{const b=document.querySelector('.mb'),m=document.querySelector('#menu'),set=o=>{m.hidden=!o;b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu');document.documentElement.style.overflow=o?'hidden':''};b.onclick=()=>set(m.hidden);m.onclick=e=>{if(e.target.closest('a'))set(false)};addEventListener('keydown',e=>{if(e.key==='Escape'&&!m.hidden){set(false);b.focus()}});addEventListener('pageshow',()=>set(false))}
 // Book a call uses the booking link in content.js when there is one
 const S=window.SITE||{};if(S.booking)document.querySelectorAll('.book').forEach(a=>{a.href=S.booking;a.target='_blank';a.rel='noopener'})}

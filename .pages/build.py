@@ -4,7 +4,7 @@ The fourteen, pipeline, films, credibility, tools, why us, done-for-you and pric
 In index.html itself only the link lists between the two footer comments are rewritten."""
 import os,re,json,html,shutil,datetime,sys
 from urllib.parse import quote
-from industries import I;from usecases import U;from services import S;from extras import X
+from industries import I;from usecases import U;from services import S;from extras import X;from mainpages import M
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));B='https://thedistributionco.com';MAIL='founder@earlycustomers.com'
 E=lambda t:html.escape(t.replace("'","’"),quote=True)
 def q(t):
@@ -16,10 +16,10 @@ def one(t,a,b):
     assert t.count(a)==1,(t.count(a),a);return t.replace(a,b)
 sec=lambda i:re.search(rf'<section id="{i}".*?</section>',land,re.S)[0]
 root=lambda t:re.sub(r'(["`\'])(films|logos|brand)/',r'\1/\2/',t)
-L14,LINE,FILMS,CRED,TOOLS,WHY,DONE,PRICE=(root(sec(i)) for i in('fourteen','line','films','credibility','tools','why','done','pricing'));DLG=re.search('<dialog.*?</dialog>',land,re.S)[0];HT=re.search('<div class="ht" .*?</div>',land)[0];HF=HT.replace('class="ht"','class="ht f"')
-for a,b in {'#films">Watch our films':'/service/launch-films">About our films','#youtube">See the edits':'/service/youtube-editing">About our edits','#films">Watch the clips':'/service/short-form-video">About our clips','#credibility">See why it matters':'/service/reddit-marketing">How we do Reddit','#done">See what we handle':'/service/linkedin-content">About our posts','#worth">See what you could earn':'/">See what you could earn'}.items(): LINE=one(LINE,'href="'+a,'href="'+b)
+L14,LINE,FILMS,CRED,TOOLS,WHY,DONE,PRICE,WORTH=(root(sec(i)) for i in('fourteen','line','films','credibility','tools','why','done','pricing','worth'));DLG=re.search('<dialog.*?</dialog>',land,re.S)[0];HT=re.search('<div class="ht" .*?</div>',land)[0];HF=HT.replace('class="ht"','class="ht f"')
+for a,b in {'#films">Watch our films':'/films">Watch our films','#youtube">See the edits':'/service/youtube-editing">About our edits','#films">Watch the clips':'/service/short-form-video">About our clips','#credibility">See why it matters':'/service/reddit-marketing">How we do Reddit','#done">See what we handle':'/service/linkedin-content">About our posts','#worth">See what you could earn':'/outcomes">See what you could earn'}.items(): LINE=one(LINE,'href="'+a,'href="'+b)
 up=lambda t:t[0].upper()+t[1:]
-def shared(k,study,name,film,ideas=None,low=None,ask=None):
+def shared(k,study,name,film,ideas=None,low=None,ask=None,pick=None):
     h,fin,out,t1,t2=X[k];bk=lambda t:re.sub(r'<a class="btn book".*?</a>',lambda m:book(name),t)
     a=one(L14,'People don’t buy from the first video.',q(h));a=one(a,'Nearly bought.|Bought.','Nearly said yes.|'+q(fin))
     b=one(LINE,'Customers come out.',q(up(out))+(' comes out.' if out.startswith(('a ','content')) else ' come out.'))
@@ -32,16 +32,19 @@ def shared(k,study,name,film,ideas=None,low=None,ask=None):
     if low:
         e=one(one(e,'Pricing that fits your SaaS.',f'Pricing that fits {q(low)}.'),'For SaaS and tech',f'For {q(low)}')
         i=re.findall('<li>.*?</li>',e.split('</ul>')[0]);e=one(e,''.join(i),''.join(f'<li>{q(t)}</li>' for t in ideas)+i[0]+''.join(i[3:]))
+    if pick: return dict(F14=a,LINE=b,FILMS=c+DLG,CRED=g,TOOLS=TOOLS,WHY=WHY,DONE=d,PRICE=bk(e),WORTH=WORTH)
     return a+HF+b+c+DLG+HT+g+HF+TOOLS+HT+WHY+d+bk(e)
 # the matching styles and scripts
 css=land.split('<style>');blk=lambda m:next(x.split('</style>')[0] for x in css if m in x)
 hero_css=[l for l in blk('#hero{height').splitlines() if l.startswith('.pin')]
-open(R+'/sections.css','w').write('/* Made by .pages/build.py from index.html. Edit index.html, not this file. */\n#line h2,#films h2,#credibility>h2,#tools h2,#done h2,#pricing h2{font-size:clamp(42px,8vw,108px);line-height:.96}\n'+'\n'.join(hero_css)+'\n'+'\n'.join(l for l in blk('#fourteen{').splitlines() if not l.startswith(('#after','@media(min-width:761px){#after','@media(max-width:760px){#after')))+blk('#films{padding-bottom')+blk('#credibility{')+blk('#why{padding')+blk('#tools{padding')+blk('#done{padding')+'\n'.join(l for l in blk('#pricing .lead').splitlines() if l.startswith(('#pricing','.pc','@media(max-width:860px)')))+'\n'+blk('.toast{')+'\n@media(max-width:800px){#done .pin{padding-top:116px}#fourteen .pin,#why .pin{padding-top:max(136px,14svh)}.stg{top:128px}}\n')
+open(R+'/sections.css','w').write('/* Made by .pages/build.py from index.html. Edit index.html, not this file. */\n#line h2,#films h2,#credibility>h2,#tools h2,#worth h2,#done h2,#pricing h2{font-size:clamp(42px,8vw,108px);line-height:.96}\n'+'\n'.join(hero_css)+'\n'+'\n'.join(l for l in blk('#fourteen{').splitlines() if not l.startswith(('#after','@media(min-width:761px){#after','@media(max-width:760px){#after')))+blk('#films{padding-bottom')+blk('#credibility{')+blk('#why{padding')+blk('#tools{padding')+blk('#done{padding')+re.sub(r'(^|\})\.big',r'\1#worth .big',blk('#worth{padding'),flags=re.M)+'#worth .big{max-width:none}'+blk('#faq{display')+'\n'.join(l for l in blk('#pricing .lead').splitlines() if l.startswith(('#pricing','.pc','@media(max-width:860px)')))+'\n'+blk('.toast{')+'\n@media(max-width:800px){#done .pin{padding-top:96px}#fourteen .pin,#why .pin{padding-top:max(104px,13svh)}.stg{top:92px}}\n')
 js=re.search(r'\n<script>\{\n(.*)\}</script></body>',land,re.S)[1];parts=re.split(r'\n(?=// ---- )',js);part=lambda m:root(next(x for x in parts if x.startswith('// ---- '+m)))
 j14=one(part('fourteen'),"'People don’t buy from the first video.'","H0");j14=one(j14,"let was=0;","H0=h.textContent;let was=0;")
 jf=one(part('films'),"for(const v of S[id]||[])","for(const v of [...(S[id]||[])].sort((a,b)=>(b.file===$('#films').dataset.first)-(a.file===$('#films').dataset.first)))")
 toast=one(root(re.search(r"// opens the visitor's mail app.*",js,re.S)[0]),"'.mail,.book[data-m]'","'a[href^=\"mailto:\"]'")
-open(R+'/sections.js','w').write('// Made by .pages/build.py from index.html. Edit index.html, not this file.\n{\n'+parts[0].split("$('#yr')")[0]+'\n'+'\n'.join([j14,part('the line'),jf,part('credibility'),part('why us'),part('tools'),part('done for you'),toast])+'\n}\n')
+on=lambda p,i:p.replace('\n{',f"\nif($('{i}')){{",1)  # a page may leave a section out
+open(R+'/sections.js','w').write('// Made by .pages/build.py from index.html. Edit index.html, not this file.\n{\n'+parts[0].split("$('#yr')")[0]+'\n'+'\n'.join([on(j14,'#fourteen'),on(part('the line'),'#line'),on(jf,'#films'),on(part('credibility'),'#credibility'),on(part('what it could'),'#worth'),on(part('why us'),'#why'),on(part('tools'),'#tools'),on(part('done for you'),'#done'),toast])+'\n}\n')
+NAV=[(x['path'],x['nav']) for x in M[:4]]+[('/service','Services'),('/use-case','Use cases')]+[(x['path'],x['nav']) for x in M[4:]]
 HUB={'industry':'Industries','use-case':'Use cases','service':'Services'}
 book=lambda n:f'<a class="btn book" href="mailto:{MAIL}?subject={quote("Book a call: "+n)}&amp;body={quote("Brand:"+chr(10)+"Website:"+chr(10)+"What we sell:"+chr(10)+"Good times for a call (with time zone):"+chr(10))}">Book a call</a>'
 GR=[('Launching something',['product-launch','after-launch','product-hunt-launch','feature-launch','app-launch','waitlist','rebrand','funding-announcement']),('Getting found',['found-on-reddit','reddit-reputation','ai-answers','competitor-comparison','new-category','new-market','founder-led-content']),('Winning and keeping customers',['first-100-customers','demo-bookings','free-trial-signups','renewals','customer-education','what-to-post','low-ad-budget','ad-fatigue','one-video-into-many'])]
@@ -52,7 +55,7 @@ def links_all(company):
     col=lambda h,l:f'<div><h2>{h}</h2>'+''.join(f'<a href="{a}">{q(t)}</a>' for a,t in l)+'</div>'
     ind=lambda c:[(f'/industry/{x[0]}',x[1]) for x in I if x[2]==c]
     uc=lambda a:[(f'/use-case/{y}',UN[y][1]) for y in a]
-    return '<div class="fa">'+col('Content',[(f'/service/{x[0]}',x[1]) for x in S if x[0] not in TR])+col('Credibility and tracking',[(f'/service/{x}',SN[x][1]) for x in TR])+col('Industries',ind('saas'))+col('Use cases: launches',uc(GR[0][1]))+col('Use cases: growth',uc(GR[1][1]+GR[2][1]))+col('Company',company+[('/industry','All industries'),('/use-case','All use cases'),('/service','All services')])+'</div>'
+    return '<div class="fa">'+col('Content',[(f'/service/{x[0]}',x[1]) for x in S if x[0] not in TR])+col('Credibility and tracking',[(f'/service/{x}',SN[x][1]) for x in TR])+col('Industries',ind('saas'))+col('Use cases: launches',uc(GR[0][1]))+col('Use cases: growth',uc(GR[1][1]+GR[2][1]))+col('Company',company+[(x['path'],x['nav']) for x in M]+[('/industry','All industries'),('/use-case','All use cases'),('/service','All services')])+'</div>'
 def page(path,title,desc,body,crumbs,kind):
     if len(title)>65:title=title.replace(', done for you |',' |').replace(': how to plan it |',' |')  # keep titles short enough to show in full
     ld={'@context':'https://schema.org','@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':n+1,'name':a,'item':B+(b if b!='/' else '/')} for n,(a,b) in enumerate(crumbs)]}
@@ -68,13 +71,14 @@ def page(path,title,desc,body,crumbs,kind):
 <meta property="og:type" content="website"><meta property="og:url" content="{B}{path}"><meta property="og:title" content="{q(title)}"><meta property="og:description" content="{q(desc)}"><meta property="og:site_name" content="The Distribution Co."><meta property="og:image" content="{B}/share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="The Distribution Co. People don’t buy from the launch video."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{q(title)}"><meta name="twitter:description" content="{q(desc)}"><meta name="twitter:image" content="{B}/share.png">
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/font.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/pages.css"><link rel="stylesheet" href="/sections.css">
+<link rel="stylesheet" href="/pages.css"><link rel="stylesheet" href="/sections.css"><link rel="stylesheet" href="/nav.css">
 <script type="application/ld+json">{json.dumps(ld,ensure_ascii=False).replace('<','\\u003c')}</script>
 </head><body>
-<header><a class="logo" href="/">The Distribution Co.</a><nav aria-label="Main"><a href="/">Home</a><a href="/industry"{cur('industry')}>Industries</a><a href="/use-case"{cur('use-case')}>Use cases</a><a href="/service"{cur('service')}>Services</a></nav>{book(crumbs[-1][0])}</header>
+<header><a class="logo" href="/">The Distribution Co.</a><nav aria-label="Main">{''.join(f'<a href="{a}"{cur(a[1:])}>{t}</a>' for a,t in NAV)}{book(crumbs[-1][0])}<button class="mb" aria-label="Open menu" aria-expanded="false"><i></i></button></nav></header>
+<div id="menu" hidden><a href="/">Home</a>{''.join(f'<a href="{a}">{t}</a>' for a,t in NAV+[('/industry','Industries')])}<a href="mailto:{MAIL}?subject=Book%20a%20call">Book a call</a></div>
 <main>
 {body}
-<section class="end"><canvas aria-hidden="true"></canvas><h2>Get seen.</h2><p class="lead">See how one idea becomes customers, from first film to fourteenth.</p><div class="act"><a class="btn" href="/">See how we work</a>{book(crumbs[-1][0]).replace('class="btn book"','class="btn o book"')}</div></section>
+<section class="end"><canvas aria-hidden="true"></canvas><h2>Get seen.</h2><p class="lead">See how one idea becomes customers, from first film to fourteenth.</p><div class="act"><a class="btn" href="{"/pricing" if path=="/how-it-works" else "/how-it-works"}">{"See how pricing works" if path=="/how-it-works" else "See how we work"}</a>{book(crumbs[-1][0]).replace('class="btn book"','class="btn o book"')}</div></section>
 </main>
 {HT}<footer><div class="fh"><p>You built something good. Let’s get it seen.</p><a href="mailto:{MAIL}">{MAIL}</a></div>
 {links_all([('/','Home')])}
@@ -84,7 +88,7 @@ def page(path,title,desc,body,crumbs,kind):
 '''
     d=R+path;os.makedirs(d,exist_ok=True);open(d+'/index.html','w').write(h);URLS.append(path)
 def bc(c): return '<nav class="bc-n" aria-label="Breadcrumb"><ol class="bc">'+''.join(f'<li><a href="{b}">{q(a)}</a></li>' if n<len(c)-1 else f'<li aria-current="page">{q(a)}</li>' for n,(a,b) in enumerate(c))+'</ol></nav>'
-def hero(c,h1,intro,n): return f'<section class="hero"><div>{bc(c)}<h1>{q(h1)}</h1><p class="lead">{q(intro)}</p><div class="act">{book(c[-1][0])}<a class="btn o" href="/">See how we work</a></div></div><canvas data-n="{n}" aria-hidden="true"></canvas></section>'
+def hero(c,h1,intro,n): return f'<section class="hero"><div>{bc(c)}<h1>{q(h1)}</h1><p class="lead">{q(intro)}</p><div class="act">{book(c[-1][0])}<a class="btn o" href="{"/films" if c[-1][1]=="/how-it-works" else "/how-it-works"}">{"Watch the films" if c[-1][1]=="/how-it-works" else "See how we work"}</a></div></div><canvas data-n="{n}" aria-hidden="true"></canvas></section>'
 def links(*g): return '<section><div class="lk">'+''.join(f'<div><h2>{h}</h2>'+''.join(f'<a href="{a}">{q(t)}</a>' for a,t in l)+'</div>' for h,l in g)+'</div></section>'
 li=lambda k,D,ids:[(f'/{k}/{x}',D[x][1]) for x in ids]
 def near(L,x,n,key=None):
@@ -123,6 +127,27 @@ def hub(k,h1,intro,desc,title,body,n): c=[('Home','/'),(HUB[k],f'/{k}')];page(f'
 hub('industry','Every software market has its own doubts.','Find yours. Each page covers what your buyers ask, what we’d make first and where we’d be careful.',f'Marketing for SaaS and tech companies in {len(I)} markets: what buyers ask in each one, and what we would make first.','SaaS and tech industries we work with | The Distribution Co.','<section class="w"><h2>SaaS and tech</h2>'+idx('industry',I)+'</section>'+shared('industry','We learn your market: what buyers ask, what they doubt and what makes them care.','Industries','skai'),2)
 hub('use-case','What are you trying to do?','Start with the job. Each page has a simple plan, the usual mistake and what to measure.','Marketing use cases: launches, Reddit, demo bookings, renewals and more, each with a plan, a common mistake and what to measure.','Marketing use cases and plans | The Distribution Co.',''.join(f'<section{" class=w" if n%2==0 else ""}><h2>{a}</h2>{idx("use-case",[UN[y] for y in g])}</section>' for n,(a,g) in enumerate(GR))+shared('use-case','Then we find the gap, and choose what to make for the job you picked.','Use cases','create'),4)
 hub('service','One team for all of it.','From knowing what to post to showing you the revenue, all on tools we built in-house. Take one, or run them together.','Services for SaaS and tech: films, content, Reddit, reviews, AEO and GEO, social tracking and revenue tracking, all done for you.','Services: content, credibility, tracking | The Distribution Co.','<section class="w"><h2>What we make</h2>'+idx('service',[x for x in S if x[0] not in TR])+'</section><section><h2>How we make it count</h2>'+idx('service',[SN[x] for x in TR])+'</section>'+shared('service','Then we choose the formats that fit what we found.','Services','flowly'),0)
+# the pages in the top menu: their own text first, then sections shared with the home page
+NM={p:t for p,t in NAV};NM.update({f'/{k}/{x[0]}':x[1] for k,L in(('industry',I),('use-case',U),('service',S)) for x in L})
+TONE=dict(F14='bb',LINE='bb',FILMS='bb',CRED='ww',TOOLS='bb',WORTH='bb',WHY='wb',DONE='bb',PRICE='bb',rows='ww',two='ww',steps='bb',pair='bb',table='ww',faq='bb')
+def part_html(x):
+    k=x[0];li_=lambda L:''.join(f'<li>{q(t)}</li>' for t in L)
+    if k=='rows': return f'<section class="w"><h2>{q(x[1])}</h2><ul class="rows">{li_(x[2])}</ul></section>'
+    if k=='two': return f'<section class="w"><div class="two"><div><h2>{q(x[1])}</h2><p class="lead">{q(x[2])}</p></div><ul class="rows" style="margin:0">{li_(x[3])}</ul></div></section>'
+    if k=='steps': return f'<section><h2>{q(x[1])}</h2><ol class="steps">'+''.join(f'<li><h3>{q(a)}</h3><p>{q(d)}</p></li>' for a,d in x[2])+'</ol></section>'
+    if k=='pair': return f'<section class="pair"><div><h2>{q(x[1])}</h2><p>{q(x[2])}</p></div><div><h2>{q(x[3])}</h2><p>{q(x[4])}</p></div></section>'
+    if k=='table': return f'<section class="w"><h2>{q(x[1])}</h2><div class="cmp" role="region" aria-label="{q(x[1])}" tabindex="0"><table><thead><tr>'+''.join(f'<th scope="col">{q(t)}</th>' if t else '<td></td>' for t in x[2])+'</tr></thead><tbody>'+''.join('<tr><th scope="row">'+q(r[0])+'</th>'+''.join(f'<td data-h="{q(h)}">{q(t)}</td>' for h,t in zip(x[2][1:],r[1:]))+'</tr>' for r in x[3])+'</tbody></table></div></section>'
+    if k=='faq': return '<section id="faq"><h2>Fair questions.</h2><div>'+''.join(f'<details{" open" if n==0 else ""}><summary>{q(a)}</summary><p>{q(d)}</p></details>' for n,(a,d) in enumerate(x[1]))+'</div></section>'
+for m in M:
+    X[m['path']]=m['x'];D=shared(m['path'],'Then our team finds the gap, and what you can say that nobody else has.',m['nav'],m['film'],pick=1)
+    h='';t='b'
+    for x in m['body']:
+        k=x if isinstance(x,str) else x[0];a=TONE[k]
+        if a[0]!=t: h+=HT if t=='b' else HF
+        h+=D[x] if isinstance(x,str) else part_html(x);t=a[1]
+    if t=='w': h+=HF
+    c=[('Home','/'),(m['nav'],m['path'])]
+    page(m['path'],m['title'],m['desc'],hero(c,m['h1'],m['intro'],m['n'])+h+links(*[(g,[(u,NM[u]) for u in L]) for g,L in m['links']]),c,m['path'][1:])
 # old consumer-brand pages are 301 redirects now: see routes in render.yaml
 t=datetime.date.today().isoformat()
 # lastmod only moves when that page's HTML really changed
@@ -135,5 +160,5 @@ for u in P:
 json.dump(new,open(LM,'w'),indent=0)
 open(R+'/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{B}{u}</loc><lastmod>{new[u][1]}</lastmod></url>\n' for u in P)+'</urlset>\n')
 print(len(URLS),'pages,',len(P),'sitemap addresses')
-new=re.sub(r'<!-- all pages -->.*?<!-- /all pages -->',lambda m:'<!-- all pages -->'+links_all([('#hero','The story'),('#who','Who it’s for'),('#pricing','Pricing'),('#faq','Questions')])+'<!-- /all pages -->',land,flags=re.S)
+new=re.sub(r'<!-- all pages -->.*?<!-- /all pages -->',lambda m:'<!-- all pages -->'+links_all([('/','Home')])+'<!-- /all pages -->',land,flags=re.S)
 open(R+'/index.html','w').write(new)
